@@ -53,7 +53,7 @@ function outside(file,root) {
 function checkRelease(ctx) {
   const {publication:p,commit,approval,doc,originMachine,release,rid,rights}=ctx;
   need(object(p) && p.repository==='BohrXD/Engineering-Workflow-Codex' && p.repositoryId===1512546798 &&
-    p.runtime==='1.2.0-d01.7' && p.setup==='1.0.0-preview.1' && p.tag==='v'+p.runtime &&
+    p.runtime==='1.2.0-d01.7' && p.setup==='1.0.0-preview.2' && p.tag==='v'+p.runtime+'.setup.2' &&
     p.channel==='preview' && p.asset==='EW-'+p.runtime+'-Setup-'+p.setup+'-win-x64.zip' &&
     typeof commit==='string' && /^[a-f0-9]{40}$/.test(commit) && !/^0+$/.test(commit),'PUBLICATION');
   // Freeze the .7 material independently of the variable outer Setup tree.

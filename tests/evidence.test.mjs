@@ -24,9 +24,9 @@ function sample(action='samples', home='D:\\User', instant=Date.parse('2026-12-2
   const time = delta => new Date(instant+delta*1000).toISOString();
   const release = meta.artifactDigest, {rid, rights} = meta.supply, originMachine = hash('origin');
   const publication = {repository:'BohrXD/Engineering-Workflow-Codex', repositoryId:1512546798,
-    runtime:meta.version, setup:'1.0.0-preview.1', tag:'v'+meta.version, channel:'preview',
+    runtime:meta.version, setup:'1.0.0-preview.2', tag:'v'+meta.version+'.setup.2', channel:'preview',
     release, rid, approval:meta.approval, source:meta.source.commit, originMachine,
-    licenses:{...syntheticLicenses}, asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.1-win-x64.zip'};
+    licenses:{...syntheticLicenses}, asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.2-win-x64.zip'};
   const ctx = {publication, commit:hash('tag').slice(0,40), home,
     control:path.win32.join(home,'AppData/Local/EngineeringWorkflow/Setup'),
     base:'D:\\Media\\app', archive:'D:\\Media\\EW.zip', dependencies:'D:\\Media\\EW-Dependencies',
@@ -188,6 +188,8 @@ test('even newly computed input digests cannot replace required facts or grants'
     ['stage',x=>x.facts.packages.opa='D:\\cache\\..\\private'],
     ['stage',x=>x.ctx.home='D:\\Bad\\CON'],['stage',x=>x.ctx.control='D:\\other'],
     ['stage',x=>x.ctx.publication.repositoryId=1],['stage',x=>x.ctx.publication.setup='older'],
+    ['stage',x=>x.ctx.publication.tag='v'+meta.version],
+    ['stage',x=>x.ctx.publication.asset='EW-'+meta.version+'-Setup-1.0.0-preview.1-win-x64.zip'],
     ['stage',x=>x.ctx.publication.originMachine=x.ctx.originMachine='0'.repeat(64)],
     ['stage',x=>x.ctx.release=x.ctx.publication.release=hash('substitute')],
     ['stage',x=>x.ctx.publication.licenses['kit/notices/F2-rights-notices.txt']=hash('substitute')],

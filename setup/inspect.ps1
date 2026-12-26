@@ -70,19 +70,4 @@ foreach ($part in @('.codex','.codex\skills','.codex\skills\bro','AppData\Local\
     try {if (!(Test-EwAccess (Join-Path $profileDir $part))) { $missing += $part }}
     catch {$missing += $part}
 }
-$desktop=$null
-try {
-    Import-Module "$env:SystemRoot\System32\WindowsPowerShell\v1.0\Modules\Appx\Appx.psd1"
-    $apps=@(Appx\Get-AppxPackage -Name OpenAI.Codex)
-    if ($apps.Count -eq 1) {
-        $app=$apps[0]
-        $same=[Diagnostics.Process]::GetCurrentProcess().SessionId
-        $entries=@([Diagnostics.Process]::GetProcessesByName('codex') | ForEach-Object {
-            try { if ($_.SessionId -eq $same -and $_.MainModule.FileName.StartsWith($app.InstallLocation+'\',[StringComparison]::OrdinalIgnoreCase)) {
-                $_.MainModule.FileName.Substring($app.InstallLocation.Length+1).Replace('\','/')
-            } } catch {}
-        })
-        $desktop=[ordered]@{name=$app.Name;family=$app.PackageFamilyName;publisher=$app.Publisher;signature=[string]$app.SignatureKind;architecture=[string]$app.Architecture;status=[string]$app.Status;version=[string]$app.Version;entries=$entries}
-    }
-} catch { $desktop=$null }
-[ordered]@{home=$profileDir;user=$sid;computer=[Environment]::MachineName;identity=[EwSetupIdentity]::Read($profileDir);denied=$missing;desktop=$desktop;alternate=([bool]$env:CODEX_HOME -and [IO.Path]::GetFullPath($env:CODEX_HOME) -ine [IO.Path]::Combine($profileDir,'.codex'))} | ConvertTo-Json -Depth 6 -Compress
+[ordered]@{home=$profileDir;user=$sid;computer=[Environment]::MachineName;identity=[EwSetupIdentity]::Read($profileDir);denied=$missing;alternate=([bool]$env:CODEX_HOME -and [IO.Path]::GetFullPath($env:CODEX_HOME) -ine [IO.Path]::Combine($profileDir,'.codex'))} | ConvertTo-Json -Depth 6 -Compress

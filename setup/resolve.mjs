@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {lstatSync, readFileSync, readdirSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 
-const channelHash = '1af9e3ef81cfa9552f37da25d024dc9a358acdd8f2decede7b7effb4774bbb2d';
+const channelHash = 'e8147ed7ef5ec43b3a024e0fd1d075cba52d7e068b85d6cdf681c909037ed9be';
 const repository = 'BohrXD/Engineering-Workflow-Codex';
 const repositoryId = 1512546798;
 const hex = (value, n) => typeof value === 'string' && value.length === n &&

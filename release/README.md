@@ -1,7 +1,7 @@
 # EW 测试发行与取得
 
-本目录适用于 Windows x64 的运行时 1.2.0-d01.7 与安装助手 1.0.0-preview.1。
-标签为 `v1.2.0-d01.7`，渠道为 `preview`。当前没有稳定版。指定稳定版时停止，
+本目录适用于 Windows x64 的运行时 1.2.0-d01.7 与安装助手 1.0.0-preview.2。
+标签为 `v1.2.0-d01.7.setup.2`，渠道为 `preview`。当前没有稳定版。指定稳定版时停止，
 仅在用户选择本测试版后继续。已安装同版时先核登记。仅在原安装器支持的前提下从有记录的 1.1 直接升级。
 回退沿用原有事务和已核前像。禁止把其他 D01 的替换或卸载重装当作升级。
 
@@ -21,7 +21,7 @@
 原始标签消息含下列字段，以单个空格分隔，LF 结束。使用小写十六进制摘要和十进制长度。
 
 ```text
-EW.Setup/1 1512546798 v1.2.0-d01.7 <commit> <tree> <zipSHA256> <zipBytes> <filesSHA256> <filesBytes> <sumsSHA256> <sumsBytes>
+EW.Setup/1 1512546798 v1.2.0-d01.7.setup.2 <commit> <tree> <zipSHA256> <zipBytes> <filesSHA256> <filesBytes> <sumsSHA256> <sumsBytes>
 ```
 
 ## 取得，不执行安装
@@ -74,7 +74,10 @@ EW.Setup/1 1512546798 v1.2.0-d01.7 <commit> <tree> <zipSHA256> <zipBytes> <files
 3. 运行 `python -I -B -S release/build.py --commit $commit --output $check --verify-tag`。
    完整比较附注消息及复建资产。已有已核标签时可只做这一步。
 4. 在授权范围内先非强制更新官方 main 并读回，再单独推送本次新建的准确标签。
-   [工作流](../.github/workflows/preview.yml) 仅接受指定仓库首次创建该标签的事件，重建后比较整个附注消息，
+   [工作流](../.github/workflows/preview.yml) 在指定仓库首次创建该标签时触发。请核实实际运行记录。
+   若未触发，确认没有在途任务、同名发布或草稿后，获准的发布者还可向同一工作流显式发送 `workflow_dispatch`，
+   ref 必须选择 `v1.2.0-d01.7.setup.2` 标签。分支和其他标签均无发布资格。两种路径都先比对实际标签提交，
+   重建并比较整个附注消息，
    通过 [官方 CLI](https://cli.github.com/manual/gh_release_create) 新建预发行。
    现有发行或草稿、摘要错误、权限不足均停止。发布后从官方渠道重新取得原件，
    核对附注、同一提交及树、三件实际字节和安装入口，分别留存本地和在线证据。

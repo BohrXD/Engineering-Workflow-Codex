@@ -2,7 +2,7 @@
 
 EW 帮助 Codex 桌面版把软件工程目标拆成可验收的任务，安排原生 GPT 协作、独立复核、测试和集成。你提出目标，当前会话负责组织工作并核对实际产物。
 
-**Windows x64 · 测试版 [v1.2.0-d01.7](https://github.com/BohrXD/Engineering-Workflow-Codex/releases/tag/v1.2.0-d01.7) · EW Setup 1.0.0-preview.1**
+**Windows x64 · 测试版 [v1.2.0-d01.7.setup.2](https://github.com/BohrXD/Engineering-Workflow-Codex/releases/tag/v1.2.0-d01.7.setup.2) · EW Setup 1.0.0-preview.2**
 
 [English](README.en.md) · [版本变化](CHANGELOG.md) · [使用说明](src/docs/使用说明.md) · [自有许可](LICENSE) · [第三方公告](NOTICE.md)
 
@@ -15,6 +15,12 @@ EW 帮助 Codex 桌面版把软件工程目标拆成可验收的任务，安排�
 Codex 先确认你指的是 **BohrXD/Engineering-Workflow-Codex**。如果搜索不到或出现同名项目，它会停在 `WAIT_SOURCE`。此时可以给它[官方仓库链接](https://github.com/BohrXD/Engineering-Workflow-Codex)来消除歧义。全新会话能否从短名找到本项目，取决于搜索入口、索引和可核实的来源。仓库内的[安装技能](.agents/skills/install-ew/SKILL.md)只在可见时参与识别。
 
 本版只有 `preview` 渠道。尚未选定测试版时会提示 `WAIT_CHANNEL`。请核对版本、许可、下载范围和允许改动的用户配置。Codex 负责取件、校验、准备、接线与恢复。你无需手填安装记录、指定依赖版本或预装 Git、Node、Python 和 EW。
+
+## 如果上一版提示 APP_NOT_RUNNING
+
+在部分 Microsoft Store 版本中，桌面入口是 `app/ChatGPT.exe`。Setup 1.0.0-preview.2 按已验证的应用清单识别实际入口，同时核对同包、同一 Windows 会话的进程路径和内置服务程序。EW 运行时仍为 1.2.0-d01.7。
+
+如果上次在开始安装前就被阻止，请让 Codex 在新目录核准本测试版。已有的 `packages.json` 和下载缓存可以原地保留。Codex 按 [缓存复核步骤](setup/host.md#从上一版的本机缓存继续)重新核对 373 个来源键对应的 370 份原档，校验通过的原档无需重下。来源凭据、同意和审核必须绑定新版。若旧版已有未决操作，先按原号对账，不把旧任务迁到新助手。
 
 ## 安装会做什么
 

@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 import {canonical,digest,parseJSON,sha} from '../setup/common.mjs';
 import {measureHost,normalizeFacts,observeHost} from '../setup/host.mjs';
 import {consentTarget,projectAction,reviewTarget} from '../setup/evidence.mjs';
-import {inspectReadiness} from '../setup/machine.mjs';
+import {inspectReadiness,inspectDesktop} from '../setup/machine.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=name=>fs.readFileSync(path.join(root,name));
@@ -38,9 +38,9 @@ function setup(home='D:\\Controlled') {
   const {rid,rights}=doc.supply;
   const release=meta.artifactDigest,originMachine=digest('origin');
   const publication={repository:'BohrXD/Engineering-Workflow-Codex',repositoryId:1512546798,
-    runtime:meta.version,setup:'1.0.0-preview.1',tag:'v'+meta.version,channel:'preview',
+    runtime:meta.version,setup:'1.0.0-preview.2',tag:'v'+meta.version+'.setup.2',channel:'preview',
     release,rid,rights,source:meta.source.commit,approval:meta.approval,originMachine,licenses,
-    asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.1-win-x64.zip'};
+    asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.2-win-x64.zip'};
   const ctx={lock:structuredClone(lock),doc,user,home,desktop:true,appVersion,issues:[],active:null,
     now:'2026-12-26T08:01:00Z',base:path.join(root,'src'),control:path.win32.join(home,'AppData/Local/EngineeringWorkflow/Setup'),
     approval:parseJSON(read('kit/approval.json')),release,rid,rights,originMachine,publication,
@@ -363,4 +363,65 @@ test('P1 trial refresh respects both .7 locks, paths and all five source files',
   assert.equal(fs.statSync(lock).size,0);
   for(const [k,file] of Object.entries(paths)) if(k!=='live')assert.equal(sha(fs.readFileSync(file)),before[k]);
   assert.deepEqual(fs.readdirSync(p1).sort(),['controls','routes.db','trial-live.json','trial-session.json','trial.json']);
+});
+
+test('the registered desktop entry, not the App Server basename, identifies the live UI',async t=>{
+  const {ctx,state}=harness(t);
+  const s=state.snapshot;
+  const desktop=s.files[s.entry];
+  const original=await measureHost(ctx);
+  function setEntry(entry){
+    delete s.files[s.entry];
+    s.entry=entry;
+    s.files[entry]=desktop;
+  }
+  setEntry('app/ChatGPT.exe');
+  const detected=inspectDesktop(ctx,codex);
+  assert.equal(detected.desktop,true);
+  assert.equal(detected.appVersion,appVersion);
+  const current=await measureHost({...ctx,...detected});
+  assert.notEqual(current.fingerprint,original.fingerprint);
+  assert.equal(current.account,original.account);
+  setEntry('app/Alternate Desktop.exe');
+  const starts=state.starts;
+  await assert.rejects(measureHost({...ctx,...detected}),{code:'APP_CHANGED'});
+  assert.equal(state.starts,starts);
+  assert.equal((await measureHost(ctx)).appVersion,ctx.appVersion);
+  for(const path of ['app/resources/codex.exe','app/sub/ChatGPT.exe','app/../ChatGPT.exe',
+                    'C:/app/ChatGPT.exe','app/other.dll','app/ChatGPT.exe:other','app/ChatGPT.exe\n']){
+    const files={...s.files},entry=s.entry;
+    setEntry(path);
+    const calls=state.starts;
+    await assert.rejects(measureHost(ctx),{code:'APP_IDENTITY'});
+    assert.equal(state.starts,calls);
+    Object.assign(s,{files,entry});
+  }
+  setEntry('app/ChatGPT.exe');
+  for(const field of ['publisher','signature','family','root','user','home','status']){
+    const originalValue=s[field];s[field]='not-the-registered-package';
+    await assert.rejects(measureHost(ctx),{code:'APP_IDENTITY'});
+    s[field]=originalValue;
+  }
+  delete s.files[s.entry];
+  await assert.rejects(measureHost(ctx),{code:'APP_IDENTITY'});
+});
+
+if(process.env.EW_TEST_STORE==='1')test('real signed Windows App entry and its separate packaged server are both live',()=>{
+  const ps=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
+  const capture=child.spawnSync(ps,['-NoLogo','-NoProfile','-NonInteractive','-File',path.join(root,'setup/host.ps1')],
+    {cwd:path.dirname(ps),windowsHide:true,timeout:30000,encoding:'utf8'});
+  assert.equal(capture.status,0,'A running, signed Store desktop and a packaged server are required');
+  const actual=JSON.parse(capture.stdout);
+  assert.equal(actual.name,'OpenAI.Codex');
+  assert.equal(actual.signature,'Store');
+  assert.equal(actual.family,codex.family);
+  assert.notEqual(actual.entry,codex.hostContract.server);
+  assert.ok(Object.hasOwn(actual.files,actual.entry));
+  assert.ok(Object.hasOwn(actual.files,codex.hostContract.server));
+  assert.ok(Object.hasOwn(actual.files,'AppxManifest.xml'));
+  const measured=inspectDesktop({user:actual.user,home:actual.home},codex);
+  const {version,root:packageRoot,family,fullName,entry,files}=actual;
+  assert.equal(measured.desktop,true);
+  assert.equal(measured.appVersion,version);
+  assert.equal(measured.desktopDigest,digest({version,root:packageRoot,family,fullName,entry,files}));
 });

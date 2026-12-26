@@ -25,9 +25,9 @@ export function trialFixture() {
   for(const name of ['kit/notices/F2-rights-notices.txt','kit/notices/F2-rights-pdf-notices.txt',
     'src/docs/许可.md','kit/entries/licenses.json']) licenses[name]=sha(read(name));
   const publication={repository:'BohrXD/Engineering-Workflow-Codex',repositoryId:1512546798,
-    runtime:meta.version,setup:'1.0.0-preview.1',tag:'v'+meta.version,channel:'preview',
+    runtime:meta.version,setup:'1.0.0-preview.2',tag:'v'+meta.version+'.setup.2',channel:'preview',
     release,rid,approval:meta.approval,source:meta.source.commit,originMachine,licenses,
-    asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.1-win-x64.zip'};
+    asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.2-win-x64.zip'};
   const ctx={doc,approval,lock,release,rid,rights,home,control,device,user,originMachine,
     publication,commit:hash('tag').slice(0,40),identity:['1','2','3'],now:time(0),operation:'supply1',
     reserve:900<<20,base:'D:\\Media\\app',archive:'D:\\Media\\app.zip',dependencies:'D:\\Media\\deps',active:null};

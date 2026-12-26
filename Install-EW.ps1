@@ -18,7 +18,7 @@ if ($PSCmdlet.ParameterSetName -eq 'Legacy') {
 if ($env:OS -ne 'Windows_NT' -or ![Environment]::Is64BitProcess) { throw 'WIN64_REQUIRED' }
 if ($Action -ne 'Prepare' -and !$HostInput) {
     [ordered]@{state='WAIT_SOURCE'; action=$Action; next='setup/host.md'; installationStarted=$false;
-        repository='BohrXD/Engineering-Workflow-Codex'; tag='v1.2.0-d01.7'; channel='preview'} | ConvertTo-Json -Compress
+        repository='BohrXD/Engineering-Workflow-Codex'; tag='v1.2.0-d01.7.setup.2'; channel='preview'} | ConvertTo-Json -Compress
     exit 0
 }
 $root = [IO.Path]::GetFullPath($PSScriptRoot)

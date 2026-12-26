@@ -8,7 +8,7 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-CHANNEL = "1af9e3ef81cfa9552f37da25d024dc9a358acdd8f2decede7b7effb4774bbb2d"
+CHANNEL = "e8147ed7ef5ec43b3a024e0fd1d075cba52d7e068b85d6cdf681c909037ed9be"
 SUBTREES = {
     "kit": "e94150f4611a6adc8deb804ae2b52da8e2267295",
     "src": "f5baa4b752f354a6d03cfc0f268c6766cfffc384",

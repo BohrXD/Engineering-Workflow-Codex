@@ -297,7 +297,9 @@ try {
         $identity[0].GetAttribute('ProcessorArchitecture') -cne 'x64' -or
         $apps[0].GetAttribute('EntryPoint') -cne 'Windows.FullTrustApplication') {throw 'APP_IDENTITY'}
     $entry=$apps[0].GetAttribute('Executable').Replace('\','/')
-    if ($entry -inotmatch '\Aapp/Codex\.exe\z') {throw 'APP_IDENTITY'}
+    # The signed package names the UI. It need not share the server's process name.
+    if ($entry -inotmatch '\Aapp/[A-Za-z0-9][A-Za-z0-9._ -]*\.exe\z' -or
+        (Read-EwImage $manifest) -cne $files['AppxManifest.xml']) {throw 'APP_IDENTITY'}
 
     Add-Type -TypeDefinition @"
 using System;
@@ -331,7 +333,8 @@ public static class EwAppProcess {
         $file=[IO.Path]::Combine($root,$key.Replace('/','\'))
         $files[$key]=Read-EwImage $file
         $seen=$false
-        foreach ($process in [Diagnostics.Process]::GetProcessesByName('codex')) {
+        $imageName=[IO.Path]::GetFileNameWithoutExtension($file)
+        foreach ($process in [Diagnostics.Process]::GetProcessesByName($imageName)) {
             try {
                 if ($process.SessionId -eq $session -and [EwAppProcess]::Matches($process.Id,$full,$file)) {
                     $seen=$true

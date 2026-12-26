@@ -19,7 +19,7 @@ const id=v=>typeof v==='string' && /^[a-zA-Z0-9._-]{1,128}$/.test(v) && !/^(?:un
 const object=v=>v!==null && typeof v==='object' && Object.getPrototypeOf(v)===Object.prototype;
 
 function contract(ctx) {
-  need(ctx.desktop===true,'APP_NOT_RUNNING');
+  need(ctx.desktop===true,ctx.desktopError??'APP_NOT_RUNNING');
   need(!ctx.alternate,'CODEX_HOME');
   need(ctx.lock && digest(ctx.lock)==='943de22c3f8cedbf8727c37546fb9b62c5aaea18f267e07494b7cb6ce56f26c4','LOCK');
   const app=ctx.lock.components.find(c=>c.id==='codex');
@@ -53,18 +53,25 @@ function run(exe,args,timeout,input) {
   return row;
 }
 
-function registrationFacts(ctx,app) {
+// Both eligibility and action-time observations consume the same authenticated
+// AppX manifest, UI and bundled-server measurements. No name-only fallback.
+export function readDesktop(ctx,app) {
   const r=run(powershell,['-NoLogo','-NoProfile','-NonInteractive','-File',registration],20000);
   const {name,server,architecture,signature}=app.hostContract;
   const {version,root,family,fullName,entry,files}=r;
   need(r.home===ctx.home && r.user===ctx.user && r.name===name && r.publisher===app.publisher &&
     family===app.family && r.status==='Ok' && r.signature===signature && r.architecture===architecture &&
     /^\d+(?:\.\d+){3}$/.test(version) && fullName===name+'_'+version+'_'+architecture+'__'+family.split('_').at(-1) &&
-    root===path.join('C:\\Program Files\\WindowsApps',fullName) && /^app\/Codex\.exe$/i.test(entry) &&
+    root===path.join('C:\\Program Files\\WindowsApps',fullName) && typeof entry==='string' && /^app\/[A-Za-z0-9][A-Za-z0-9._ -]*\.exe$/i.test(entry) &&
     object(files) && Object.keys(files).length===3 && [entry,server,'AppxManifest.xml'].every(k=>pin(files[k])),
     'APP_IDENTITY');
-  need(ctx.appVersion===version,'APP_CHANGED');
   return {version,root,family,fullName,entry,files};
+}
+
+function registrationFacts(ctx,app) {
+  const desktop=readDesktop(ctx,app);
+  need(ctx.appVersion===desktop.version&&(!ctx.desktopDigest||ctx.desktopDigest===digest(desktop)),'APP_CHANGED');
+  return desktop;
 }
 
 function accountKey(result) {
@@ -164,7 +171,7 @@ async function query(exe,entries) {
     }
   }
   try {
-    await call(1,'initialize',{clientInfo:{name:'ew_setup',version:'1.0.0-preview.1'}});
+    await call(1,'initialize',{clientInfo:{name:'ew_setup',version:'1.0.0-preview.2'}});
     send({method:'initialized'});
     const account=accountKey(await call(2,'account/read',{refreshToken:false}));
     let rows,seq=3;
@@ -207,8 +214,8 @@ export async function measureHost(ctx) {
 export function observeHost(ctx) {
   contract(ctx);
   need(process.platform==='win32' && process.arch==='x64','APP_IDENTITY');
-  const {desktop,home,user,appVersion,lock}=ctx;
-  return run(process.execPath,[self,'--observe'],65000,canonical({desktop,home,user,appVersion,lock}));
+  const {desktop,home,user,appVersion,lock,desktopDigest}=ctx;
+  return run(process.execPath,[self,'--observe'],65000,canonical({desktop,home,user,appVersion,lock,desktopDigest:desktopDigest??null}));
 }
 
 // The .7 rights manifest, not an arbitrary package name or URL, determines

@@ -2,7 +2,7 @@
 
 EW helps Codex desktop turn a software engineering goal into work that can be checked independently. The current Codex session coordinates native GPT agents, reviews their work, runs tests and verifies the integrated result.
 
-**Windows x64 · [v1.2.0-d01.7 prerelease](https://github.com/BohrXD/Engineering-Workflow-Codex/releases/tag/v1.2.0-d01.7) · EW Setup 1.0.0-preview.1**
+**Windows x64 · [v1.2.0-d01.7.setup.2 prerelease](https://github.com/BohrXD/Engineering-Workflow-Codex/releases/tag/v1.2.0-d01.7.setup.2) · EW Setup 1.0.0-preview.2**
 
 [中文](README.md) · [Changes](CHANGELOG.md) · [License](LICENSE) · [Notices](NOTICE.md)
 
@@ -15,6 +15,12 @@ In a signed-in Codex desktop session, say
 Codex first checks that you mean **BohrXD/Engineering-Workflow-Codex**. Search results can be ambiguous or incomplete. If Codex reports `WAIT_SOURCE`, the [official repository link](https://github.com/BohrXD/Engineering-Workflow-Codex) can help identify the project. A fresh session may have no access to this repository’s [setup skill](.agents/skills/install-ew/SKILL.md) until it finds the project.
 
 Only the `preview` channel is available. If you have not selected the prerelease, expect `WAIT_CHANNEL`. Review the exact version, license terms, download scope and changes to your user profile. Codex handles acquisition, verification, setup and recovery. You do not need to preinstall Git, Node, Python or EW or write control records.
+
+## If the previous setup reported APP_NOT_RUNNING
+
+Some Microsoft Store builds declare `app/ChatGPT.exe` as the desktop entry point. Setup 1.0.0-preview.2 reads the verified application manifest and checks the package, Windows session and full paths of both running images. The EW runtime stays at 1.2.0-d01.7.
+
+If the previous attempt stopped before installation began, have Codex verify this prerelease in a fresh directory. Leave `packages.json` and the existing cache in place. Codex can [recheck the cache](setup/host.md#从上一版的本机缓存继续) against 373 source keys for 370 distinct archives. Files that pass the size and SHA-256 checks can be reused. Bind acquisition, consent and review to this release. Reconcile any unfinished transaction under its original identity before switching.
 
 ## What happens on your device
 

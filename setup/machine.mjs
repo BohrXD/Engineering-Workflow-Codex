@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import {digest} from './common.mjs';
+import {readDesktop} from './host.mjs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -139,6 +141,16 @@ export function observeTree(ctx) {
  return {active,installed,staged,supplied:!!complete,closed,hasPrior:(active?.versions.length??0)>1,pending:outstanding[0]||null,
   unknown:!!unresolved||outstanding.length>1,outstanding,issues,broState:bf?'present':'absent'};
 }
+// Plan and Status need the verified AppX identity, never an account lookup.
+export function inspectDesktop(probe,spec){
+ try{
+  const app=readDesktop(probe,spec);
+  return {desktop:true,desktopError:null,desktopDigest:digest(app),appVersion:app.version};
+ }catch(e){
+  const code=/^APP_[A-Z_]+$/.test(e.code)?e.code:'APP_INSPECTION_FAILED';
+  return {desktop:false,desktopError:code,desktopDigest:null,appVersion:null};
+ }
+}
 export function inspectMachine(root,options={}){
  const {publication,commit}=options;
  if(!valid(publication?.release)||!valid(publication?.rid)||!/^[a-f0-9]{40}$/.test(commit))fail('SOURCE');
@@ -153,13 +165,11 @@ export function inspectMachine(root,options={}){
  const probe=inspectOS();
  const {home,identity,user}=probe;
  const profile=paths(home);
- const app=probe.desktop;
- const desktop=!!app&&app.family===spec.family&&app.publisher===spec.publisher&&app.name===spec.hostContract.name&&
-    app.architecture.toLowerCase()==='x64'&&app.status==='Ok'&&app.signature==='Store'&&
-    app.entries.some(k=>k.toLowerCase()===spec.hostContract.server.toLowerCase())&&app.entries.some(k=>k.toLowerCase()==='app/codex.exe');
+ const registration=inspectDesktop(probe,spec);
  const defaults=bytes(join(base,'distribution/defaults.toml')).toString('utf8');
  const device=hex(JSON.stringify([probe.computer,identity[0]])+'\n');
- const ctx={...profile,home,user,identity,device,desktop,appVersion:app?.version||null,base,archive,approval,doc,
+ const ctx={...profile,home,user,identity,device,...registration,
+  base,archive,approval,doc,
   alternate:probe.alternate,dependencies:join(baseDir,'EW-Dependencies'),originMachine:publication.originMachine,
   release:publication.release,rid:publication.rid,rights:publication.rights,commit,publication,
   aliases:JSON.parse(/^aliases = (.+)$/m.exec(defaults)[1]),previousSection:/^section = "(\w+)"/m.exec(defaults)[1],
@@ -167,7 +177,7 @@ export function inspectMachine(root,options={}){
   reserve:900*1024*1024,now:new Date().toISOString()};
  Object.assign(ctx,observeTree(ctx));
  if(probe.denied?.length)ctx.issues.push('ACCESS');
- if(!desktop)ctx.issues.push('CODEX_DESKTOP');
+ if(!ctx.desktop)ctx.issues.push('CODEX_DESKTOP',ctx.desktopError);
  const disk=fs.statfsSync(home,{bigint:true});
  ctx.free=Number(disk.bavail*disk.bsize);
  if(ctx.free<ctx.reserve+(ctx.supplied?0:2900000000))ctx.issues.push('DISK');
