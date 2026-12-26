@@ -2,17 +2,17 @@ name: EW for Windows x64 preview
 on:
   workflow_dispatch:
   push:
-    tags: ['v1.2.0-d01.7.setup.2']
+    tags: ['v1.2.0-d01.7.setup.3']
 
 permissions: {}
-concurrency: ew-1.2.0-d01.7.setup.2
+concurrency: ew-1.2.0-d01.7.setup.3
 
 jobs:
   release:
     if: >-
       github.repository == 'BohrXD/Engineering-Workflow-Codex' &&
       github.event.repository.id == 1512546798 &&
-      github.ref == 'refs/tags/v1.2.0-d01.7.setup.2' &&
+      github.ref == 'refs/tags/v1.2.0-d01.7.setup.3' &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event_name == 'push' && github.event.created && !github.event.deleted && !github.event.forced))
     runs-on: ubuntu-24.04
@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: write
     env:
-      TAG: v1.2.0-d01.7.setup.2
+      TAG: v1.2.0-d01.7.setup.3
       GIT_TERMINAL_PROMPT: '0'
     steps:
       - name: Fetch the public annotated tag and rebuild the approved files
@@ -47,6 +47,6 @@ jobs:
           test "$(gh api "$api/git/ref/tags/$TAG" --jq '.object.sha')" = "$(git rev-parse "refs/tags/$TAG")"
           dir="$RUNNER_TEMP/assets"
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --target "$GITHUB_SHA" \
-            --prerelease --latest=false --title 'EW 1.2.0-d01.7 · Setup 1.0.0-preview.2 · Windows x64' \
+            --prerelease --latest=false --title 'EW 1.2.0-d01.7 · Setup 1.0.0-preview.3 · Windows x64' \
             --notes-file release/preview.md \
-            "$dir/EW-1.2.0-d01.7-Setup-1.0.0-preview.2-win-x64.zip" "$dir/EW-FILES.txt" "$dir/SHA256SUMS"
+            "$dir/EW-1.2.0-d01.7-Setup-1.0.0-preview.3-win-x64.zip" "$dir/EW-FILES.txt" "$dir/SHA256SUMS"

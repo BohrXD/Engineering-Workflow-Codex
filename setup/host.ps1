@@ -259,8 +259,28 @@ function Read-EwImage([string]$File) {
         $hasher.Dispose()
     }
 }
+function Test-EwGenerationConflict([string]$Current,[int]$Session) {
+    # .7 treats another generation in the current session as stale. Require the
+    # native package and image to agree before reporting a conflict.
+    $pattern='\A[A-Za-z]:(?:\\[^\\]+)*\\(?<package>OpenAI[.]Codex_[0-9]+(?:[.][0-9]+){3}_x64__2p2nqsd0c76g0)\\app\\[^:]+[.]exe\z'
+    $conflict=$false
+    foreach ($process in (Get-Process)) {
+        try {
+            if ($conflict -or $process.SessionId -ne $Session) {continue}
+            $image=$process.Path
+            if ($image -imatch $pattern -and $Matches.package -ine $Current -and
+                [EwAppProcess]::Matches($process.Id,$Matches.package,$image)) {$conflict=$true}
+        } catch [InvalidOperationException] {
+            # The process may have exited during discovery.
+        } catch [ComponentModel.Win32Exception] {
+            # An inaccessible unrelated process has no verified package image.
+        } finally {$process.Dispose()}
+    }
+    return $conflict
+}
 try {
     if (![Environment]::Is64BitProcess) {throw 'APP_IDENTITY'}
+    if ([Environment]::SystemDirectory -ine 'C:\Windows\System32') {throw 'APP_SYSTEM_LAYOUT'}
     Import-Module 'C:\Windows\System32\WindowsPowerShell\v1.0\Modules\Appx\Appx.psd1'
     $packages=@(Appx\Get-AppxPackage -Name OpenAI.Codex)
     if (!$packages.Count) {throw 'APP_NOT_INSTALLED'}
@@ -272,9 +292,13 @@ try {
     if ($version -cnotmatch '\A[0-9]+(?:\.[0-9]+){3}\z' -or
         $app.Name -cne 'OpenAI.Codex' -or $app.PackageFamilyName -cne 'OpenAI.Codex_2p2nqsd0c76g0' -or
         $app.Publisher -cne 'CN=50BDFD77-8903-4850-9FFE-6E8522F64D5B' -or
-        $app.PackageFullName -cne $full -or $app.InstallLocation -ine $root -or
+        $app.PackageFullName -cne $full -or $app.InstallLocation -inotmatch '\A[A-Za-z]:\\' -or
+        [IO.Path]::GetFileName($app.InstallLocation) -ine $full -or
         [string]$app.Architecture -ine 'x64' -or [string]$app.SignatureKind -cne 'Store' -or
         [string]$app.Status -cne 'Ok') {throw 'APP_IDENTITY'}
+
+    # The signed .7 runtime still requires the default WindowsApps root.
+    if ($app.InstallLocation -ine $root) {throw 'APP_INSTALL_LAYOUT'}
 
     $manifest=[IO.Path]::Combine($root,'AppxManifest.xml')
     $files=@{'AppxManifest.xml'=(Read-EwImage $manifest)}
@@ -345,6 +369,7 @@ public static class EwAppProcess {
         }
         if (!$seen) {throw 'APP_NOT_RUNNING'}
     }
+    if (Test-EwGenerationConflict $full $session) {throw 'APP_GENERATION_CONFLICT'}
     Send-EwHost ([ordered]@{home=[Environment]::GetFolderPath('UserProfile')
         user=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value
         name=$app.Name;family=$app.PackageFamilyName;publisher=$app.Publisher
@@ -352,7 +377,8 @@ public static class EwAppProcess {
         signature=[string]$app.SignatureKind;status=[string]$app.Status;root=$root;entry=$entry;files=$files})
 } catch {
     $code=$_.Exception.Message
-    if ($code -cnotin @('APP_NOT_INSTALLED','APP_NOT_RUNNING','APP_IDENTITY')) {$code='APP_INSPECTION_FAILED'}
+    if ($code -cnotin @('APP_NOT_INSTALLED','APP_NOT_RUNNING','APP_IDENTITY',
+        'APP_SYSTEM_LAYOUT','APP_INSTALL_LAYOUT','APP_GENERATION_CONFLICT')) {$code='APP_INSPECTION_FAILED'}
     Send-EwHost @{code=$code}
     exit 2
 }

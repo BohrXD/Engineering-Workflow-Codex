@@ -10,7 +10,7 @@ const file = path => readFileSync(new URL('../' + path, import.meta.url));
 const digest = data => createHash('sha256').update(data).digest('hex');
 const repository = 'BohrXD/Engineering-Workflow-Codex';
 const repo = {full_name:repository, id:1512546798, owner:{login:'BohrXD'}, fork:false};
-const pin = {repository, repositoryId:repo.id, tag:'v1.2.0-d01.7.setup.2', commit:'1'.repeat(40),
+const pin = {repository, repositoryId:repo.id, tag:'v1.2.0-d01.7.setup.3', commit:'1'.repeat(40),
   tree:measureTree(root), sha256:'2'.repeat(64), size:180000000};
 const facts = {channel:'preview', pin, observed:{...pin}, offline:true};
 const rejected = (code, fn) => assert.throws(fn, e => e.code === code);
@@ -30,12 +30,15 @@ test('previously approved exact offline copies cannot claim to be latest', () =>
   const local = resolve({});
   assert.equal(local.latest, null);
   assert.equal(local.runtime,'1.2.0-d01.7');
-  assert.equal(local.setup,'1.0.0-preview.2');
+  assert.equal(local.setup,'1.0.0-preview.3');
   assert.equal(local.tag,pin.tag);
-  assert.equal(local.asset,'EW-1.2.0-d01.7-Setup-1.0.0-preview.2-win-x64.zip');
+  assert.equal(local.asset,'EW-1.2.0-d01.7-Setup-1.0.0-preview.3-win-x64.zip');
   const old = {...pin,tag:'v'+local.runtime};
   rejected('WAIT_SOURCE', () => resolve({pin:old,observed:old}));
   rejected('WAIT_VERSION', () => resolve({version:old.tag}));
+  const prior = {...pin,tag:'v'+local.runtime+'.setup.2'};
+  rejected('WAIT_SOURCE', () => resolve({pin:prior,observed:prior}));
+  rejected('WAIT_VERSION', () => resolve({version:prior.tag}));
   assert.equal(resolve({version:pin.tag}).setup,local.setup);
   assert.equal(resolve({channel:undefined,version:local.runtime}).tag,pin.tag);
   for(const channel of ['stable',undefined]) rejected('WAIT_CHANNEL', () => resolve({channel}));

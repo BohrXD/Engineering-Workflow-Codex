@@ -56,15 +56,20 @@ function run(exe,args,timeout,input) {
 // Both eligibility and action-time observations consume the same authenticated
 // AppX manifest, UI and bundled-server measurements. No name-only fallback.
 export function readDesktop(ctx,app) {
+  const windows=process.env.SystemRoot;
+  if(windows) need(path.normalize(windows).replace(/\\+$/,'').toLowerCase()===path.dirname(system).toLowerCase(),
+    'APP_SYSTEM_LAYOUT');
   const r=run(powershell,['-NoLogo','-NoProfile','-NonInteractive','-File',registration],20000);
   const {name,server,architecture,signature}=app.hostContract;
   const {version,root,family,fullName,entry,files}=r;
   need(r.home===ctx.home && r.user===ctx.user && r.name===name && r.publisher===app.publisher &&
     family===app.family && r.status==='Ok' && r.signature===signature && r.architecture===architecture &&
     /^\d+(?:\.\d+){3}$/.test(version) && fullName===name+'_'+version+'_'+architecture+'__'+family.split('_').at(-1) &&
-    root===path.join('C:\\Program Files\\WindowsApps',fullName) && typeof entry==='string' && /^app\/[A-Za-z0-9][A-Za-z0-9._ -]*\.exe$/i.test(entry) &&
+    typeof root==='string' && /^[A-Za-z]:\\/.test(root) && path.basename(root)===fullName &&
+    typeof entry==='string' && /^app\/[A-Za-z0-9][A-Za-z0-9._ -]*\.exe$/i.test(entry) &&
     object(files) && Object.keys(files).length===3 && [entry,server,'AppxManifest.xml'].every(k=>pin(files[k])),
     'APP_IDENTITY');
+  need(root===path.join('C:\\Program Files\\WindowsApps',fullName),'APP_INSTALL_LAYOUT');
   return {version,root,family,fullName,entry,files};
 }
 
@@ -171,10 +176,10 @@ async function query(exe,entries) {
     }
   }
   try {
-    await call(1,'initialize',{clientInfo:{name:'ew_setup',version:'1.0.0-preview.2'}});
+    await call(1,'initialize',{clientInfo:{name:'ew_setup',version:'1.0.0-preview.3'}});
     send({method:'initialized'});
     const account=accountKey(await call(2,'account/read',{refreshToken:false}));
-    let rows,seq=3;
+    let rows,seq=3,partialInventory=false;
     // Give remote skill inventory a chance to load. Never select a cache by version.
     for(const wait of [0,500,1500,2500]) {
       if(wait) await delay(wait);
@@ -183,9 +188,12 @@ async function query(exe,entries) {
         Array.isArray(data[0].skills),'HOST_PROTOCOL');
       rows=data[0].skills;
       if(entries.every(name=>rows.some(s=>s?.name==='superpowers:'+name))) break;
+      // The signed .7 observer returns on the first Superpowers row. Record a
+      // partial response even when our longer observation eventually succeeds.
+      partialInventory ||= rows.some(s=>typeof s?.name==='string' && s.name.startsWith('superpowers:'));
     }
     need(accountKey(await call(seq,'account/read',{refreshToken:false}))===account,'ACCOUNT_CHANGED');
-    return {account,rows};
+    return {account,rows,partialInventory};
   } finally {
     proc.stdin.end();
     let forced=false;
@@ -203,12 +211,13 @@ async function query(exe,entries) {
 export async function measureHost(ctx) {
   const {app,plugin,skills}=contract(ctx);
   const codex=registrationFacts(ctx,app);
-  const {account,rows}=await query(path.join(codex.root,app.hostContract.server),skills);
+  const {account,rows,partialInventory}=await query(path.join(codex.root,app.hostContract.server),skills);
   const superpowers=pluginFacts(ctx.home,plugin,skills,rows);
   need(same(codex,registrationFacts(ctx,app)),'APP_CHANGED');
   const {pluginId,remoteId}=plugin.hostContract;
   return {account,appVersion:codex.version,plugin:{pluginId,remoteId,enabled:true,version:superpowers.version},
-    fingerprint:digest({codex,superpowers})};
+    fingerprint:digest({codex,superpowers}),
+    ...(partialInventory?{diagnostics:['PLUGIN_INVENTORY_DELAYED']}:{})};
 }
 
 export function observeHost(ctx) {

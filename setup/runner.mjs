@@ -5,9 +5,12 @@ import {canonical,parseJSON,digest,sha,need} from './common.mjs';
 import {resolveSource} from './resolve.mjs';
 import {consentTarget,reviewTarget,projectAction} from './evidence.mjs';
 import {projectTrial,verifyFirstUse,projectTrialLive} from './trial.mjs';
-import {inspectReadiness} from './machine.mjs';
+import {actionContext,inspectReadiness} from './machine.mjs';
+import {planReader,ensureReader,checkReader} from './reader.mjs';
+import {retryInfo,verifyRetry,verifyNoSupplyWrites} from './retry.mjs';
+import {resourceSummary} from './requirements.mjs';
 import {accept,intent,begin,nextStep,closedLoop,interpret} from './engine.mjs';
-import {load,save,locked,stop,materialize,inputs,read,record,fingerprint} from './store.mjs';
+import {load,readJournal,save,saveHandoff,verifyJournalHistory,locked,stop,materialize,inputs,read,record,fingerprint} from './store.mjs';
 
 const {join}=path;
 const id=k=>typeof k==='string'&&/^[a-zA-Z0-9._-]{1,128}$/.test(k);
@@ -44,6 +47,17 @@ function priorClose(ctx){
  return {closed:{state:'CLOSED',trial:header.trial,receipt:digest(header),targetDigest:ctx.release,
   stageDigest:header.stage,fingerprint:header.fingerprint},trialSession:header.session,connections:digest(c)};
 }
+function activationDeadline(ctx,s,facts){
+ const head=persisted(ctx,'control',['EW12','trial-owner']);
+ need(head.state==='CLOSED'&&id(head.operation)&&head.parent===facts.session&&
+   head.account===digest(facts.account)&&head.device===ctx.device&&
+   head.stage===s.engine.stage&&digest(head)===s.engine.closed&&s.closed?.receipt===s.engine.closed&&
+   same(head,persisted(ctx,'evidence',['EW12','trial-owner',head.operation])),'CLOSED');
+ const deadline=Date.parse(head.expires);
+ need(typeof head.expires==='string'&&head.expires.endsWith('Z')&&Number.isFinite(deadline),'CLOSED_EXPIRY');
+ return {expires:head.expires,expired:Date.parse(ctx.now)>=deadline};
+}
+const waitForTrial=(s,expires)=>want('WAIT_TRIAL_REOPEN','renew-trial-before-activation',{flow:s.flow,expires});
 function checkSample(ctx,sample){
  need(sample&&/^[0-9a-f]{32}$/.test(sample.operation)&&sample.samples===digest(sample.receipt),'SAMPLE');
  const folder=join(ctx.control,'d1','s-'+ctx.release.slice(0,12)+'-'+sample.operation.slice(0,12));
@@ -100,7 +114,7 @@ function trialData(ctx,s,action,facts,obs,io,published=false) {
 }
 function status(ctx,s){
  return {state:'STATUS',installed:ctx.installed,staged:ctx.staged??false,supplied:ctx.supplied??false,
-  release:ctx.release,issues:ctx.issues,pending:ctx.outstanding??[],flow:s?.flow??null,
+  release:ctx.release,issues:ctx.issues,readiness:ctx.readiness??null,pending:ctx.outstanding??[],flow:s?.flow??null,
   next:s?nextStep(s.engine).state:null,operation:s?.engine.pending?.operationKey??null,
   last:s?.engine.last??null,verified:!!(s?.engine.verified&&ctx.installed==='current'&&
     digest(ctx.active)===s.active&&!ctx.issues.length&&!ctx.pending&&!ctx.unknown)};
@@ -118,10 +132,84 @@ function create(ctx,action,facts,prior){
  return s;
 }
 const checkOwner=(ctx,f,s)=>need(Object.entries(scope(ctx,f)).every(([k,v])=>s[k]===v),'OWNER_CHANGED');
-function outstanding(ctx,s){
+function outstanding(s){
  if(s.engine.pending||s.engine.hold||s.engine.skillRetry)return true;
  if(s.engine.position<s.engine.sequence.length)return true;
  return s.engine.last==='ACTIVE'&&!s.engine.verified;
+}
+const handoffCommits=new Set([
+ '461deb6f3e2328ac6cf74c11b1e31e0eeb19224d',
+ '34ae3a2dab2bdaefa89644d18109dabebdacc78b',
+]);
+const handoffRequests=new Set(['install','update','repair','check','preflight']);
+const releaseReplies={
+ preflight:'READY',withdraw:'READY','trial-cancel':'CANCELLED',rollback:'ROLLED_BACK',
+ uninstall:'UNINSTALLED',recover:'RECONCILED',check:'ACTIVE',
+};
+function completedReply(ctx,s){
+ const r=s.reply;
+ if(!r||!id(r.operationKey)||s.performed?.at(-1)!==r.operationKey||r.exit!==0||
+    !Object.hasOwn(releaseReplies,r.action)||releaseReplies[r.action]!==r.state||
+    s.engine.sequence.at(-1)!==r.action||s.engine.last!==r.state)return false;
+ if(r.action==='preflight'){
+  return r.operation===r.operationKey&&r.release===ctx.release&&r.rid===ctx.rid&&
+    Array.isArray(r.items)&&r.items.length>0&&r.items.every(item=>item.state==='READY');
+ }
+ if(r.action==='check'){
+  return same(s.check,r)&&s.firstUse&&s.engine.verified===digest(s.firstUse)&&
+    s.firstUse.check===digest(r)&&r.targetDigest===ctx.release&&ctx.installed==='current';
+ }
+ return true;
+}
+function previousJournal(ctx,s){
+ const closed=!outstanding(s)&&!ctx.pending&&!ctx.unknown&&s.active===digest(ctx.active);
+ const eligible=!!(closed&&handoffCommits.has(s.commit)&&s.release===ctx.release&&completedReply(ctx,s));
+ return {state:closed?'CLOSED':'RECONCILE',eligible,release:s.release,commit:s.commit,flow:s.flow,
+   journal:digest(s),operation:s.engine.pending?.operationKey??s.reply?.operationKey??null};
+}
+function verifyHandoff(ctx,request,s,f,confirmation){
+ const observed=previousJournal(ctx,s);
+ need(handoffRequests.has(request)&&observed.eligible&&!(ctx.outstanding??[]).length,'HANDOFF_PENDING');
+ need(s.account===f.account,'HANDOFF_OWNER');
+ const target={source:'app.userMessage',decision:confirmation?.decision,previousCommit:observed.commit,
+   previousFlow:observed.flow,previousOperation:observed.operation,previousJournal:observed.journal};
+ need(id(target.decision)&&same(confirmation,target),'HANDOFF_CONFIRMATION');
+ const {reviewed}=originalEvidence(ctx,s,f);
+ const decision=reviewed.consent?.decision;
+ need(id(decision)&&target.decision!==decision&&(!f.consent||
+   (f.consent.decision!==target.decision&&f.consent.decision!==decision)),'HANDOFF_CONSENT');
+ return target;
+}
+function originalEvidence(ctx,s,f){
+ const observed=previousJournal(ctx,s);
+ verifyJournalHistory(ctx,s);
+ const actual=inputs(ctx);
+ need(actual.owner&&actual.live&&same(s.inputs,actual)&&f.access?.pending===null,'HANDOFF_INPUTS');
+ const owner=record(join(ctx.control,'d1/owner.json'));
+ const live=record(join(ctx.control,'d1/live.json'));
+ need(digest(owner)===actual.owner&&digest(live)===actual.live&&owner.account===s.account&&
+   owner.session===s.session&&owner.home===ctx.home&&owner.artifactDigest===ctx.release&&
+   live.account===s.account&&live.session===s.session,'HANDOFF_INPUTS');
+
+ const order=s.order;
+ const proofKey=key=>typeof key==='string'&&/^[a-f0-9]{64}$/.test(key);
+ need(Array.isArray(order?.proofKeys)&&order.proofKeys.every(proofKey)&&
+   order.proofKeys.includes(order.request)&&order.proofKeys.includes(order.review?.evidence),'HANDOFF_EVIDENCE');
+ const proof=key=>{
+  const bytes=read(join(ctx.control,'proofs',key));
+  need(bytes&&sha(bytes)===key,'HANDOFF_EVIDENCE');
+  return bytes;
+ };
+ for(const key of order.proofKeys)proof(key);
+ const reviewed=parseJSON(proof(order.request));
+ const review=parseJSON(proof(order.review.evidence));
+ const bound=reviewed.target;
+ need(reviewed.action===s.reply.action&&reviewed.operation===observed.operation&&
+   bound?.commit===s.commit&&bound.release===ctx.release&&bound.home===ctx.home&&bound.user===ctx.user&&
+   bound.device===ctx.device&&bound.account===f.account&&bound.session===s.session&&digest(bound)===order.consent&&
+   review.input===order.request&&review.hostFingerprint===order.host&&review.session===order.review.session&&
+   review.turn===order.review.turn&&review.status==='completed'&&review.result==='PASS','HANDOFF_EVIDENCE');
+ return {owner,reviewed,proof};
 }
 // The inner installer owns slot creation, withdrawal and physical reconciliation.
 // Recover the number from physical records, never from a guessed retry number.
@@ -236,10 +324,31 @@ function choose(ctx,request,f,prev,input){
     ['activate','rollback','uninstall'].includes(prev.engine.pending.action),'ACTIVE_CHANGED');
   return {...prev,active:digest(ctx.active),engine,switchProof,interrupted:prev.engine.pending};
  }
+ if(!prev.engine.pending&&!prev.engine.hold&&!ctx.pending&&!ctx.unknown&&
+    prev.engine.request===request&&prev.engine.sequence[prev.engine.position]==='activate'&&
+    input.observations?.target){
+  checkOwner(ctx,f,prev);
+  need(prev.flow===input.flow&&prev.active===digest(ctx.active),'RECONCILE');
+  if(activationDeadline(ctx,prev,f).expired){
+   const old=prev.order?.trialDecisions;
+   const consent=f.consent;
+   need(Array.isArray(old)&&old.length===2&&old.every(id)&&id(consent?.trial)&&id(consent.withdrawal)&&
+     !old.includes(consent.trial)&&!old.includes(consent.withdrawal)&&consent.activation===null,'TRIAL_REAPPROVAL');
+   const {trial,closed:closedReceipt,...engine}=prev.engine;
+   const {closed,trialSession,origin,connections,...state}=prev;
+   return {...state,engine:{...engine,position:engine.sequence.indexOf('trial-open'),last:'STAGED'}};
+  }
+ }
+ if(!prev.engine.pending&&!prev.engine.hold&&prev.check&&!prev.engine.verified&&request==='check'&&
+    prev.engine.last==='ACTIVE'&&prev.engine.position===prev.engine.sequence.length){
+  checkOwner(ctx,f,prev);
+  need(prev.flow===input.flow&&!ctx.pending&&!ctx.unknown,'RECONCILE');
+  return {...prev,engine:{...prev.engine,position:prev.engine.sequence.lastIndexOf('check')}};
+ }
  if(!prev.engine.pending&&prev.check&&['uninstall','rollback'].includes(request)){
   checkOwner(ctx,f,prev);return create(ctx,request,f,prev);
  }
- if(outstanding(ctx,prev)){
+ if(outstanding(prev)){
   need(prev.engine.request===request&&input.flow===prev.flow,'RESUME_REQUIRED');
   checkOwner(ctx,f,prev);return prev;
  }
@@ -368,13 +477,27 @@ function execute(ctx,s,prev,action,f,obs,projection,request,io) {
  const pending={...s,activeImage:ctx.active,expectedInputs,engine:intent(s.engine,action,operation),inputs:original,
   performed:[...s.performed,operation],order:{at:ctx.now,request:digest(request),
    proofKeys:[...projection.proofs.keys()],review:f.review,consent:f.consent.target,
-   windows:f.windows,budget:f.budgetControls??null,host:f.hostFingerprint}};
+   windows:f.windows,budget:f.budgetControls??null,host:f.hostFingerprint,
+    ...(action==='trial-close'?{trialDecisions:[f.consent.trial,f.consent.withdrawal]}:{})}};
  return locked(ctx,()=>{
-  need(same(load(ctx),prev)&&same(original,inputs(ctx)),'CHANGED_STATE');
-  recheck(ctx,s,f,io,action);
+  let reply;
+  const migrating=!!(prev&&prev.commit!==ctx.commit);
+  const before=migrating?readJournal(ctx):load(ctx);
+  need(same(before,prev)&&same(original,inputs(ctx)),'CHANGED_STATE');
+  const checked=recheck(ctx,s,f,io,action);
+  if(ctx.retry){
+   const fresh=verifyRetry(checked,prev,f,s.handoff,originalEvidence(checked,prev,f));
+   need(same(fresh,ctx.retry),'RETRY_CHANGED');
+  }else if(migrating)verifyHandoff(checked,s.engine.request,prev,f,s.handoff);
+  if(ctx.readerCopy)ensureReader(ctx,ctx.readerCopy);
+  if(action==='activate'){
+   const {expires,expired}=activationDeadline(checked,s,f);
+   if(expired)return waitForTrial(s,expires);
+  }
   if(s.switchProof&&action==='recover')need(same(s.switchProof,switchEvidence(ctx,prev,f)),'CHANGED_STATE');
   if(action==='withdraw'||s.continuation)need(originalSupply(ctx,f)===operation,'SUPPLY_INTENT');
-  save(ctx,pending,prev);
+  if(migrating)saveHandoff(ctx,pending,prev);
+  else save(ctx,pending,prev);
   try{
    materialize(ctx,projection,original);
    const current=recheck(ctx,s,f,io,action);
@@ -383,7 +506,12 @@ function execute(ctx,s,prev,action,f,obs,projection,request,io) {
    const submitted=inputs(ctx);
    need(submitted.owner===digest(projection.owner)&&submitted.live===digest(projection.live),'CHANGED_INPUT');
    stop(ctx);
+   if(ctx.retry)verifyNoSupplyWrites(current);
+   if(ctx.readerCopy)checkReader(ctx,ctx.readerCopy);
    const out=io.invoke(ctx,action);
+   if(Number.isInteger(out?.exit)&&out.result&&typeof out.result==='object'){
+    reply={...out.result,exit:out.exit,action,operationKey:operation};
+   }
    const next=settle(ctx,pending,action,operation,out,obs,projection,io);
    save(ctx,next,pending);
    const result=nextStep(next.engine,{authorized:true,checks:[],events:next.events,activation:false});
@@ -391,7 +519,7 @@ function execute(ctx,s,prev,action,f,obs,projection,request,io) {
      next:result.action??result.next,operation,receipt:next.reply};
   }catch(e){
    const code=/^[A-Z0-9_]{1,60}$/.test(e.code)?e.code:'ACTION_UNKNOWN';
-   save(ctx,{...pending,firstError:code},pending);
+   save(ctx,{...pending,...(reply?{reply}:{}),firstError:code},pending);
    return want('RECONCILE','inspect-original',{code,flow:s.flow,operation});
   }
  });
@@ -401,33 +529,77 @@ export function drive(ctx,request,input,io={}) {
  const {facts:f,observations:obs={}}=input;
  if(ctx.issues.includes('STOP')||f?.stopped===true)return want('STOPPED','respect-stop');
  if(input.goal!==undefined&&!['plan','resume'].includes(request))need(interpret(input.goal)===request,'GOAL');
- const prev=load(ctx);
- if(request==='status')return status(ctx,prev);
- if(request==='plan'){
+ const journal=readJournal(ctx);
+ const prior=journal&&(journal.release!==ctx.release||journal.commit!==ctx.commit)?previousJournal(ctx,journal):null;
+ const candidate=retryInfo(ctx,journal);
+ const retrying=!!(candidate&&['resume','recover'].includes(request));
+ const prev=prior&&!input.handoff&&!retrying?null:journal;
+ if(request==='status'||request==='plan'){
+  const reported={...status(ctx,prior?null:prev),...(prior?{previousJournal:prior}:{}),
+   ...(candidate?{retry:candidate}:{})};
+  if(request==='status')return reported;
   const plan=begin('install',ctx);
-  return {...status(ctx,prev),state:'PLAN',sequence:plan.sequence,hold:plan.hold,
-    issues:inspectReadiness(ctx,f),licenses:ctx.publication?.licenses};
+  const checks=inspectReadiness(ctx,f,'samples');
+  const issues=f?checks:[...new Set([...ctx.issues,...checks.filter(code=>code==='DISK')])];
+  return {...reported,state:'PLAN',sequence:plan.sequence,hold:plan.hold,issues,
+    pendingChecks:f?[]:['NATIVE_HOST'],licenses:ctx.publication?.licenses};
  }
- if(!f)return want('WAIT_HOST','observe-account-permissions-and-tools',{issues:ctx.issues});
+ if(retrying){
+  need(!input.handoff&&input.flow===candidate.flow&&input.operation===candidate.operation,'RETRY_IDENTITY');
+  if(!input.retry)return want('WAIT_RETRY_APPROVAL','review-rejected-samples',{retry:candidate});
+ }else need(input.retry===undefined,'RETRY_NOT_AVAILABLE');
+ if(prior&&!retrying&&(!prior.eligible||!handoffRequests.has(request)))return want(
+  prior.state==='RECONCILE'?'RECONCILE':'BLOCKED','inspect-previous-journal',
+  {code:'PREVIOUS_JOURNAL',previousJournal:prior});
+ if(prior&&!retrying&&!input.handoff)return want('WAIT_HANDOFF','confirm-previous-journal',{previousJournal:prior});
+ need(prior||input.handoff===undefined,'HANDOFF_CONFIRMATION');
+ if(!f)return want('WAIT_HOST','observe-account-permissions-and-tools',{issues:ctx.issues,readiness:ctx.readiness??null});
  if(!f.authorized||f.consent?.revoked)return want('BLOCKED','authorization');
- const s=choose(ctx,request,f,prev,input);
+ if(!retrying&&prev?.engine.pending&&!ctx.pending&&!ctx.unknown&&['recover','resume'].includes(request)){
+  checkOwner(ctx,f,prev);
+  need(prev.flow===input.flow,'FLOW');
+  const {action,operationKey:operation}=prev.engine.pending;
+  const received=prev.reply?.action===action&&prev.reply?.operationKey===operation;
+  return want('RECONCILE','inspect-original-receipt',
+    {code:received?'RECEIPT_NOT_SETTLED':'MISSING_OUTCOME',flow:prev.flow,action,operation,
+      firstError:prev.firstError??(received?prev.reply.code??null:null)});
+ }
+ const retryEvidence=retrying?verifyRetry(ctx,journal,f,input.retry,originalEvidence(ctx,journal,f)):null;
+ const handoff=prior&&!retrying?verifyHandoff(ctx,request,journal,f,input.handoff):null;
+ const s=retrying?create(ctx,'install',f,journal):handoff?create(ctx,request,f,journal):choose(ctx,request,f,prev,input);
+ if(retrying){
+  s.flow=journal.flow;
+  s.handoff=input.retry;
+  s.engine.attempt=journal.engine.attempt;
+ }
+ if(handoff){
+  s.handoff=handoff;
+  s.flow=digest([s.flow,handoff]);
+  need(input.flow===undefined||input.flow===s.flow,'FLOW');
+ }
  const flow=s.flow;
  if(s.engine.hold||s.engine.pending)return {...nextStep(s.engine),flow};
  need(s.active===digest(ctx.active),'ACTIVE_CHANGED');
  const action=s.engine.sequence[s.engine.position];
  if(!action&&s.engine.last!=='ACTIVE')return {...nextStep(s.engine),flow};
  const issues=inspectReadiness(ctx,f,action??'check');
- if(issues.length)return want('BLOCKED','resolve-prerequisites',{issues,flow});
+ const readiness=ctx.capacity?{...ctx.readiness,storage:resourceSummary(ctx,action??'check',f)}:ctx.readiness??null;
+ if(issues.length)return want('BLOCKED','resolve-prerequisites',{issues,readiness,flow});
  if(!f.consent)return want('WAIT_CONSENT','present-terms-and-batch',{flow,licenses:ctx.publication.licenses,actions:s.engine.sequence});
  const terms=consentTarget(ctx,f);
  if(!f.consent.target)return want('WAIT_CONSENT','verify-user-decision',{flow,target:digest(terms),consentTarget:terms});
- need(f.consent.target===digest(terms)&&f.consent.approved===true&&f.consent.revoked===false,'CONSENT');
+ need(f.consent.target===digest(terms)&&f.consent.approved===true&&f.consent.revoked===false,
+  handoff?'HANDOFF_CONSENT':'CONSENT');
  if(request==='trial-live')return liveUpdate(ctx,s,f,obs,io);
+ const deadline=action==='activate'?activationDeadline(ctx,s,f):null;
+ if(deadline?.expired)return waitForTrial(s,deadline.expires);
  const step=currentStep(ctx,s,f,obs,input.refreshed);
+ if(step.state==='WAIT_FIRST_USE'&&s.order?.consent!==f.consent.target){
+  return want('WAIT_COLD_CHECK','check-with-current-authorization',{flow});
+ }
  if(step.state==='WAIT_FIRST_USE'&&obs.firstUse){
   need(!ctx.pending&&!ctx.unknown&&ctx.installed==='current'&&s.check&&s.trialSession&&
-   same(s.inputs,inputs(ctx))&&f.consent.actions.includes('check')&&f.scopes.includes('INSTALL')&&
-   s.order.consent===f.consent.target,'FIRST_USE');
+   same(s.inputs,inputs(ctx))&&f.consent.actions.includes('check')&&f.scopes.includes('INSTALL'),'FIRST_USE');
   const proof=verifyFirstUse(ctx,f,{...obs.firstUse,check:s.check,trialSession:s.trialSession});
   return locked(ctx,()=>{
    recheck(ctx,s,f,io,'check');
@@ -436,27 +608,36 @@ export function drive(ctx,request,input,io={}) {
    return {state:'VERIFIED',flow,proof:digest(proof)};
   });
  }
- if(step.state!=='RUN')return {...step,flow};
+ if(step.state!=='RUN')return {...step,flow,readiness,...(deadline?{expires:deadline.expires}:{})};
  checkInputs(prev,inputs(ctx));
- const retry=s.engine.skillRetry??(action==='withdraw'?originalSupply(ctx,f):
+ const retry=(retrying?candidate.operation:null)??s.engine.skillRetry??(action==='withdraw'?originalSupply(ctx,f):
    action==='recover'?obs.port?.broOperation:s.continuation?.operationKey);
  if(s.continuation)need(retry===originalSupply(ctx,f),'SUPPLY_INTENT');
  const operation=retry??'ew-'+digest([flow,s.engine.attempt,action,s.active,s.switchProof??null]).slice(0,32);
  if(!retry)need(!s.performed.includes(operation),'REPLAY');
  if(input.operation!==undefined)need(operation===input.operation,'OPERATION');
- const c={...ctx,operation};
+ const c={...actionContext(ctx,action,f),operation};
  const p=trialData(c,s,action,f,obs,io);
- const target=reviewTarget(c,action,f,p.links);
+ if(retryEvidence)c.retry=retryEvidence;
+ // Refuse invalid scopes and paths before reading a requested cache file.
+ if(f.packages?.['git.reader']&&!c.supplied)reviewTarget(c,action,f,p.links);
+ const readerCopy=planReader(c,action,f);
+ if(retryEvidence)need(readerCopy,'RETRY_READER');
+ if(readerCopy)c.readerCopy=readerCopy;
+ const applied=readerCopy?{...f,packages:{...f.packages,'git.reader':readerCopy.target}}:f;
+ const target=reviewTarget(c,action,applied,p.links);
  const key=digest(target);
  need(/^[a-f0-9]{64}$/.test(f.hostFingerprint),'HOST_FINGERPRINT');
  if(!f.review)return want('WAIT_REVIEW','obtain-independent-review',{action,flow,operation,
-  input:key,reviewTarget:target,hostFingerprint:f.hostFingerprint});
+  input:key,reviewTarget:target,hostFingerprint:f.hostFingerprint,readiness,
+  ...(handoff?{handoff}:{}),...(deadline?{expires:deadline.expires}:{})});
  const r=f.review;
  need(input.operation===operation&&input.reviewRecord&&
   same(input.reviewRecord,{session:r.session,turn:r.turn,status:r.status,result:r.result,
     input:key,hostFingerprint:f.hostFingerprint})&&digest(input.reviewRecord)===r.evidence,'REVIEW_RECORD');
- const projected=projectAction(c,action,f,p.links);
- for(const [k,v] of [[key,canonical(target)],[r.evidence,canonical(input.reviewRecord)],...p.proofs]){
+ const projected=projectAction(c,action,applied,p.links);
+ const handoffProof=handoff||retryEvidence?[[digest(s.handoff),canonical(s.handoff)]]:[];
+ for(const [k,v] of [[key,canonical(target)],[r.evidence,canonical(input.reviewRecord)],...handoffProof,...p.proofs]){
   need(!projected.proofs.has(k)||projected.proofs.get(k).equals(v),'PROOF_CONFLICT');
   projected.proofs.set(k,v);
  }

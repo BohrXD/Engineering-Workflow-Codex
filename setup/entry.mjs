@@ -4,7 +4,8 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {canonical,parseJSON,need,sha} from './common.mjs';
 import {sourceContext,drive} from './runner.mjs';
-import {inspectMachine,readIdentity,directoryKey} from './machine.mjs';
+import {hostPrerequisites,inventoryCoverage,resourceSummary} from './requirements.mjs';
+import {inspectMachine,inspectReadiness,readIdentity,directoryKey} from './machine.mjs';
 import {observeHost,normalizeFacts,commitTrialLive} from './host.mjs';
 import {read} from './store.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -36,10 +37,41 @@ function run(){
   return ctx;
  };
  const ctx=inspect();
- if(ctx.issues.includes('STOP')||!input.facts||input.facts.stopped||['status','plan'].includes(action))return drive(ctx,action,input);
- const host=observeHost(ctx);
- const facts=normalizeFacts(ctx,input.facts,host);
- return drive(ctx,action,{...input,facts},{
+ if(ctx.issues.includes('STOP')||!input.facts||action==='status')return drive(ctx,action,input);
+ // Plan remains account-free by default. A caller's claimed host row never
+ // substitutes for the signed AppX observation, even in the read-only report.
+ const planning=action==='plan';
+ const raw=input.facts;
+ const observedChecks=hostPrerequisites(ctx,raw);
+ const summary=(facts,measured)=>({
+  ...ctx.readiness,hostObserved:measured,
+  archives:inventoryCoverage(ctx.capacity.sources,facts),
+  storage:resourceSummary(ctx,'samples',facts)
+ });
+ function deferred(extra){
+  const pre=drive(ctx,'plan',{...input,facts:undefined});
+  const requested=inspectReadiness(ctx,{...raw,host:undefined},'samples').filter(k=>k!=='SUPERPOWERS');
+  const issues=[...new Set([...pre.issues,...requested,...extra])];
+  return {...pre,issues,readiness:summary(raw,false),pendingChecks:['NATIVE_HOST']};
+ }
+ if(planning&&input.observeHost!==true)return deferred(observedChecks);
+ if(observedChecks.length){
+  if(planning)return deferred(observedChecks);
+  return {state:'BLOCKED',code:observedChecks[0],issues:observedChecks,
+    readiness:ctx.readiness,next:'resolve-prerequisites'};
+ }
+ let host,facts;
+ try{
+  host=observeHost(ctx);
+  // Validate timestamps after observation as well as before it.
+  ctx.now=new Date().toISOString();
+  facts=normalizeFacts(ctx,raw,host);
+ }catch(e){
+  if(!planning)throw e;
+  return deferred([/^[A-Z0-9_]{1,60}$/.test(e.code)?e.code:'HOST_OBSERVATION']);
+ }
+ ctx.readiness=summary(facts,true);
+ const reply=drive(ctx,action,{...input,facts},{
   inspect,commitTrialLive,directoryKey:folder=>directoryKey(readIdentity(folder)),
   invoke(c,k){
    const now=observeHost(c);
@@ -47,6 +79,7 @@ function run(){
    return invoke(c,k);
   }
  });
+ return host.diagnostics?.length?{...reply,diagnostics:host.diagnostics}:reply;
 }
 try{
  const reply=run();

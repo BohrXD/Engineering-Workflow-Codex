@@ -5,7 +5,7 @@
 ## 1. 先确定项目和版本
 
 1. 对“给我安装EW”或“Install EW”，通过可用的官方搜索入口核对全名 Engineering Workflow for Codex、发布者 BohrXD、仓库 `BohrXD/Engineering-Workflow-Codex`、数字 ID 1512546798 和用途。首次在空目录查找时记录实际查询、候选和误选情况。已知链接、已装 EW 和可见的项目技能不能计作裸查成功。发现多个可信候选时只澄清来源。
-2. 按[发行规程](../release/README.md)核对独立来源、标签实际目标、安装资产和脚本原件。无先验返回 `WAIT_SOURCE`，离线需已有同版外部收据。只有预发行 v1.2.0-d01.7.setup.2，未明确选择时停在 `WAIT_CHANNEL`。用户要求稳定版时禁止替代。
+2. 按[发行规程](../release/README.md)核对独立来源、标签实际目标、安装资产和脚本原件。无先验返回 `WAIT_SOURCE`，离线需已有同版外部收据。只有预发行 v1.2.0-d01.7.setup.3，未明确选择时停在 `WAIT_CHANNEL`。用户要求稳定版时禁止替代。
 3. 取得脚本可用系统 Windows PowerShell 5.1 或 Windows 上的 PowerShell 7，完整核验后从短路径的全新目录取得实际材料。独立签收生成 `pin={repository,repositoryId,tag,commit,tree,sha256,size}`。取得脚本返回 `observed`、`offline`、`channel` 及在线时的 `remote`。逐项复核并合为 `source`，不得用同一自报数据填充两组依据。外层 commit 对应实际附注标签所指的提交，内包制作提交另查[目录](channel.json)。
 
 ## 2. 根命令及首次请求
@@ -97,3 +97,30 @@
 **供料或撤回中断。** 先从 Status 与原意图核实同一用户、设备、槽、目标、引用、`flow` 和供料 `operation`。供料中断用 Resume，撤回中断用 Withdraw，均保留原 flow，`facts.access.pending` 必须是原供料 operation。重新核实授权和最新观察，将更新后的事实提交本动作的独立复核，按返回的原号续接。缺原件、错号、归属不明或副作用不确定时保留现场，不重发，不转普通 Recover。
 
 只有当前受信父能确认原件来源和决定。不得清除 STOP、迁移其他设备的批准、改写未决号或用模拟观察签收。
+
+## 兼容性清点与回执接续
+
+安装助手 1.0.0-preview.3 适用原运行时 1.2.0-d01.7。请在下载外部原档及写入用户目录前，先核对安装介质，再按本节清点实际前件。严禁删除未决记录、手写历史、复用旧批准或在结果未知时重发。
+
+### 先用 Plan，集中看所有已知缺项
+
+1. 首轮只交已核的 `source,selection` 给 `-Action Plan -HostInput`。这一步可还原并核验发行目录下的介质，不申请用户安装，不查询账号。核对 `issues`、`hold`、`pending`、`previousJournal`、`retry`、`pendingChecks` 和 `readiness`。无原生观察时 `NATIVE_HOST` 属于待核项。只要有待核、冲突或未知就不能据此宣布全部可用。
+2. 已获准读取账号与插件、原生父已核当前会话和账号关联后，可再次使用 Plan，交完整当次 `facts` 并在顶层指定 `observeHost=true`。此时读同包真实宿主，检查授权作用域、时间、费用、技能和实际能力。先看 `readiness.hostObserved` 和 `pendingChecks`，再看 `issues`。不得把未测能力填成 true。仅 READ 可做只读核对，缺 INSTALL 或 SAMPLES 时对安装计划仍报告 SCOPE。试用和激活仍单独核权。未明确要求本轮观察时只做可得的本地核对。普通 Preflight 主要验来源，不能替代整套安装条件检查。
+3. `readiness.instructions` 是全局文件与受管片段的字节数。项目指令读取预算不等于全局注册写入上限。不会改写配置来扩容。若有非空覆盖文件、受管片段冲突、编码错误、旧版迁移对不齐，或可证明写前和写后两个映像本身就超过内层事务容量，会停止相关操作。保留所有原文。真实加载要在新普通会话中另验。
+4. `storage` 区分已核卷的可用字节、操作预留和本次槽分配。无事实时还应核可能的 Git 临时空间。此为准入估算，原安装器会按真实用量、授权和最终卷复核。归档数量与来源覆盖预测不代表字节已经验证。目录错位、访问权、用户根长度、内层 Windows 和应用卷布局均可能单独阻断。若 `APP_GENERATION_CONFLICT`，先查是否有不同代的 Store 进程，不能自动关闭用户应用。若 `PLUGIN_INVENTORY_DELAYED`，外层观察到插件分批出现，需核本次有效清单的稳定性。内层 .7 仍有自己的发现与身份规则，不能借外层成功跳过。
+5. 完成试用时保留 `CLOSED` 的原生登记与有效期。遇 `WAIT_TRIAL_REOPEN`，由同一原父在同一 flow 重新选用原 Install、Update 或 Repair，提交全新试用项目、试用及撤回决定，先将 activation 留为 null，重新审核并走真实试用，撤回后再单独批准。若首次验证之前授权已更新而收到 `WAIT_COLD_CHECK`，同一安装父携同一 flow 用新权执行 Check 和独立复核，再接回首次使用。不能用过期观察代签。
+
+### 首次 samples 被 git.reader 拒绝时按原号重试
+
+原测试版 preview.2 的无扩展名 Windows 缓存可能导致 6 组 Git 来源全部 DENY / READER。请保留原档、原安装目录、历史、回执及原会话。在独立新目录取得本版。在当前设备原用户域中继续，绝不能把旧的身份、审核、许可或批准复制进新版本。
+
+1. 使用本版的 Status 或 Plan 取回 `retry`。这是候选提示，含原 `flow, operation, previousJournal, receipt`。历史状态仍显示 RECONCILE 合理。只有这个特定入口可以继续确认。没有 retry 时查原回执和真实物理状态，不能人工拼一个。
+2. 由原父核对旧版本、原账户、同一设备、原会话、操作编号、审批证据和原始失败回执，并确认安装前像不变。只支持 .setup.2 首次 Install 的首个 samples、明确的源校验失败、Git 读取器拒绝且尚未进入供料写入的情况。已有 R、A1、P1 实物或其他未决、记录损坏、缺少明确失败依据，均不允许这样重试。此分支的 `facts.access.pending` 为 null，原供料操作号放在顶层。
+3. 使用原会话的 Resume 或 Recover。顶层传原 `flow,operation` 以及本次已核的 `source,selection,facts`。可先不传 retry 取得 `WAIT_RETRY_APPROVAL`。用户明确批准复核后按原号再试，父会话把完整返回的四个字段与 `source='app.userMessage'`、`decision=本次真实确认消息标识` 组成 `retry` 对象。不得自行编造决定。填写新的许可、完整的实际缓存映射和独立的读取器执行权，离线使用 `facts.https=[]`，不能用未经核实的原始树或流替代 Git 档。映射中可继续提供原无扩展名缓存，也可提供已验证同字节的 .exe。
+4. 在同一 Resume 或 Recover 请求上按 `WAIT_CONSENT`、`WAIT_REVIEW` 继续，保留同一 retry 对象和原号。独立审查者必须比对新审核输入中的 `retry`、`readerCopy`、目标目录和全部受影响的文件、许可与权利。审核后助手只在受管的 `EngineeringWorkflow/Readers/<SHA-256>/7zr.exe` 独占生成已核原字节副本，已有同版副本经核后复用。来源和副本都要符合本版许可清单中的长度和 SHA-256。原档不改名，不覆盖已有异物，不执行未知文件。
+5. 只在重新核实且审核通过后才调用原 samples。出现 `WAIT_SKILLS` 按原号刷新，`WAIT_EVENTS` 时取内层新给的样件编号，与仍沿用的外层供料号分开。完成本次重试交接后，后续 Resume 只带当前 flow 和后续各自的审核资料，移除 retry 及上一动作的 operation、reviewRecord、facts.review，不能反复提交旧重试。此处不代表已完成激活。
+
+### 其他旧状态
+
+- 旧工作已结束且无未决时，先读 Plan 或 Status 的 `previousJournal`。只有助手确认 eligible 的已知上版和同一运行时才可提出独立新动作。单独确认后，`handoff` 取 source、decision、previousCommit、previousFlow、previousOperation、previousJournal，分别使用 app.userMessage、本次移交确认和旧状态里对应的 commit、flow、operation、journal。保留原件，重新核准新版本的许可和审核，使用新 flow。这个入口不适用于上面的拒绝重试。
+- 只有外层意图、没有可靠回复时保留 `MISSING_OUTCOME`；已有未结清回复时保留 `RECEIPT_NOT_SETTLED`。都先查明确的动作和真实登记，不能仅凭内层 pending 为空就重发。已产生物理未决时仍按所属版本和原始操作对账。

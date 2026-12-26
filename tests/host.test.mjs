@@ -38,9 +38,9 @@ function setup(home='D:\\Controlled') {
   const {rid,rights}=doc.supply;
   const release=meta.artifactDigest,originMachine=digest('origin');
   const publication={repository:'BohrXD/Engineering-Workflow-Codex',repositoryId:1512546798,
-    runtime:meta.version,setup:'1.0.0-preview.2',tag:'v'+meta.version+'.setup.2',channel:'preview',
+    runtime:meta.version,setup:'1.0.0-preview.3',tag:'v'+meta.version+'.setup.3',channel:'preview',
     release,rid,rights,source:meta.source.commit,approval:meta.approval,originMachine,licenses,
-    asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.2-win-x64.zip'};
+    asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.3-win-x64.zip'};
   const ctx={lock:structuredClone(lock),doc,user,home,desktop:true,appVersion,issues:[],active:null,
     now:'2026-12-26T08:01:00Z',base:path.join(root,'src'),control:path.win32.join(home,'AppData/Local/EngineeringWorkflow/Setup'),
     approval:parseJSON(read('kit/approval.json')),release,rid,rights,originMachine,publication,
@@ -139,7 +139,7 @@ function harness(t) {
     assert.ok(exe.toLowerCase().endsWith('\\windowspowershell\\v1.0\\powershell.exe'));
     assert.ok(args.includes('-NoProfile') && args.at(-1).endsWith('host.ps1'));
     assert.ok(options.windowsHide);
-    return {status:0,stdout:canonical(state.snapshot),stderr:Buffer.alloc(0)};
+    return {status:state.probeCode?2:0,stdout:canonical(state.probeCode?{code:state.probeCode}:state.snapshot),stderr:Buffer.alloc(0)};
   });
   t.mock.method(child,'spawn',(exe,args,options)=>{
     assert.equal(exe,server);
@@ -147,7 +147,7 @@ function harness(t) {
     assert.equal(options.cwd,path.win32.dirname(exe));
     assert.ok(!('OPENAI_API_KEY' in options.env) && !('CODEX_HOME' in options.env));
     state.starts++;
-    let reads=0;
+    let reads=0,skillReads=0;
     const proc=new EventEmitter();
     proc.stdout=new PassThrough();
     proc.exitCode=null;
@@ -174,7 +174,8 @@ function harness(t) {
         } else {
           assert.equal(method,'skills/list');
           assert.deepEqual(params,{cwds:[options.cwd],forceReload:true});
-          result={data:[{cwd:options.cwd,skills:state.rows}]};
+          const skills=state.inventory?.[skillReads++]??state.rows;
+          result={data:[{cwd:options.cwd,skills}]};
         }
         proc.stdout.write(canonical({id,result}));
         done();
@@ -404,6 +405,79 @@ test('the registered desktop entry, not the App Server basename, identifies the 
   }
   delete s.files[s.entry];
   await assert.rejects(measureHost(ctx),{code:'APP_IDENTITY'});
+});
+
+test('reports the locked runtime system directory and AppX install layout without querying the account',async t=>{
+  const {ctx,state}=harness(t);
+  const old=process.env.SystemRoot;
+  t.after(()=>{if(old===undefined)delete process.env.SystemRoot;else process.env.SystemRoot=old;});
+  process.env.SystemRoot='D:\\Windows';
+  assert.equal(inspectDesktop(ctx,codex).desktopError,'APP_SYSTEM_LAYOUT');
+  process.env.SystemRoot='c:\\WINDOWS';
+  const original=state.snapshot.root;
+  state.snapshot.root='D:\\WindowsApps\\'+fullName;
+  assert.equal(inspectDesktop(ctx,codex).desktopError,'APP_INSTALL_LAYOUT');
+  state.snapshot.root=original;
+  state.probeCode='APP_GENERATION_CONFLICT';
+  assert.equal(inspectDesktop(ctx,codex).desktopError,'APP_GENERATION_CONFLICT');
+  assert.equal(state.starts,0);
+});
+
+test('a partial plugin inventory is advisory once the complete locked inventory passes',async t=>{
+  const {ctx,state}=harness(t);
+  const baseline=await measureHost(ctx);
+  state.inventory=[state.rows.slice(0,1),state.rows];
+  const delayed=await measureHost(ctx);
+  assert.deepEqual(delayed.diagnostics,['PLUGIN_INVENTORY_DELAYED']);
+  assert.deepEqual({...delayed,diagnostics:undefined},{...baseline,diagnostics:undefined});
+  state.inventory=[[],state.rows];
+  assert.deepEqual(await measureHost(ctx),baseline);
+});
+
+
+test('Store generation conflict requires a different verified package in this session',{
+  skip:process.platform!=='win32'
+},()=>{
+  // Load one function AST from the production probe. Never execute its AppX or SID queries.
+  const script=String.raw`
+    $ErrorActionPreference='Stop'
+    $tokens=$null
+    $errors=$null
+    $ast=[Management.Automation.Language.Parser]::ParseFile($env:EW_TEST_HOST_SCRIPT,[ref]$tokens,[ref]$errors)
+    if ($errors) {throw ($errors -join '; ')}
+    $fn=$ast.Find({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and
+        $node.Name -eq 'Test-EwGenerationConflict'},$false)
+    if (!$fn) {throw 'Missing generation probe'}
+    . ([ScriptBlock]::Create($fn.Extent.Text))
+    Add-Type -TypeDefinition 'public static class EwAppProcess { public static bool Matches(int id, string package, string image) { return id == 7; } }'
+    function Get-Process {return $script:processes}
+    function New-Fixture($Image,$Id,$Session) {
+      $row=[pscustomobject]@{Path=$Image;Id=$Id;SessionId=$Session}
+      $row | Add-Member -MemberType ScriptMethod -Name Dispose -Value {}
+      return $row
+    }
+    $current='OpenAI.Codex_1.2.3.4_x64__2p2nqsd0c76g0'
+    $old='OpenAI.Codex_1.2.3.3_x64__2p2nqsd0c76g0'
+    $root='C:\Program Files\WindowsApps'
+    $script:processes=@(
+      (New-Fixture "$root\$current\app\ChatGPT.exe" 7 3)
+      (New-Fixture "$root\$old\app\ChatGPT.exe" 7 2)
+      (New-Fixture "$root\$old\app\ChatGPT.exe" 8 3)
+      (New-Fixture "$root\OtherApp_1.2.3.3_x64__2p2nqsd0c76g0\app\ChatGPT.exe" 7 3)
+      (New-Fixture 'C:\Temp\ChatGPT.exe' 7 3)
+    )
+    if (Test-EwGenerationConflict $current 3) {throw 'Unrelated process was treated as a conflict'}
+    $script:processes += (New-Fixture "D:\WindowsApps\$old\app\resources\codex.exe" 7 3)
+    if (!(Test-EwGenerationConflict $current 3)) {throw 'Verified second generation was missed'}
+    [Console]::WriteLine('PASS')
+  `;
+  const ps=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
+  const run=child.spawnSync(ps,['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')],{
+    cwd:root,env:{...process.env,EW_TEST_HOST_SCRIPT:path.join(root,'setup/host.ps1')},
+    windowsHide:true,timeout:10000,encoding:'utf8'
+  });
+  assert.equal(run.status,0,run.stderr);
+  assert.equal(run.stdout.trim(),'PASS');
 });
 
 if(process.env.EW_TEST_STORE==='1')test('real signed Windows App entry and its separate packaged server are both live',()=>{

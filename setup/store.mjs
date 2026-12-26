@@ -76,23 +76,40 @@ export function locked(ctx,fn) {
  }finally{db.close();}
 }
 
-export function load(ctx) {
+export function readJournal(ctx) {
  const data=read(join(area(ctx),'state.json'));
  if(!data)return null;
  const row=parseJSON(data,16<<20);
- need(row.schema==='EW.SetupJournal/1'&&row.key===digest(row.value)&&
-      row.value.release===ctx.release&&row.value.commit===ctx.commit&&
-      row.value.device===ctx.device&&row.value.user===ctx.user&&
-      row.value.identity===digest(ctx.identity),'JOURNAL');
- return row.value;
+ const value=row.value;
+ need(row.schema==='EW.SetupJournal/1'&&value&&row.key===digest(value)&&
+      /^[a-f0-9]{64}$/.test(value.release)&&/^[a-f0-9]{40}$/.test(value.commit)&&
+      value.device===ctx.device&&value.user===ctx.user&&value.identity===digest(ctx.identity),'JOURNAL');
+ return value;
 }
-export function save(ctx,value,previous) {
- const file=join(area(ctx),'state.json');
- need(digest(load(ctx))===digest(previous),'CHANGED_STATE');
- const packet=v=>({schema:'EW.SetupJournal/1',key:digest(v),value:v});
+export function load(ctx) {
+ const value=readJournal(ctx);
+ need(!value||(value.release===ctx.release&&value.commit===ctx.commit),'JOURNAL');
+ return value;
+}
+const packet=value=>({schema:'EW.SetupJournal/1',key:digest(value),value});
+export function verifyJournalHistory(ctx,value) {
+ const row=packet(value);
+ need(read(join(area(ctx),'history',row.key+'.json'))?.equals(canonical(row)),'HANDOFF_HISTORY');
+}
+function publishJournal(ctx,value,previous) {
  const row=packet(value);
  put(join(area(ctx),'history',row.key+'.json'),canonical(row));
- put(file,canonical(row),previous?digest(packet(previous)):null);
+ put(join(area(ctx),'state.json'),canonical(row),previous?digest(packet(previous)):null);
+}
+export function save(ctx,value,previous) {
+ need(digest(load(ctx))===digest(previous),'CHANGED_STATE');
+ publishJournal(ctx,value,previous);
+}
+export function saveHandoff(ctx,value,previous) {
+ need(previous.commit!==ctx.commit&&previous.release===ctx.release&&value.commit===ctx.commit&&
+   value.handoff.previousJournal===digest(previous)&&digest(readJournal(ctx))===digest(previous),'CHANGED_STATE');
+ verifyJournalHistory(ctx,previous);
+ publishJournal(ctx,value,previous);
 }
 export function materialize(ctx,prepared,original) {
  const {proofs,files,owner,live}=prepared;

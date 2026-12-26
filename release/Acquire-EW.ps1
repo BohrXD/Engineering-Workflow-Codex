@@ -10,8 +10,8 @@ $ErrorActionPreference = 'Stop'
 $utf8 = [Text.UTF8Encoding]::new($false, $true)
 $repo = 'BohrXD/Engineering-Workflow-Codex'
 $repoId = 1512546798
-$tag = 'v1.2.0-d01.7.setup.2'
-$asset = 'EW-1.2.0-d01.7-Setup-1.0.0-preview.2-win-x64.zip'
+$tag = 'v1.2.0-d01.7.setup.3'
+$asset = 'EW-1.2.0-d01.7-Setup-1.0.0-preview.3-win-x64.zip'
 $names = @($asset, 'EW-FILES.txt', 'SHA256SUMS')
 $api = "https://api.github.com/repos/$repo"
 $downloads = "https://github.com/$repo/releases/download/$tag"
@@ -45,26 +45,40 @@ function Get-EwHash([IO.Stream]$Stream) {
 
 # Metadata is read only from the exact GitHub API endpoints. For file bytes,
 # follow a bounded number of redirects to GitHub's own asset delivery hosts.
-function Get-EwBytes([uri]$Uri, [long]$Limit, [bool]$IsAsset) {
-    for ($i = 0; $i -lt 4; $i++) {
-        Confirm-EwSource ($Uri.Scheme -ceq 'https' -and $Uri.IsDefaultPort -and !$Uri.UserInfo)
-        if ($i -gt 0) {
-            Confirm-EwSource ($IsAsset -and $Uri.Host -cin @('release-assets.githubusercontent.com','objects.githubusercontent.com'))
-        }
-        $reply = $http.GetAsync($Uri, [Net.Http.HttpCompletionOption]::ResponseHeadersRead).GetAwaiter().GetResult()
-        try {
-            if ([int]$reply.StatusCode -in @(301,302,303,307,308)) {
-                $Uri = $reply.Headers.Location
-                continue
-            }
-            Confirm-EwSource ([int]$reply.StatusCode -eq 200 -and $reply.Content.Headers.ContentLength -le $Limit)
-            $reply.Content.LoadIntoBufferAsync($Limit).GetAwaiter().GetResult() | Out-Null
-            $data = $reply.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
-            Confirm-EwSource ($data.Length -gt 0 -and $data.Length -le $Limit)
-            return ,$data
-        } finally { $reply.Dispose() }
+function Wait-EwTransfer([Threading.Tasks.Task]$Task,[Threading.Tasks.Task]$Deadline) {
+    $finished = [Threading.Tasks.Task]::WhenAny([Threading.Tasks.Task[]]@($Task,$Deadline)).GetAwaiter().GetResult()
+    if ([object]::ReferenceEquals($finished,$Deadline)) {
+        throw 'WAIT_SOURCE NETWORK_TIMEOUT: GitHub did not complete the response. Retry acquisition or use independently verified local assets.'
     }
-    throw 'WAIT_SOURCE'
+}
+function Get-EwBytes([uri]$Uri, [long]$Limit, [bool]$IsAsset) {
+    $clock = [Threading.CancellationTokenSource]::new()
+    $deadline = [Threading.Tasks.Task]::Delay([TimeSpan]::FromMinutes(5),$clock.Token)
+    try {
+        for ($i = 0; $i -lt 4; $i++) {
+            Confirm-EwSource ($Uri.Scheme -ceq 'https' -and $Uri.IsDefaultPort -and !$Uri.UserInfo)
+            if ($i -gt 0) {
+                Confirm-EwSource ($IsAsset -and $Uri.Host -cin @('release-assets.githubusercontent.com','objects.githubusercontent.com'))
+            }
+            $headers = $http.GetAsync($Uri,[Net.Http.HttpCompletionOption]::ResponseHeadersRead,$clock.Token)
+            Wait-EwTransfer $headers $deadline
+            $reply = $headers.GetAwaiter().GetResult()
+            try {
+                if ([int]$reply.StatusCode -in @(301,302,303,307,308)) {
+                    $Uri = $reply.Headers.Location
+                    continue
+                }
+                Confirm-EwSource ([int]$reply.StatusCode -eq 200 -and $reply.Content.Headers.ContentLength -le $Limit)
+                $body = $reply.Content.LoadIntoBufferAsync($Limit)
+                Wait-EwTransfer $body $deadline
+                $body.GetAwaiter().GetResult() | Out-Null
+                $data = $reply.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+                Confirm-EwSource ($data.Length -gt 0 -and $data.Length -le $Limit)
+                return ,$data
+            } finally { $reply.Dispose() }
+        }
+        throw 'WAIT_SOURCE'
+    } finally { $clock.Cancel(); $clock.Dispose() }
 }
 
 function Get-EwRecord([string]$Suffix) {
@@ -146,10 +160,23 @@ function Read-EwAsset([string]$Name) {
     return ,$data
 }
 
+function Get-EwAvailableBytes([string]$Path) {
+    return [IO.DriveInfo]::new([IO.Path]::GetPathRoot($Path)).AvailableFreeSpace
+}
+function Confirm-EwOutputPath([string]$Path) {
+    try { [void][IO.File]::GetAttributes($Path) }
+    catch [IO.FileNotFoundException] {}
+    catch [IO.DirectoryNotFoundException] {}
+    catch {
+        throw ('WAIT_SOURCE MEDIA_PATH: Windows cannot access the planned output ({0}). Choose a short, writable local destination.' -f
+            $_.Exception.GetBaseException().GetType().Name)
+    }
+}
 function Expand-EwFiles($Zip,[string]$Manifest) {
     $lines = $Manifest.Split([char]10)
     Confirm-EwSource ($lines[-1] -ceq '' -and $lines.Length -eq ($Zip.Entries.Count+1))
     $seen = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    [long]$required = 0
     for ($i = 0; $i -lt $Zip.Entries.Count; $i++) {
         $entry = $Zip.Entries[$i]
         $name = $entry.FullName
@@ -160,11 +187,19 @@ function Expand-EwFiles($Zip,[string]$Manifest) {
         Confirm-EwSource ($entry.Length -gt 0 -and $entry.Length -eq $entry.CompressedLength -and $entry.Length -le 134217728)
         Confirm-EwSource ($entry.ExternalAttributes -eq -2119958528)
         $path = [IO.Path]::GetFullPath([IO.Path]::Combine($out,$name))
-        Confirm-EwSource ($path.StartsWith($out+'\',[StringComparison]::Ordinal) -and $path.Length -lt 260)
+        Confirm-EwSource ($path.StartsWith($out+'\',[StringComparison]::Ordinal))
+        Confirm-EwOutputPath $path
+        $required += $entry.Length
         $line = $lines[$i]
         Confirm-EwSource ($line.Length -gt 66 -and $line.Substring(64) -ceq ('  '+$name))
     }
     Confirm-EwSource ($seen.Contains('Install-EW.ps1') -and $seen.Contains('Prepare-EW.ps1') -and $seen.Contains('LICENSE'))
+    $volume = [IO.Path]::GetPathRoot($out)
+    try { $available = Get-EwAvailableBytes $out }
+    catch { throw "WAIT_SOURCE MEDIA_VOLUME: Cannot check available space on $volume. Choose a writable local destination." }
+    if ($available -lt $required) {
+        throw "WAIT_SOURCE MEDIA_SPACE: Expanding on $volume requires at least $required bytes. Available: $available bytes. Free space there or choose another local destination."
+    }
     New-Item -ItemType Directory -Path $out | Out-Null
     for ($i = 0; $i -lt $Zip.Entries.Count; $i++) {
         $entry = $Zip.Entries[$i]
@@ -210,7 +245,7 @@ try {
         $handler = [Net.Http.HttpClientHandler]::new()
         $handler.AllowAutoRedirect = $false
         $http = [Net.Http.HttpClient]::new($handler)
-        $http.Timeout = [TimeSpan]::FromMinutes(5)
+        $http.Timeout = [Threading.Timeout]::InfiniteTimeSpan
         $http.DefaultRequestHeaders.UserAgent.ParseAdd('EW-Setup/1.0')
     }
     try {
@@ -235,6 +270,6 @@ try {
     $result | ConvertTo-Json -Depth 9 -Compress
 } catch {
     # Never print redirect URLs or claim an incomplete extraction is suitable.
-    if ($_.Exception.Message -cmatch '^WAIT_SOURCE check [0-9]+$') { throw $_.Exception.Message }
+    if ($_.Exception.Message -cmatch '^WAIT_SOURCE (?:check [0-9]+$|(?:NETWORK_TIMEOUT|MEDIA_PATH|MEDIA_VOLUME|MEDIA_SPACE):)') { throw $_.Exception.Message }
     throw ('WAIT_SOURCE: verification stopped at line ' + $_.InvocationInfo.ScriptLineNumber)
 }

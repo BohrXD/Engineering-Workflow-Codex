@@ -24,9 +24,9 @@ function sample(action='samples', home='D:\\User', instant=Date.parse('2026-12-2
   const time = delta => new Date(instant+delta*1000).toISOString();
   const release = meta.artifactDigest, {rid, rights} = meta.supply, originMachine = hash('origin');
   const publication = {repository:'BohrXD/Engineering-Workflow-Codex', repositoryId:1512546798,
-    runtime:meta.version, setup:'1.0.0-preview.2', tag:'v'+meta.version+'.setup.2', channel:'preview',
+    runtime:meta.version, setup:'1.0.0-preview.3', tag:'v'+meta.version+'.setup.3', channel:'preview',
     release, rid, approval:meta.approval, source:meta.source.commit, originMachine,
-    licenses:{...syntheticLicenses}, asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.2-win-x64.zip'};
+    licenses:{...syntheticLicenses}, asset:'EW-1.2.0-d01.7-Setup-1.0.0-preview.3-win-x64.zip'};
   const ctx = {publication, commit:hash('tag').slice(0,40), home,
     control:path.win32.join(home,'AppData/Local/EngineeringWorkflow/Setup'),
     base:'D:\\Media\\app', archive:'D:\\Media\\EW.zip', dependencies:'D:\\Media\\EW-Dependencies',

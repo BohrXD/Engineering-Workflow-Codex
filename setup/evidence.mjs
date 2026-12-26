@@ -53,7 +53,7 @@ function outside(file,root) {
 function checkRelease(ctx) {
   const {publication:p,commit,approval,doc,originMachine,release,rid,rights}=ctx;
   need(object(p) && p.repository==='BohrXD/Engineering-Workflow-Codex' && p.repositoryId===1512546798 &&
-    p.runtime==='1.2.0-d01.7' && p.setup==='1.0.0-preview.2' && p.tag==='v'+p.runtime+'.setup.2' &&
+    p.runtime==='1.2.0-d01.7' && p.setup==='1.0.0-preview.3' && p.tag==='v'+p.runtime+'.setup.3' &&
     p.channel==='preview' && p.asset==='EW-'+p.runtime+'-Setup-'+p.setup+'-win-x64.zip' &&
     typeof commit==='string' && /^[a-f0-9]{40}$/.test(commit) && !/^0+$/.test(commit),'PUBLICATION');
   // Freeze the .7 material independently of the variable outer Setup tree.
@@ -73,7 +73,10 @@ function checkRelease(ctx) {
     'LICENSE');
 }
 
-function checkBudget(windows,controls) {
+// These are protocol constraints of the verified D01.7 ZIP and its bootstrap,
+// not settings for Codex itself. Re-evaluate when approving another runtime.
+export const runtimeLimits=Object.freeze({homeUnits:66,journalBytes:4<<20,bootstrapAllowance:320<<20,archiveBytes:174139728,opaBytes:65368064});
+export function checkBudget(windows,controls) {
   need(object(windows) && Object.keys(windows).length>0 &&
     Object.keys(windows).every(id) && Object.values(windows).every(n=>natural(n) && n>0 && n<=100) &&
     new Set(Object.keys(windows).map(k=>k.toLowerCase())).size===Object.keys(windows).length,'BUDGET');
@@ -101,6 +104,14 @@ export function consentTarget(ctx,facts) {
     reader,https,budgetControls:facts.budgetControls??null};
 }
 
+export function validScope(action,scope){
+  return Object.hasOwn(actions,action)&&unique(scope,k=>scopes.includes(k))&&
+    actions[action].every(k=>scope.includes(k))&&(action!=='rollback-observe'||scope.length===2);
+}
+export function validateTimes(now,observedAt,expires){
+  need(instant(now)<instant(expires)&&Date.parse(now)<Date.parse(expires),'REVOKED');
+  recent(now,observedAt);
+}
 function checkGrant(action,facts,target) {
   const c=facts.consent;
   need(exact(c,['source','decision','actions','allow','target','trial','withdrawal','activation','approved','revoked']) &&
@@ -113,9 +124,7 @@ function checkGrant(action,facts,target) {
   }
   if (action==='trial-cancel' || action==='withdraw') need(c.withdrawal,'WITHDRAWAL_CONSENT');
   if (action==='activate') need(c.activation && ![c.decision,c.trial,c.withdrawal].includes(c.activation),'ACTIVATION_CONSENT');
-  const scope=facts.scopes;
-  need(unique(scope,k=>scopes.includes(k)) && actions[action].every(k=>scope.includes(k)) &&
-    (action!=='rollback-observe' || scope.length===2),'SCOPE');
+  need(validScope(action,facts.scopes),'SCOPE');
 }
 
 function checkHost(ctx,facts,action) {
@@ -124,9 +133,9 @@ function checkHost(ctx,facts,action) {
     typeof ctx.user==='string' && /^S-1-\d+(?:-\d+)+$/.test(ctx.user) && id(ctx.operation),'IDENTITY');
   need(facts.stopped===false,'STOPPED');
   // Node truncates sub-millisecond times. Both readers must still see an unexpired grant.
-  need(facts.authorized===true && instant(ctx.now)<instant(expires) && Date.parse(ctx.now)<Date.parse(expires),'REVOKED');
+  need(facts.authorized===true,'REVOKED');
+  validateTimes(ctx.now,observedAt,expires);
   need(same(facts.leases,[]),'LEASES');
-  recent(ctx.now,observedAt);
   checkBudget(facts.windows,facts.budgetControls);
   need(exact(host,['observedAt','codex','superpowers']),'HOST');
   recent(ctx.now,host.observedAt);
@@ -150,10 +159,10 @@ function checkSources(ctx,facts,action) {
   const {reader,https,packages,streams,roots}=facts;
   for (const p of [home,control,base,archive,dependencies]) absolute(p);
   const ew=path.join(home,'AppData/Local/EngineeringWorkflow');
-  need(home.length<=66 && control===path.join(ew,'Setup'),'TARGET');
+  need(home.length<=runtimeLimits.homeUnits && control===path.join(ew,'Setup'),'TARGET');
   for (const dir of [ew,path.join(home,'.codex'),path.join(home,'.agents')]) outside(base,dir);
   // .7 ZIP32 size, OPA artifact and original bootstrap allowance.
-  const minimum=action==='preflight' || restore.includes(action) ? 174139728+65368064+(320<<20) : 0;
+  const minimum=action==='preflight' || restore.includes(action) ? runtimeLimits.archiveBytes+runtimeLimits.opaBytes+runtimeLimits.bootstrapAllowance : 0;
   need(natural(reserve) && reserve>=minimum,'CAPACITY');
   need(typeof reader==='boolean' && unique(https,k=>network.includes(k)) &&
     object(packages) && Object.keys(packages).every(k=>
@@ -272,7 +281,8 @@ export function reviewTarget(ctx,action,facts,links={}) {
   const {consent,turn,host,access,references,roots,streams,packages,observedAt,windows}=facts;
   return {schema:'EW.SetupReview/1',action,control,base,archive,dependencies,operation,reserve,
     active:digest(active),manifest:digest(ctx.doc),links:checkedLinks(ctx,action,facts,links),
-    target,consent,turn,host,access,references,roots,streams,packages,observedAt,windows};
+    target,consent,turn,host,access,references,roots,streams,packages,observedAt,windows,
+    ...(ctx.readerCopy?{readerCopy:ctx.readerCopy}:{}),...(ctx.retry?{retry:ctx.retry}:{})};
 }
 
 export function projectAction(ctx,action,facts,links={}) {

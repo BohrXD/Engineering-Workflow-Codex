@@ -8,7 +8,7 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-CHANNEL = "e8147ed7ef5ec43b3a024e0fd1d075cba52d7e068b85d6cdf681c909037ed9be"
+CHANNEL = "91ca04bab534d523bef7a808d2be69173a343ed27d10bfa6807642624fcf39f6"
 SUBTREES = {
     "kit": "e94150f4611a6adc8deb804ae2b52da8e2267295",
     "src": "f5baa4b752f354a6d03cfc0f268c6766cfffc384",
@@ -21,10 +21,10 @@ Install-EW.ps1 Prepare-EW.ps1 LICENSE NOTICE.md
 release/about.json release/about.py release/Acquire-EW.ps1 release/build.py
 release/origin.json release/preview.md release/README.md
 setup/channel.json setup/resolve.mjs setup/common.mjs setup/evidence.mjs
-setup/machine.mjs setup/engine.mjs setup/inspect.ps1 setup/trial.mjs
+setup/machine.mjs setup/requirements.mjs setup/reader.mjs setup/retry.mjs setup/engine.mjs setup/inspect.ps1 setup/trial.mjs
 setup/runner.mjs setup/store.mjs setup/entry.mjs setup/host.mjs setup/host.ps1 setup/host.md
 tests/distribution.test.mjs tests/evidence.test.mjs tests/engine.test.mjs tests/machine.test.mjs
-tests/trial.test.mjs tests/runner.test.mjs tests/host.test.mjs tests/acceptance.test.mjs
+tests/trial.test.mjs tests/runner.test.mjs tests/readiness.test.mjs tests/reader.test.mjs tests/retry.test.mjs tests/host.test.mjs tests/acceptance.test.mjs
 """.split())
 OPTIONAL = {
     "README.en.md", "CHANGELOG.md", ".codex-plugin/plugin.json",

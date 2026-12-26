@@ -1,6 +1,6 @@
 # Engineering Workflow for Codex 许可与公告
 
-本版 EW 1.2.0-d01.7 和 EW Setup 1.0.0-preview.2 的自有部分采用
+本版 EW 1.2.0-d01.7 和 EW Setup 1.0.0-preview.3 的自有部分采用
 [英文许可正文](LICENSE)（LicenseRef-EW-MITNC-NC-ND-1.0）。这是自定义限制性许可，
 不采用标准 MIT 或原版 MITNC，不能按 OSI 开源许可使用。
 

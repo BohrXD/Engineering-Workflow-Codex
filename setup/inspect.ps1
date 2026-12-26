@@ -65,9 +65,17 @@ function Test-EwAccess([string]$Path) {
     return $allowed -eq $needed
 }
 
+function Test-EwCodexHome([string]$base,[string]$value) {
+    if ([string]::IsNullOrEmpty($value)) {return $true}
+    if ($value -notmatch '\A[A-Za-z]:[\\/]' -or $value -match '(^|[\\/])\.\.([\\/]|$)') {return $false}
+    try {
+        $actual=[IO.Path]::GetFullPath($value).TrimEnd([char]'\',[char]'/')
+        return $actual -ieq [IO.Path]::Combine($base,'.codex')
+    } catch {return $false}
+}
 $missing=@()
 foreach ($part in @('.codex','.codex\skills','.codex\skills\bro','AppData\Local\EngineeringWorkflow\Setup','AppData\Local\EngineeringWorkflow\A1','AppData\Local\EngineeringWorkflow\P1','AppData\Local\EngineeringWorkflow\R')) {
     try {if (!(Test-EwAccess (Join-Path $profileDir $part))) { $missing += $part }}
     catch {$missing += $part}
 }
-[ordered]@{home=$profileDir;user=$sid;computer=[Environment]::MachineName;identity=[EwSetupIdentity]::Read($profileDir);denied=$missing;alternate=([bool]$env:CODEX_HOME -and [IO.Path]::GetFullPath($env:CODEX_HOME) -ine [IO.Path]::Combine($profileDir,'.codex'))} | ConvertTo-Json -Depth 6 -Compress
+[ordered]@{home=$profileDir;user=$sid;computer=[Environment]::MachineName;identity=[EwSetupIdentity]::Read($profileDir);denied=$missing;alternate=(!(Test-EwCodexHome $profileDir $env:CODEX_HOME))} | ConvertTo-Json -Depth 6 -Compress
