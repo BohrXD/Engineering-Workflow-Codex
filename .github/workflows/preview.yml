@@ -1,0 +1,48 @@
+name: EW for Windows x64 preview
+on:
+  push:
+    tags: ['v1.2.0-d01.7']
+
+permissions: {}
+concurrency: ew-1.2.0-d01.7
+
+jobs:
+  release:
+    if: >-
+      github.repository == 'BohrXD/Engineering-Workflow-Codex' &&
+      github.event.repository.id == 1512546798 &&
+      github.event.created && !github.event.deleted && !github.event.forced
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      TAG: v1.2.0-d01.7
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Fetch the public annotated tag and rebuild the approved files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q .
+          git fetch --depth=1 --no-tags https://github.com/BohrXD/Engineering-Workflow-Codex.git "refs/tags/$TAG:refs/tags/$TAG"
+          test "$(git cat-file -t "refs/tags/$TAG")" = tag
+          test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$GITHUB_SHA"
+          git checkout -q --detach "$GITHUB_SHA"
+          python3 -I -B -S release/build.py --commit "$GITHUB_SHA" --output "$RUNNER_TEMP/assets" --verify-tag
+          (cd "$RUNNER_TEMP/assets" && sha256sum --strict --check SHA256SUMS)
+      - name: Publish once as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          gh api --paginate "$api/releases?per_page=100" --jq '.[].tag_name' > "$RUNNER_TEMP/existing"
+          if grep -Fxq "$TAG" "$RUNNER_TEMP/existing"; then exit 1; fi
+          test "$(gh api "$api/git/ref/tags/$TAG" --jq '.object.sha')" = "$(git rev-parse "refs/tags/$TAG")"
+          dir="$RUNNER_TEMP/assets"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --target "$GITHUB_SHA" \
+            --prerelease --latest=false --title 'EW 1.2.0-d01.7 · Setup 1.0.0-preview.1 · Windows x64' \
+            --notes-file release/preview.md \
+            "$dir/EW-1.2.0-d01.7-Setup-1.0.0-preview.1-win-x64.zip" "$dir/EW-FILES.txt" "$dir/SHA256SUMS"

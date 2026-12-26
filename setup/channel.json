@@ -1,0 +1,25 @@
+{
+  "repository": "BohrXD/Engineering-Workflow-Codex",
+  "repositoryId": 1512546798,
+  "tag": "v1.2.0-d01.7",
+  "runtime": "1.2.0-d01.7",
+  "setup": "1.0.0-preview.1",
+  "channel": "preview",
+  "stable": null,
+  "platform": "win32-x64",
+  "asset": "EW-1.2.0-d01.7-Setup-1.0.0-preview.1-win-x64.zip",
+  "source": "81270a61966eeb18fb0c527b958358aa2f451018",
+  "release": "3c54967c2049e2d03d5144d60250bfcdb6e21eba1e007c340999fe140ab59c82",
+  "rid": "48156dc779c732928131281d8f1bd9e79fcf4cbcbea1c4eb52f583cfded187b0",
+  "approval": "1ba9010c8ee985ddfaf3b037b86c3d99ddf6c8576ef1c22bb27cc1a435732e9a",
+  "origin": "11097ac0367d75f0ffb9d4c4386c1690ac6ea0a53b4812ae13eb7d66eba7958f",
+  "layout": "40b536c88b31d995e4ccdec0d1ad26f64e2825b30055444aaab69476148fec17",
+  "licenses": {
+    "LICENSE": "20c5e58d4a40dd109254be5195d71355941ec9b307cc946c1b96b25a54652936",
+    "NOTICE.md": "0f465dfa8f01116afb1df0bb23ef3ff6d727b22ca8260e0d751571492512fe10",
+    "kit/notices/F2-rights-notices.txt": "e404c290750f80d4d1c84969f7c7ab6b48b381da1bc0747e4c94dc056bb3e09e",
+    "kit/notices/F2-rights-pdf-notices.txt": "75b6e6f5af18823a707880aae60db85e95a37a7d11fa923397bcbecd43444742",
+    "src/docs/许可.md": "066bc7c1bbd58c4acc88087c272a801c74c9f61113cab11de30be7091e1e7833",
+    "kit/entries/licenses.json": "afd28f7972b135f238e11864f4401e4a9c8d3c9aeb5991558a55ab22fa96c41a"
+  }
+}
