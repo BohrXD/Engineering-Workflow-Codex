@@ -22,8 +22,18 @@ if ($Action -ne 'Prepare' -and !$HostInput) {
     exit 0
 }
 $root = [IO.Path]::GetFullPath($PSScriptRoot)
+# Nested Windows PowerShell can inherit the module list of a newer edition.
+# Verify bootstrap bytes without depending on an autoloaded Utility module.
+function Get-EwSetupHash([string]$file) {
+    $stream = [IO.File]::OpenRead($file)
+    try {
+        $algorithm = [Security.Cryptography.SHA256]::Create()
+        try { return [BitConverter]::ToString($algorithm.ComputeHash($stream)).Replace('-','') }
+        finally { $algorithm.Dispose() }
+    } finally { $stream.Dispose() }
+}
 $preparer = Join-Path $root 'Prepare-EW.ps1'
-if ((Get-FileHash -LiteralPath $preparer -Algorithm SHA256).Hash -ine
+if ((Get-EwSetupHash $preparer) -ine
     'bf2afcaa0962de150f299bc657658047d234487a6904945c09f8e21287c65436') {throw 'PREPARER_CHANGED'}
 Push-Location -LiteralPath $root
 try {
@@ -34,7 +44,7 @@ try {
     if ($Action -eq 'Prepare') { $json; exit 0 }
     $folder = Join-Path $root '.ew-local\1.2.0-d01.7\app\media\tools\bin'
     $node = Join-Path $folder 'node.exe'
-    if ((Get-FileHash -LiteralPath $node -Algorithm SHA256).Hash -ine
+    if ((Get-EwSetupHash $node) -ine
         '48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e') { throw 'NODE' }
     $launch = [Diagnostics.ProcessStartInfo]::new()
     $launch.UseShellExecute = $false
@@ -42,7 +52,7 @@ try {
     $launch.FileName = $node
     $launch.WorkingDirectory = $root
     $launch.Arguments = '--disable-warning=ExperimentalWarning setup\entry.mjs '+$Action.ToLowerInvariant()
-    foreach ($k in @('NODE_OPTIONS','NODE_PATH','NODE_COMPILE_CACHE','NODE_EXTRA_CA_CERTS')) {
+    foreach ($k in @('PSModulePath','NODE_OPTIONS','NODE_PATH','NODE_COMPILE_CACHE','NODE_EXTRA_CA_CERTS')) {
         $launch.EnvironmentVariables.Remove($k)
     }
     $launch.RedirectStandardInput = $true

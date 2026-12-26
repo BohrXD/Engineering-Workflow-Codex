@@ -77,3 +77,18 @@ test('I05–07 · the setup and original readers consume one lock and 58 probes'
  assert.equal(keys.length,58);assert.equal(new Set(keys).size,58);
  assert.equal(sha(read('src/distribution/supply-rights.json')),doc.supply.rights);
 });
+
+test('I09 · reject different preparer bytes even from a mixed PowerShell and Node environment',
+ {skip:process.platform!=='win32'},t=>{
+ const folder=fs.mkdtempSync(path.join(fs.realpathSync.native(process.env.TEMP),'ew-script-'));
+ t.after(()=>fs.rmSync(folder,{recursive:true,force:true}));
+ fs.copyFileSync(path.join(root,'Install-EW.ps1'),path.join(folder,'Install-EW.ps1'));
+ fs.writeFileSync(path.join(folder,'Prepare-EW.ps1'),"throw 'wrong script ran'\n");
+ const modules=spawnSync('pwsh.exe',['-NoProfile','-NonInteractive','-Command','[Console]::Write([Environment]::GetEnvironmentVariable("PSModulePath"))'],{windowsHide:true,encoding:'utf8'});
+ assert.equal(modules.status,0);
+ const cold=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-File','Install-EW.ps1','-Action','Prepare'],
+   {cwd:folder,windowsHide:true,timeout:30000,env:{...process.env,PSModulePath:modules.stdout}});
+ assert.notEqual(cold.status,0);
+ assert.match(cold.stderr.toString(),/PREPARER_CHANGED/);
+ assert.doesNotMatch(cold.stderr.toString(),/wrong script ran/);
+});
