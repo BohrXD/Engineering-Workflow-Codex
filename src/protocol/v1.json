@@ -1,0 +1,31 @@
+{
+  "schema": "EW/A1",
+  "version": "1.0.0",
+  "prefix": "EW11.",
+  "lock": "distribution/release.lock.json",
+  "components": ["bmad", "codex", "engineering-workflow", "git", "gstack-full", "node", "oh-my-codex", "opa", "psmux", "python", "spec-kit", "superpowers"],
+  "levels": ["L1", "L2", "L3"],
+  "facts": ["PROVED", "UNSUPPORTED", "UNKNOWN"],
+  "outcomes": ["ALLOW", "DENY", "HOLD"],
+  "errors": ["SCHEMA", "MISSING", "STALE", "SCOPE", "CONFLICT", "UNKNOWN", "STOPPED"],
+  "floors": ["riskFloor", "userFloor", "projectFloor", "hostFloor", "approvedFloor", "inputFloor"],
+  "assurance": ["actionId", "policyDigest", "epoch", "hostRef", "requiredLevel", "capabilityRefs", "outcome", "reason"],
+  "envelope": ["schema", "opId", "scope", "actor", "action", "epoch", "expectedSeq", "inputs"],
+  "projectOnly": "projectRef",
+  "ref": ["kind", "key", "version", "digest"],
+  "keyEncoding": "Project identities use their local ID. Other keys are setup or digest(projectRef), dot, then the first 63 hex digits of digest(local ID).",
+  "interfaces": {
+    "decodeEnvelope": "Envelope", "probeHost": "HostFacts", "decideAction": "Decision",
+    "resolveProvider": "ProviderPlan", "pinProject": "Baseline", "commitTransition": "Operation",
+    "compilePlan": "Plan", "admitPlan": "Admission", "issueWork": "Assignment",
+    "sealBatch": "Evidence", "reconcileCheckpoint": "Checkpoint", "resolveIncident": "Resolution",
+    "runDesktop": "Candidate", "replayScenario": "ScenarioReport", "stageDefault": "InstallReport",
+    "verifyCandidate": "Verdict"
+  },
+  "supportKinds": [
+    "Account", "Actor", "Approval", "Assurance", "Capability", "Component", "Delta",
+    "EvidenceSubject", "Final", "Goal", "Grant", "Incident", "Input", "JoinSubject", "Lease",
+    "Lock", "Method", "Observation", "Oracle", "Outbox", "Policy", "Preimage", "Project",
+    "Receipt", "Request", "Resource", "Review", "Snapshot", "Undo", "VerdictSubject"
+  ]
+}

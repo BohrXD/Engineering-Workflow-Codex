@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EW12/I10 RuleDraft, excluding controller facts and user confirmation",
+  "type": "object",
+  "required": ["rendering", "rules"],
+  "additionalProperties": false,
+  "properties": {
+    "rendering": {"$ref": "ew12.schema.json#/$defs/h"},
+    "rules": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/restriction"}}
+  },
+  "$defs": {
+    "ids": {
+      "type": "array", "uniqueItems": true, "maxItems": 32,
+      "items": {"$ref": "ew12.schema.json#/$defs/id"}
+    },
+    "case": {
+      "type": "object", "required": ["tags", "proofs"], "additionalProperties": false,
+      "properties": {
+        "tags": {"$ref": "#/$defs/ids"},
+        "proofs": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "condition": {
+      "type": "object", "required": ["all"], "additionalProperties": false,
+      "properties": {
+        "all": {"$ref": "#/$defs/ids"},
+        "actor": {"$ref": "ew12.schema.json#/$defs/id"},
+        "action": {"$ref": "ew12.schema.json#/$defs/id"},
+        "phase": {"$ref": "ew12.schema.json#/$defs/id"},
+        "target": {"$ref": "ew12.schema.json#/$defs/id"},
+        "version": {"$ref": "ew12.schema.json#/$defs/id"},
+        "from": {"$ref": "ew12.schema.json#/$defs/utc"},
+        "before": {"$ref": "ew12.schema.json#/$defs/utc"}
+      }
+    },
+    "exception": {
+      "type": "object", "required": ["all", "proof"], "additionalProperties": false,
+      "properties": {
+        "all": {"$ref": "#/$defs/ids"},
+        "proof": {"$ref": "ew12.schema.json#/$defs/id"}
+      }
+    },
+    "restriction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "answer", "effect", "when", "positive", "negative"],
+      "properties": {
+        "id": {"$ref": "ew12.schema.json#/$defs/id"},
+        "answer": {"$ref": "ew12.schema.json#/$defs/ref"},
+        "effect": {"enum": ["DENY", "HOLD"]},
+        "when": {"$ref": "#/$defs/condition"},
+        "except": {"$ref": "#/$defs/exception"},
+        "positive": {"$ref": "#/$defs/case"},
+        "negative": {"$ref": "#/$defs/case"}
+      }
+    }
+  }
+}

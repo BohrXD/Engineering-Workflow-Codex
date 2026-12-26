@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EW12/I31 normalized external controller evidence. Internal records use ew12.schema.json.",
+  "oneOf": [
+    {"$ref": "#/$defs/CostLimits"},
+    {"$ref": "#/$defs/CostPlan"},
+    {"$ref": "#/$defs/CostIntent"},
+    {"$ref": "#/$defs/CostReceipt"},
+    {"$ref": "#/$defs/CostClose"}
+  ],
+  "$defs": {
+    "id": {"$ref": "ew12.schema.json#/$defs/id"},
+    "ref": {"$ref": "ew12.schema.json#/$defs/ref"},
+    "u": {"$ref": "ew12.schema.json#/$defs/u"},
+    "text": {"type": "string", "minLength": 1},
+    "range": {
+      "oneOf": [
+        {"const": "UNKNOWN"},
+        {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/u"}}
+      ]
+    },
+    "stage": {
+      "type": "object", "additionalProperties": false, "required": ["seconds", "cost"],
+      "properties": {"seconds": {"$ref": "#/$defs/range"}, "cost": {"$ref": "#/$defs/range"}}
+    },
+    "CostLimits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["project", "accountScope", "domain", "window", "segment", "unit", "assurance"],
+      "properties": {
+        "project": {"$ref": "#/$defs/id"},
+        "accountScope": {"$ref": "ew12.schema.json#/$defs/h"},
+        "domain": {"$ref": "#/$defs/id"},
+        "window": {"$ref": "#/$defs/id"},
+        "segment": {"$ref": "#/$defs/id"},
+        "unit": {"$ref": "#/$defs/id"},
+        "assurance": {"enum": ["SHARED", "EXCLUSIVE", "PROVIDER"]},
+        "cap": {"$ref": "#/$defs/u"},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "feeGrant": {"$ref": "#/$defs/ref", "properties": {"kind": {"const": "Evidence"}}},
+        "supersedes": {"$ref": "#/$defs/ref"}
+      },
+      "if": {"properties": {"unit": {"const": "MINOR"}}},
+      "then": {"required": ["currency"]},
+      "else": {"properties": {"currency": false, "feeGrant": false}}
+    },
+    "CostPlan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["limits", "round", "goal", "scope", "model", "effort", "concurrency",
+                   "oneTime", "reuse", "basis", "uncertainty", "measurement", "checkpoint",
+                   "eta", "estimate", "stages"],
+      "properties": {
+        "limits": {"$ref": "#/$defs/ref"},
+        "round": {"$ref": "#/$defs/id"},
+        "goal": {"$ref": "#/$defs/text"},
+        "scope": {"$ref": "#/$defs/text"},
+        "model": {"$ref": "#/$defs/id"},
+        "effort": {"$ref": "#/$defs/id"},
+        "concurrency": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "oneTime": {"$ref": "#/$defs/text"},
+        "reuse": {"$ref": "#/$defs/text"},
+        "basis": {"$ref": "#/$defs/text"},
+        "uncertainty": {"$ref": "#/$defs/text"},
+        "measurement": {"$ref": "#/$defs/text"},
+        "checkpoint": {"$ref": "#/$defs/text"},
+        "eta": {"oneOf": [{"const": "UNKNOWN"}, {"$ref": "ew12.schema.json#/$defs/utc"}]},
+        "estimate": {"$ref": "#/$defs/range"},
+        "previous": {"$ref": "#/$defs/ref"},
+        "reason": {"$ref": "#/$defs/text"},
+        "stages": {
+          "type": "object", "additionalProperties": false,
+          "required": ["PRECHECK", "RESEARCH", "IMPLEMENT", "REWORK", "REVIEW", "INTEGRATE", "RETEST"],
+          "properties": {
+            "PRECHECK": {"$ref": "#/$defs/stage"},
+            "RESEARCH": {"$ref": "#/$defs/stage"},
+            "IMPLEMENT": {"$ref": "#/$defs/stage"},
+            "REWORK": {"$ref": "#/$defs/stage"},
+            "REVIEW": {"$ref": "#/$defs/stage"},
+            "INTEGRATE": {"$ref": "#/$defs/stage"},
+            "RETEST": {"$ref": "#/$defs/stage"}
+          }
+        }
+      },
+      "dependentRequired": {"previous": ["reason"], "reason": ["previous"]}
+    },
+    "CostIntent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["forecast", "operation", "attempt", "stage", "paid", "worst"],
+      "properties": {
+        "forecast": {"$ref": "#/$defs/ref"},
+        "operation": {"$ref": "#/$defs/id"},
+        "attempt": {"$ref": "#/$defs/u"},
+        "stage": {"enum": ["PRECHECK", "RESEARCH", "IMPLEMENT", "REWORK", "REVIEW", "INTEGRATE", "RETEST"]},
+        "paid": {"type": "boolean"},
+        "worst": {"$ref": "#/$defs/u"}
+      }
+    },
+    "CostReceipt": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reservation", "state", "source", "reason"],
+      "properties": {
+        "reservation": {"$ref": "#/$defs/ref"},
+        "state": {"enum": ["UNKNOWN", "RELEASED", "POSTED", "CORRECTED"]},
+        "source": {"enum": ["BILL", "VENDOR", "METER", "WINDOW", "UNKNOWN"]},
+        "reason": {"$ref": "#/$defs/text"},
+        "amount": {"$ref": "#/$defs/u"},
+        "previous": {"$ref": "#/$defs/ref"},
+        "windows": {
+          "type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"},
+          "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 100}
+        },
+        "unbilled": {"const": true},
+        "released": {"const": true},
+        "startOffset": {"$ref": "#/$defs/u"},
+        "wallSeconds": {"$ref": "#/$defs/u"},
+        "workerSeconds": {"$ref": "#/$defs/u"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"state": {"enum": ["POSTED", "CORRECTED"]}}},
+          "then": {"required": ["amount"], "properties": {"source": {"enum": ["BILL", "VENDOR", "METER"]}}},
+          "else": {"properties": {"amount": false}}
+        },
+        {
+          "if": {"properties": {"state": {"const": "CORRECTED"}}},
+          "then": {"required": ["previous"]},
+          "else": {"properties": {"previous": false}}
+        },
+        {
+          "if": {"properties": {"state": {"const": "RELEASED"}}},
+          "then": {"required": ["unbilled", "released"], "properties": {"source": {"enum": ["BILL", "VENDOR"]}}},
+          "else": {"properties": {"unbilled": false, "released": false}}
+        },
+        {
+          "if": {"properties": {"source": {"const": "WINDOW"}}},
+          "then": {"required": ["windows"]},
+          "else": {"properties": {"windows": false}}
+        }
+      ]
+    },
+    "CostClose": {
+      "type": "object", "additionalProperties": false,
+      "required": ["forecast", "status", "unfinished", "reason", "nextEstimate"],
+      "properties": {
+        "forecast": {"$ref": "#/$defs/ref"},
+        "status": {"enum": ["COMPLETE", "PAUSED", "REVOKED", "FAILED", "SWITCHED"]},
+        "unfinished": {"$ref": "#/$defs/text"},
+        "reason": {"$ref": "#/$defs/text"},
+        "nextEstimate": {"$ref": "#/$defs/range"}
+      }
+    }
+  }
+}

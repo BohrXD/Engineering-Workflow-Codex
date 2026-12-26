@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EW12/I33 controlled patch evidence and exit criteria",
+  "oneOf": [{"$ref":"#/$defs/PatchProposal"}, {"$ref":"#/$defs/PatchPlan"}, {"$ref":"#/$defs/PatchReason"}, {"$ref":"#/$defs/PatchFailure"}, {"$ref":"#/$defs/PatchAlternatives"}, {"$ref":"#/$defs/PatchIntroduction"}, {"$ref":"#/$defs/PatchEvidence"}, {"$ref":"#/$defs/PatchExit"}, {"$ref":"#/$defs/PatchEnd"}, {"$ref":"#/$defs/PatchApproval"}, {"$ref":"#/$defs/PatchArchitecture"}, {"$ref":"#/$defs/PatchConsumption"}, {"$ref":"#/$defs/PatchReplay"}, {"$ref":"#/$defs/PatchObservation"}, {"$ref":"#/$defs/PatchReport"}, {"$ref":"#/$defs/PatchReview"}, {"$ref":"#/$defs/PatchHandoff"}, {"$ref":"#/$defs/PatchAuthority"}],
+  "$defs": {
+    "action": {"enum":["REGISTER","EXCEPTION","REMOVE"]},
+    "decision": {"enum":["APPROVE","REJECT"]},
+    "classification": {"enum":["TEMPORARY","PRODUCT","CORE","BYPASS"]},
+    "refs": {"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"ew12.schema.json#/$defs/ref"}},
+    "targets": {"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/target"}},
+    "results": {"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/result"}},
+    "ids": {"type":"array","uniqueItems":true,"items":{"$ref":"ew12.schema.json#/$defs/id"}},
+    "PatchHandoff": {
+      "type": "object", "additionalProperties": false,
+      "required": ["project","family","previous","fromRun","toRun","fromRoot","release","toRoot","reason","authority"],
+      "properties": {
+        "project": {"$ref":"ew12.schema.json#/$defs/h"},
+        "family": {"$ref":"ew12.schema.json#/$defs/h"},
+        "previous": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "fromRun": {"$ref":"ew12.schema.json#/$defs/id"},
+        "toRun": {"$ref":"ew12.schema.json#/$defs/id"},
+        "fromRoot": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "release": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "toRoot": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "reason": {"$ref":"ew12.schema.json#/$defs/s"},
+        "authority": {"$ref":"ew12.schema.json#/$defs/ref"}
+      }
+    },
+    "PatchAuthority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["project","family","previous","root","run","actor","epoch","config","bind","at","until"],
+      "properties": {
+        "project": {"$ref":"ew12.schema.json#/$defs/h"},
+        "family": {"$ref":"ew12.schema.json#/$defs/h"},
+        "previous": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "root": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "run": {"$ref":"ew12.schema.json#/$defs/id"},
+        "actor": {"$ref":"ew12.schema.json#/$defs/id"},
+        "epoch": {"$ref":"ew12.schema.json#/$defs/u"},
+        "config": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "bind": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "at": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "until": {"$ref":"ew12.schema.json#/$defs/utc"}
+      }
+    },
+    "PatchProposal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan","report","review"],
+      "properties": {
+        "plan": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "report": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "review": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "approval": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "architecture": {"$ref":"ew12.schema.json#/$defs/ref"}
+      }
+    },
+    "PatchPlan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["action","name","module","owner","removalOwner","root","config","origins","product","source","provider","fingerprint","candidate","reason","alternative","introduced","route","evidence","targets","reviewAt","expires","endEvent","exitTest"],
+      "properties": {
+        "action": {"$ref":"#/$defs/action"},
+        "name": {"$ref":"ew12.schema.json#/$defs/id"},
+        "module": {"$ref":"ew12.schema.json#/$defs/id"},
+        "owner": {"$ref":"ew12.schema.json#/$defs/id"},
+        "removalOwner": {"$ref":"ew12.schema.json#/$defs/id"},
+        "root": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "config": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "origins": {"$ref":"#/$defs/refs"},
+        "product": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "source": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "provider": {"$ref":"ew12.schema.json#/$defs/id"},
+        "fingerprint": {"$ref":"ew12.schema.json#/$defs/h"},
+        "candidate": {"$ref":"ew12.schema.json#/$defs/h"},
+        "reason": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "alternative": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "introduced": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "route": {"$ref":"ew12.schema.json#/$defs/id"},
+        "evidence": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "targets": {"$ref":"#/$defs/targets"},
+        "reviewAt": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "expires": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "endEvent": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "exitTest": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "previous": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "impact": {"$ref":"#/$defs/impact"}
+      }
+    },
+    "PatchReason": {
+      "type": "object", "additionalProperties": false,
+      "required": ["invariant","interface","trigger","counterexample"],
+      "properties": {
+        "invariant": {"$ref":"ew12.schema.json#/$defs/id"},
+        "interface": {"$ref":"ew12.schema.json#/$defs/id"},
+        "trigger": {"$ref":"ew12.schema.json#/$defs/id"},
+        "counterexample": {"$ref":"ew12.schema.json#/$defs/ref"}
+      }
+    },
+    "PatchFailure": {
+      "type": "object", "additionalProperties": false,
+      "required": ["input","expected","observed"],
+      "properties": {
+        "input": {"$ref":"ew12.schema.json#/$defs/s"},
+        "expected": {"$ref":"ew12.schema.json#/$defs/s"},
+        "observed": {"$ref":"ew12.schema.json#/$defs/s"}
+      }
+    },
+    "PatchAlternatives": {
+      "type": "object", "additionalProperties": false,
+      "required": ["merge","delete","migrate","repairCore","tradeoff"],
+      "properties": {
+        "merge": {"$ref":"ew12.schema.json#/$defs/s"},
+        "delete": {"$ref":"ew12.schema.json#/$defs/s"},
+        "migrate": {"$ref":"ew12.schema.json#/$defs/s"},
+        "repairCore": {"$ref":"ew12.schema.json#/$defs/s"},
+        "tradeoff": {"$ref":"ew12.schema.json#/$defs/s"}
+      }
+    },
+    "PatchIntroduction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family","version","owner","module","targets"],
+      "properties": {
+        "family": {"$ref":"ew12.schema.json#/$defs/h"},
+        "version": {"$ref":"ew12.schema.json#/$defs/id"},
+        "owner": {"$ref":"ew12.schema.json#/$defs/id"},
+        "module": {"$ref":"ew12.schema.json#/$defs/id"},
+        "targets": {"$ref":"#/$defs/targets"}
+      }
+    },
+    "PatchEvidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family","route","observation"],
+      "properties": {
+        "family": {"$ref":"ew12.schema.json#/$defs/h"},
+        "route": {"$ref":"ew12.schema.json#/$defs/id"},
+        "observation": {"$ref":"ew12.schema.json#/$defs/h"}
+      }
+    },
+    "PatchExit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family","criterion","test"],
+      "properties": {
+        "family": {"$ref":"ew12.schema.json#/$defs/h"},
+        "criterion": {"$ref":"ew12.schema.json#/$defs/s"},
+        "test": {"$ref":"ew12.schema.json#/$defs/s"}
+      }
+    },
+    "PatchEnd": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family","condition"],
+      "properties": {
+        "family": {"$ref":"ew12.schema.json#/$defs/h"},
+        "condition": {"$ref":"ew12.schema.json#/$defs/s"}
+      }
+    },
+    "PatchApproval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan","decision","at","expires"],
+      "properties": {
+        "plan": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "decision": {"$ref":"#/$defs/decision"},
+        "at": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "expires": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "message": {"$ref":"ew12.schema.json#/$defs/ref"}
+      }
+    },
+    "PatchArchitecture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan","reviewer","at","decision"],
+      "properties": {
+        "plan": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "reviewer": {"$ref":"ew12.schema.json#/$defs/id"},
+        "at": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "decision": {"$ref":"#/$defs/decision"}
+      }
+    },
+    "PatchConsumption": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan","at","decision"],
+      "properties": {
+        "plan": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "at": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "decision": {"$ref":"ew12.schema.json#/$defs/ref"}
+      }
+    },
+    "PatchReplay": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan","baseline","observed"],
+      "properties": {
+        "plan": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "baseline": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "observed": {"$ref":"ew12.schema.json#/$defs/s"}
+      }
+    },
+    "PatchObservation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan","version","consumer","expected","observed"],
+      "properties": {
+        "plan": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "version": {"$ref":"ew12.schema.json#/$defs/id"},
+        "consumer": {"$ref":"ew12.schema.json#/$defs/id"},
+        "expected": {"$ref":"ew12.schema.json#/$defs/s"},
+        "observed": {"$ref":"ew12.schema.json#/$defs/s"}
+      }
+    },
+    "PatchReport": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan","at","until","baseline","results","exit","data","performance","rollback","invariantBroken","residuals","disabled","removed"],
+      "properties": {
+        "plan": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "at": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "until": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "baseline": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "results": {"$ref":"#/$defs/results"},
+        "replay": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "exit": {"$ref":"ew12.schema.json#/$defs/b"},
+        "data": {"$ref":"ew12.schema.json#/$defs/b"},
+        "performance": {"$ref":"ew12.schema.json#/$defs/b"},
+        "rollback": {"$ref":"ew12.schema.json#/$defs/b"},
+        "invariantBroken": {"$ref":"ew12.schema.json#/$defs/b"},
+        "residuals": {"$ref":"#/$defs/ids"},
+        "disabled": {"$ref":"ew12.schema.json#/$defs/b"},
+        "removed": {"$ref":"ew12.schema.json#/$defs/b"},
+        "approval": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "consumption": {"$ref":"ew12.schema.json#/$defs/ref"}
+      }
+    },
+    "PatchReview": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan","report","family","reviewer","at","until","decision","systemic","classification"],
+      "properties": {
+        "plan": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "report": {"$ref":"ew12.schema.json#/$defs/ref"},
+        "family": {"$ref":"ew12.schema.json#/$defs/h"},
+        "reviewer": {"$ref":"ew12.schema.json#/$defs/id"},
+        "at": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "until": {"$ref":"ew12.schema.json#/$defs/utc"},
+        "decision": {"$ref":"#/$defs/decision"},
+        "systemic": {"$ref":"ew12.schema.json#/$defs/b"},
+        "classification": {"$ref":"#/$defs/classification"}
+      }
+    },
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version","consumer"],
+      "properties": {
+        "version": {"$ref":"ew12.schema.json#/$defs/id"},
+        "consumer": {"$ref":"ew12.schema.json#/$defs/id"}
+      }
+    },
+    "result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version","consumer","passed","observation"],
+      "properties": {
+        "version": {"$ref":"ew12.schema.json#/$defs/id"},
+        "consumer": {"$ref":"ew12.schema.json#/$defs/id"},
+        "passed": {"$ref":"ew12.schema.json#/$defs/b"},
+        "observation": {"$ref":"ew12.schema.json#/$defs/ref"}
+      }
+    },
+    "impact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["users","migration","repair","delay","justification"],
+      "properties": {
+        "users": {"$ref":"ew12.schema.json#/$defs/s"},
+        "migration": {"$ref":"ew12.schema.json#/$defs/s"},
+        "repair": {"$ref":"ew12.schema.json#/$defs/s"},
+        "delay": {"$ref":"ew12.schema.json#/$defs/s"},
+        "justification": {"$ref":"ew12.schema.json#/$defs/s"}
+      }
+    }
+  }
+}

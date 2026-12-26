@@ -1,0 +1,58 @@
+{
+  "id": "ew.context",
+  "version": "1.0.0",
+  "api": "EW.Ext/1.0",
+  "kind": "observer",
+  "name": "上下文核对",
+  "summary": "对照获准事实与当前可见信息，指出差异和可重查的原件。",
+  "provides": [
+    "context.check"
+  ],
+  "aliases": [
+    "$ew-context",
+    "/ew-context"
+  ],
+  "permissions": [
+    "context.read",
+    "events.read"
+  ],
+  "events": [
+    "session.start",
+    "session.resume",
+    "goal.add",
+    "goal.change",
+    "decision.correct",
+    "reply.prepare",
+    "delivery.final",
+    "context.before",
+    "context.after",
+    "grant.approved",
+    "grant.revoked",
+    "baseline.created",
+    "baseline.changed",
+    "plan.frozen",
+    "approval.completed",
+    "approval.invalidated",
+    "task.created",
+    "task.dispatched",
+    "task.claimed",
+    "task.returned",
+    "task.accepted",
+    "task.blocked",
+    "task.repair",
+    "incident.open",
+    "incident.closed",
+    "integration.completed",
+    "candidate.created",
+    "test.completed",
+    "review.completed",
+    "quota.low",
+    "account.changed",
+    "user.stop"
+  ],
+  "config": {
+    "enabled": true
+  },
+  "source": "local",
+  "license": "LicenseRef-Local"
+}

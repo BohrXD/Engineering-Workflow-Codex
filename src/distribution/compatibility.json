@@ -1,0 +1,29 @@
+{
+  "schema": "EW12/I07",
+  "releaseLock": "ffddd1f5ee9806749859bb7ad94b574856be11cad29cd7776101e0a96a5c0305",
+  "platform": "win32-x64",
+  "host": {
+    "codex": "signed-current",
+    "superpowers": "enabled-compatible-major"
+  },
+  "exact": {
+    "bmad": "6.12.4",
+    "engineering-workflow": "1.1.0",
+    "git": "2.56.1.2",
+    "gstack-full": "1.113.1.0",
+    "node": "24.24.0",
+    "oh-my-codex": "0.27.1",
+    "opa": "1.23.3",
+    "psmux": "3.4.0",
+    "python": "3.12.10",
+    "spec-kit": "1.4.3"
+  },
+  "order": ["installed", "cache", "offline"],
+  "fallback": "independent-exact",
+  "patches": "oh-my-codex",
+  "core": {
+    "version": "1.0.0",
+    "archive": "54415ed1e0700b417a73b4708db808c29bed4afabd646a88a5b7c5e7c687bd3a",
+    "lock": "2fb82ac31bc327fffa5a347ed31b40890af0121812278363a9b485f93b86f8e6"
+  }
+}

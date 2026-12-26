@@ -1,0 +1,2575 @@
+{
+  "schema": "EW/A1",
+  "version": "1.1.0",
+  "platform": "win32-x64",
+  "components": [
+    {
+      "id": "bmad",
+      "version": "6.12.4",
+      "platform": "win32-x64",
+      "source": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "license": "MIT",
+      "requires": [
+        "node",
+        "python"
+      ],
+      "probes": [
+        "architecture",
+        "modules",
+        "workflow"
+      ],
+      "changes": "Codex integration and external pnpm layout",
+      "artifacts": [
+        {
+          "root": "bmad",
+          "path": "bin/bmad-method.cmd",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 337,
+          "sha256": "67fa8345ca707aaea1425bde4d3a1079b74822e6d8aec370fc06a925c07c02cb"
+        },
+        {
+          "root": "bmad",
+          "path": "bin/uv.exe",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 32581424,
+          "sha256": "7e6349bc24cfc7249f892c41298e4371826a19008c3cbcfe13eacd08ac398470"
+        },
+        {
+          "root": "bmad",
+          "path": "node_modules/.pnpm",
+          "mode": "external",
+          "pnpm": true,
+          "kind": "tree",
+          "count": 2597,
+          "size": 19702302,
+          "sha256": "79230df95d9a03803d28f2cd257a19a419b07a3435d5adc02da09acea4399053",
+          "exclude": [
+            "__pycache__"
+          ]
+        },
+        {
+          "root": "bmad",
+          "path": "package.json",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 52,
+          "sha256": "5f0226296f598015d87f4c6155b1f0d3c4cec51674973f7c03fc000a5dfd465e"
+        },
+        {
+          "root": "bmad",
+          "path": "pnpm-lock.yaml",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 27493,
+          "sha256": "0a406527e730eba497c659e015ae52d7179c3c2092cbd66257f9a701475c1986"
+        },
+        {
+          "root": "skilling",
+          "path": ".agents/skills",
+          "mode": "external",
+          "exclude": [
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 214,
+          "size": 1567062,
+          "sha256": "7cd80c7b9b19fd28ec061ebb270101904fa8a1dbd9ca7d72bc186e8696b2be70"
+        },
+        {
+          "root": "skilling",
+          "path": "_bmad/scripts",
+          "mode": "external",
+          "exclude": [
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 5,
+          "size": 36537,
+          "sha256": "9e834d855142ad798fe0974e16460b5536a05ca927e3ec3d2d0244d4cce1a283"
+        },
+        {
+          "root": "skilling",
+          "path": "global-entrypoints/bmad",
+          "mode": "external",
+          "exclude": [
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 2569,
+          "sha256": "8791f98f117381fefb6b09b7d02a782fe38c226601e4551c2c9fba84f9a65c03"
+        },
+        {
+          "root": "skilling",
+          "path": "originals/bmad-method-6.12.4.tgz",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 844861,
+          "sha256": "4d66c201b6200c56ab1924ac75dc9210b2235b4fd4a44beafe588b20b5cac90a"
+        }
+      ],
+      "tools": {
+        "uv": {
+          "version": "0.13.9",
+          "source": "https://github.com/astral-sh/uv",
+          "license": "MIT OR Apache-2.0"
+        }
+      },
+      "artifactHash": "35568be103423c9586a53c6189e6466c1a7792011f81b09e1465ab99afd02e8d",
+      "recovery": "Restore the local tgz, pnpm-lock.yaml closure, internal junction layout, uv and Codex method assets. Resolve bmad-cli.js under the pinned pnpm package with the locked Node.",
+      "compatibility": "Node >=20.12.0; Codex; Windows x64 uv",
+      "entry": "node_modules/.pnpm/bmad-method@6.12.4_supports-color@7.2.0/node_modules/bmad-method/tools/installer/bmad-cli.js"
+    },
+    {
+      "id": "codex",
+      "version": "1.0.0",
+      "platform": "win32-x64",
+      "source": "https://openai.com/codex/",
+      "license": "OpenAI host terms",
+      "requires": [],
+      "probes": [
+        "identity",
+        "account",
+        "session",
+        "native-launch",
+        "native-final",
+        "approval",
+        "stop",
+        "quota"
+      ],
+      "changes": "Interface version only. Re-observe the running Store package and current capabilities. The separate CLI remains pinned.",
+      "artifacts": [
+        {
+          "root": "tools",
+          "path": "bin/codex.cmd",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 341,
+          "sha256": "c54db6755e710c39703f7c37512f9e35ed41042d8080558d2b84b8d2694323c3"
+        },
+        {
+          "root": "tools",
+          "path": "bin/node_modules/@openai/codex",
+          "mode": "external",
+          "kind": "tree",
+          "count": 50,
+          "size": 508604525,
+          "sha256": "1ef101cf70ea8bf7ff4eb0020ed32e0d0bedcc422557cacbdda98af9e1eaa33d"
+        }
+      ],
+      "family": "OpenAI.Codex_2p2nqsd0c76g0",
+      "cli": {
+        "version": "0.179.0-alpha.5.1",
+        "license": "Apache-2.0",
+        "source": "https://github.com/openai/codex"
+      },
+      "artifactHash": "475bdb91b604c284881c87f9b3da9a28a42a8564fe65ac9cd7789cf91dcb7584",
+      "recovery": "Install the signed OpenAI.Codex package via the official host channel. Confirm package family, signed build, current account and session capabilities. Obtain matching CLI separately. Require user login and authorized directory trust. Never migrate account data.",
+      "publisher": "CN=50BDFD77-8903-4850-9FFE-6E8522F64D5B",
+      "hostContract": {
+        "name": "OpenAI.Codex",
+        "architecture": "x64",
+        "signature": "Store",
+        "server": "app/resources/codex.exe",
+        "source": "current-user AppX and same-session packaged processes"
+      }
+    },
+    {
+      "id": "engineering-workflow",
+      "version": "1.1.0",
+      "platform": "win32-x64",
+      "source": "local:approved-EW-A1",
+      "license": "Private local use",
+      "requires": [
+        "codex",
+        "git",
+        "node",
+        "opa",
+        "python"
+      ],
+      "probes": [
+        "archive-manifest",
+        "core-restore",
+        "policy-allow",
+        "policy-deny",
+        "desktop-entry",
+        "single-controller",
+        "resume"
+      ],
+      "changes": "Frozen C 1.0.0 input. A1 adapter and output digests belong to the independent build manifest.",
+      "artifacts": [
+        {
+          "root": "tools",
+          "path": "engineering-workflow-core/delivery/C-1.0.0/engineering-workflow-C-1.0.0-win-x64.zip",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 10892801,
+          "sha256": "54415ed1e0700b417a73b4708db808c29bed4afabd646a88a5b7c5e7c687bd3a"
+        }
+      ],
+      "core": {
+        "version": "1.0.0",
+        "manifestSHA256": "a3f5f874780c951cb68b3d22899754f3edd760f468347b90c5ce74944786d257",
+        "lockMember": "release/core.lock.json",
+        "lockSHA256": "2fb82ac31bc327fffa5a347ed31b40890af0121812278363a9b485f93b86f8e6",
+        "dependencies": "embedded offline npm and wheel closures, SPDX notices and OPA pin"
+      },
+      "artifactHash": "d5d305b6b7d8e4e643efce53cd5db90b23a61ab60397141781ec3b37b23e42df",
+      "recovery": "Restore the original internal C archive and verify its embedded manifest, offline dependencies and notices. Recover the 1.1 adapter from the independently sealed release only."
+    },
+    {
+      "id": "git",
+      "version": "2.56.1.2",
+      "platform": "win32-x64",
+      "source": "https://github.com/git-for-windows/git",
+      "license": "GPL-2.0-only and bundled notices",
+      "requires": [],
+      "probes": [
+        "git-version",
+        "bash",
+        "isolation",
+        "independent-objects"
+      ],
+      "changes": "External 2.56.1.windows.2. Use cmd/git.exe and usr/bin/bash.exe explicitly.",
+      "artifacts": [
+        {
+          "root": "git",
+          "path": "LICENSE.txt",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 18765,
+          "sha256": "5b2198d1645f767585e8a88ac0499b04472164c0d2da22e75ecf97ef443ab32e"
+        },
+        {
+          "root": "git",
+          "path": "bin/bash.exe",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 43880,
+          "sha256": "037a82064724a6dd3c4e08ba1901968425699119f1b2e89d185db3ac1e840449"
+        },
+        {
+          "root": "git",
+          "path": "cmd/git.exe",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 43864,
+          "sha256": "eb67dcd0f977339831558d5cbd0e8896c3b3b78eef50f707df403830e2c6e696"
+        },
+        {
+          "root": "git",
+          "path": "ucrt64/bin",
+          "mode": "external",
+          "kind": "tree",
+          "count": 113,
+          "size": 127590857,
+          "sha256": "b7548726b436e09f2d53e1ca9de569ba29fd0c0c990ac689419da2b0097be3c1"
+        },
+        {
+          "root": "git",
+          "path": "ucrt64/libexec/git-core",
+          "mode": "external",
+          "kind": "tree",
+          "count": 98,
+          "size": 93495369,
+          "sha256": "81e87ff60d5ac806850531f5b788e61bc862af5ad2aca9d3ab7dd7a71a66f2d7"
+        },
+        {
+          "root": "git",
+          "path": "usr/bin",
+          "mode": "external",
+          "kind": "tree",
+          "count": 388,
+          "size": 99166682,
+          "sha256": "882b0b014f9b2e2c7a459fd47aa07040984d513958e7217fb0f4b368430d2244"
+        }
+      ],
+      "artifactHash": "64316757d56fe1844588f43a6ae577286a2ed42b560b57f4dc5196b1bf66ad62",
+      "recovery": "Use the official Git for Windows x64 installation. Recheck Git, Bash and the helper layout without changing global configuration."
+    },
+    {
+      "id": "gstack-full",
+      "version": "1.113.1.0",
+      "platform": "win32-x64",
+      "source": "https://github.com/garrytan/gstack",
+      "license": "MIT and bundled notices",
+      "requires": [
+        "git",
+        "node"
+      ],
+      "probes": [
+        "catalog",
+        "test-audit",
+        "destructive-guard",
+        "freeze",
+        "skill-route",
+        "skill-contract",
+        "browser"
+      ],
+      "changes": "67 installed Codex entries. Source-only captain excluded from routing. Never activate a second controller.",
+      "artifacts": [
+        {
+          "root": "skills",
+          "path": "gstack",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 1043,
+          "size": 843882061,
+          "sha256": "42f8bd9dd32a996425bcc27a8e291a864df84a97bb0e824b8514b038c761c888"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-autoplan",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 16,
+          "size": 449308,
+          "sha256": "b2f20612ba30b414d6456d9713e48a00fdcbf874f09336c5889208771e5ccce0"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-benchmark",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 33485,
+          "sha256": "7162aa1cfb39e41a4a92175085d42925151fe6403db66460ea8cf1fbb7d9916a"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-benchmark-models",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 14839,
+          "sha256": "0a893987cc050d3c3a35de64fb98196171b44fe30ed89b7839a194ec97c5381a"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-browse",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 54553,
+          "sha256": "f01ad3866c0483e7a59348ee05c35b9318b48868d717845a86507e1e463726c2"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-build-check",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 12571,
+          "sha256": "3893c7357ad316ed7b1cccaad066b4d6c6c26ff910f231d3d260dca935cf271d"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-canary",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 34043,
+          "sha256": "d3b307e5d88a1223288edce9324f2588146128f885c7816b7d7114a452e4f844"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-careful",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 4723,
+          "sha256": "afc09a467fdd5e5db28edeeec33101c7cdc818b9174de8ecf6c9d3fd56581bc3"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-ci-audit",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 10719,
+          "sha256": "f74f950e5d251d6e9aa7c43aa125f4e2861233645f9f310f6c89ccfb1d45c0f2"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-claude-code",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 24783,
+          "sha256": "17b4bdbed7c0baacbf9f945a2ae6c1faf1f05c9c77227b604f2ee6862004ddb3"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-complexity-killer",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 10652,
+          "sha256": "759c4542cc43c6dcedd2729b6b16d54afc341fece2b004a7b189a3c39ca7a2d7"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-context-restore",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 15501,
+          "sha256": "58fe446926a241cd2a7e6895e00029a1e5c23b9fcb523d6cea6e04efbd2fde15"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-context-save",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 5995,
+          "sha256": "eedbe3e1c57e461195e05b83aa6eb922b622c98eee350d5909b03b87960213ad"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-design-consultation",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 87654,
+          "sha256": "eb672fa6f400d82c82f26a7858d181fa00aee8bed8d9199fead6c26edd168741"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-design-html",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 59419,
+          "sha256": "55015366a251226d4046a5815c7a2c3c93679351abcf2e92e2110b8b815f323b"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-design-motion",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 42405,
+          "sha256": "25d78d495dad560850f36c3f53aace8c7e6386b3605b417233b78ecf54c46dce"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-design-review",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 8,
+          "size": 134348,
+          "sha256": "c112ea4c8d2d6863ca890ed8c06c34be151da2caa2b6280dff324e1ed7ad620b"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-design-shotgun",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 4,
+          "size": 67889,
+          "sha256": "f973dd7f340d654cdd232fd45bb4daeeac4701cf65d497b34c7ac27fe2e1d215"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-design-taste",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 15113,
+          "sha256": "e3ecaa83b3a3fb8eb12e324361d85170d1913228d3e10383a5ee0a10658ca8a1"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-deslop-shared-libs",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 13544,
+          "sha256": "21ceb592dbc9bb65c5795cfcd7ef88dabdd7e203a8b0bc07d1a673606e2d02f2"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-devex-review",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 63266,
+          "sha256": "e60d06afc8e941551a7c59071c91b747bd3543e7f390b335911393658c1b322d"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-diagram",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 15414,
+          "sha256": "7ed9196bbaf4d96baabafce3e51e392e856ab6acdd6bc0fb3473ecc930d26585"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-digital-twin",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 12821,
+          "sha256": "7c9912629864d003982726ffbf5d55b8a77afdb532487be47d6599349a37fdef"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-document-generate",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 24097,
+          "sha256": "2a2abced6786d97b2fa8a3500906d99dee9161ebc8399849cfd9e0bb10b98a4d"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-document-release",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 64824,
+          "sha256": "3e313a7dcaddbaa8c4013a3b73801ad7434170da72648d8acd149045dd925802"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-eval-plan",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 36697,
+          "sha256": "4abc9099dee71056af69ee9bb878128f7a10c5d29c979ef7584ce2ee8eb30388"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-freeze",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 4009,
+          "sha256": "b272213494236b79939e124d6ca66fdd087c9c66b5ebd27cab42ae07635c871d"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-guard",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 3042,
+          "sha256": "fa454a2ba3e5e0e899de4b1f0268e58f5fb3ae500b8097b44527418c379fd823"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-health",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 23555,
+          "sha256": "447ea85cf35d2f30e1a52a28afd2cff4eb4d4d0a9f631384ed0ce8d1ed328dbf"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-ios-clean",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 10686,
+          "sha256": "1a9e4793ff2b93a812851c9b51107b0e8a0652e687ddcaf02912c8ce8cf6602a"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-ios-design-review",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 11834,
+          "sha256": "1534d994d3dbaf9aa083011546b559f024c59ed3b6feef7252c3d323e768cbce"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-ios-fix",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 10248,
+          "sha256": "c38ea793d494b6b9ff60d1eba569c07831d3bca077de34aa62da9d76e2a1bbc4"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-ios-qa",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 22927,
+          "sha256": "11b7a5ecbbf71e1ef224c2174cde0f5f742cdb3ec66168fd552c60d8c2bd7c67"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-ios-sync",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 11071,
+          "sha256": "8fc5fd4657691f8bb2b98bf72401643ae110c7acbb89027ec860b169be90a649"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-land-and-deploy",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 99472,
+          "sha256": "ff699980f93a45dbef684ceb541933ecfa41fd979f5a4e34272639504283f9c8"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-landing-report",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 15361,
+          "sha256": "2f6338b0d7afb559a2aab32a9d0768fab010f9b73d4d092a3489a63aa3d5f284"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-learn",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 4,
+          "size": 22355,
+          "sha256": "d6199f3a559fbb3891521257ddeb8d293acfef581b6d359ca03637d731895019"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-make-pdf",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 23446,
+          "sha256": "e47147f98cd16328eddf6672a0bd3d363d7c59fecd76c74abf264133a29c3b5f"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-merge-queue",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 9392,
+          "sha256": "7e3e76852d1871fa8f2694a19d7ea680594610dcf9fcd378506f64202c6e93f7"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-modernize",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 16349,
+          "sha256": "007dd1f0fc13a8768499a7371d86be92752208d013abc89fef3239abe0dbad3f"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-office-hours",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 14,
+          "size": 144522,
+          "sha256": "6aa20842b938d5f2a062f295c3f4bc17c8f1c3d3d68bc76f571a8798a794eccf"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-open-gstack-browser",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 20521,
+          "sha256": "c82548a000576e753058e6daa5b3978d3b1f2a0d96f92aeabfc8668953c58b3c"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-pair-agent",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 26905,
+          "sha256": "bea2ac55f1e50692b92a319e27f2aa613391f978c0867c74115786beee1004a9"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-plan-ceo-review",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 5,
+          "size": 148438,
+          "sha256": "aabf19af3e6130f378b600846ca60514e048d6850144ee2f32b16758c015b2f6"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-plan-design-review",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 107701,
+          "sha256": "4c6092a70aa4f2ed867bf2bfc98581373eacc37f36b299cbed0393bc89b2abf4"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-plan-devex-review",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 111490,
+          "sha256": "2c79303aff3eb75bba9b5cb11ecb1add1fca04280bfa578b95f44070270d4c75"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-plan-eng-review",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 5,
+          "size": 140215,
+          "sha256": "0cb8db68f0ad431578a108e32936c2aeda4ee9fbad62a2ffb6576f40b4343a56"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-plan-tune",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 43505,
+          "sha256": "6e885e11c5b78bd5c0f184558b0f3f4e8108948a9cfe0c2672416764ce7506aa"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-port",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 15957,
+          "sha256": "23e65b379159f21950f3b01b54c14d2c503831f93387eee32bdf090e9952be9f"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-qa",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 14,
+          "size": 92081,
+          "sha256": "caa931541ed7a70f94332d7f1c7fed62a37b7a3c1090a747867c7c61851fcf57"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-qa-only",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 5,
+          "size": 35557,
+          "sha256": "abe63d59f8fbbc9d58b87f07f9686d1733370960c3b579968d6432cb49e40d1f"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-retro",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 62214,
+          "sha256": "ce753116cb8ca9047775fd48eb6e63c5bcdac303af5065d90a1b03f2a6470813"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-review",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 11,
+          "size": 130875,
+          "sha256": "80174f18ac931235aeb80a8ded0e9ca175708c9a3b9847a33632c61da92b73e8"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-runaway-stopper",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 15419,
+          "sha256": "f752cf923adfcec156607b6118edaf7f15fc01428160870b0e8ab8df6b882b8a"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-scrape",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 27645,
+          "sha256": "2429a347a0242bd8d747f701cdd67925e91ca73951014c7f3fb271944632698f"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-setup-browser-cookies",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 12844,
+          "sha256": "86d3cb98830a00a3d89d26ef520ceb775c68d7dc94df56f560202e777eac9245"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-setup-deploy",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 23422,
+          "sha256": "7853b4e9d8328a30bea510a034c28a4e3d1e54bc3a8f590304c72028e154120c"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-setup-gbrain",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 75203,
+          "sha256": "f8613fc03e1bf7d36fb2845cf4e2d66c43b5d7f2cc8ac3dc0e7350491c84cc11"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-ship",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 22,
+          "size": 359058,
+          "sha256": "cddd8392f42319a6eddbfca6bc5a644997349a450ba8eb6933639c3bbbe020aa"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-skillify",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 24785,
+          "sha256": "493cb01de881b90e0f1f8675930f83386e284df1125b04d1d2c337d2be0b188a"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-spec",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 71679,
+          "sha256": "27e56f1d2ee639226121312006734660fcfa37a683f0c092e195ace5752a5fce"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-sync-gbrain",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 44203,
+          "sha256": "df006e5029524ce6c60207912e72878d3e4e1ef0cc01a0b4d19eb29321c98aee"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-test-audit",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 21464,
+          "sha256": "13cfded4712df60f3be7122e14a72778dfe5eb5bd619939acfb3ffbc1d43ace5"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-ubicloud",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 19664,
+          "sha256": "19d5749f1da9fbeda7a5dce3f294ebef79d19926400e1c8db6353367cad8a631"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-unfreeze",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 1757,
+          "sha256": "038728eca074311a9abc7dc2e62a399649c4da66b799d0059236b77f5003365b"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-upgrade",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 27799,
+          "sha256": "601e931c84fb4fe588f7c931330f44abf44ab48489fc037f8d5477d498263f7f"
+        },
+        {
+          "root": "skills",
+          "path": "gstack-write-skill",
+          "mode": "external",
+          "exclude": [
+            ".source-path",
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3,
+          "size": 10118,
+          "sha256": "94edc07cda117b7a65904d25faf9a9dfbeaa2e5e37a1d276789bc2eb8143d7fb"
+        },
+        {
+          "root": "tools",
+          "path": "bin/bun.cmd",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 135,
+          "sha256": "9e1a13ffb1093cfaea4a14df2b0df51238de1fac5d9d8f8d6368d8eb9381d5b8"
+        },
+        {
+          "root": "tools",
+          "path": "bin/node_modules/bun/bin/bun.exe",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 162563160,
+          "sha256": "19c7f6a954e07af88d7bd7dbdbef6fc8f77a361a2dbd0d11d96f45cb45d0734e"
+        },
+        {
+          "root": "tools",
+          "path": "gstack/.agents/skills/gstack-captain",
+          "mode": "external",
+          "kind": "tree",
+          "count": 3,
+          "size": 33553,
+          "sha256": "5f6443d67d94b49977a37cf13988238a328ec7257eb0698f468b733231544baa"
+        },
+        {
+          "root": "tools",
+          "path": "gstack/LICENSE",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 1087,
+          "sha256": "a8667eed21984ffef9ea46bc0ce30d1ffbdf2c945c9a38f99898b454cd7dd5ce"
+        },
+        {
+          "root": "tools",
+          "path": "gstack/NOTICE.md",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 14440,
+          "sha256": "d8e490ad58aa9cd6aa63d4d16985e42180a89a4a1ad7f659be0889bd376a3b51"
+        },
+        {
+          "root": "tools",
+          "path": "gstack/bun.lock",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 62847,
+          "sha256": "cf41c6c35cf98f2064f614d18ed8c4a2986e69214c6994a128ebf664e0b11512"
+        },
+        {
+          "root": "tools",
+          "path": "gstack/node_modules",
+          "mode": "external",
+          "kind": "tree",
+          "count": 7432,
+          "size": 538649993,
+          "sha256": "747f0fb6ecdfd0c2ad7496d2ac65707dc208a8152f1fb653cbf0fa465cdd41bc"
+        },
+        {
+          "root": "tools",
+          "path": "gstack/package.json",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 5513,
+          "sha256": "54d2854d91bf6c74641c6eb518006fd12e89fa696f75ff0b9fb266b2b5fbc0f7"
+        },
+        {
+          "root": "tools",
+          "path": "gstack/patches",
+          "mode": "external",
+          "kind": "tree",
+          "count": 1,
+          "size": 838,
+          "sha256": "bb1060e6486aa2b812f8f0c0c20a70ce4a628bfc4ac47d199a9e9eadd742a1a8"
+        }
+      ],
+      "tools": {
+        "bun": {
+          "version": "1.5.0",
+          "source": "https://github.com/oven-sh/bun",
+          "license": "MIT and third-party notices"
+        },
+        "playwright": {
+          "version": "1.65.2",
+          "patch": "patches/playwright-core@1.65.2.patch",
+          "source": "https://github.com/microsoft/playwright",
+          "license": "Apache-2.0"
+        }
+      },
+      "artifactHash": "adf8063df7a02e987a0164b0324cdf1beb7a6dd62cda2639121ea6dc2bc46900",
+      "recovery": "Recover the exact upstream checkout and deployed Codex Full skill set, Bun, frozen patched dependency tree, prebuilt browse and PDF tools, and Codex guard hooks from verified local media. No remote agent or external model invocation.",
+      "commit": "9b070988efb5f0c82266efd4deeebd94d0f35884",
+      "compatibility": "Bun >=1.4.2; Git Bash; Codex hooks; Playwright browser availability must be probed separately",
+      "hooks": [
+        "codex-destructive-guard-hook",
+        "codex-freeze-hook",
+        "codex-skill-contract-stop-hook",
+        "codex-skill-route-hook"
+      ]
+    },
+    {
+      "id": "node",
+      "version": "24.24.0",
+      "platform": "win32-x64",
+      "source": "https://nodejs.org/dist/v24.24.0/",
+      "license": "MIT and bundled notices",
+      "requires": [],
+      "probes": [
+        "version",
+        "module-resolution"
+      ],
+      "changes": "Unpacked Windows x64 binary and original archive",
+      "artifacts": [
+        {
+          "root": "tools",
+          "path": "bin/LICENSE",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 160555,
+          "sha256": "64baf6633cdbe45fcb8c0cabcb9c278b325b1ff1f828b51481d4e4e2b4c8c7c6"
+        },
+        {
+          "root": "tools",
+          "path": "bin/node.exe",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 91081032,
+          "sha256": "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e"
+        },
+        {
+          "root": "tools",
+          "path": "node.zip",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 37858374,
+          "sha256": "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
+        }
+      ],
+      "artifactHash": "5a60dda1bdd7d35839903a29cc4bac88eb8c5f14b8e2f34881c40a02d2c67047",
+      "recovery": "Use the local Windows x64 archive and verify the extracted node.exe and license."
+    },
+    {
+      "id": "oh-my-codex",
+      "version": "0.27.1",
+      "platform": "win32-x64",
+      "source": "https://github.com/Yeachan-Heo/oh-my-codex",
+      "license": "MIT; local additions restricted to this machine",
+      "requires": [
+        "codex",
+        "git",
+        "node",
+        "psmux"
+      ],
+      "probes": [
+        "version",
+        "roles",
+        "model-map",
+        "omx-tdd",
+        "attached-team",
+        "lifecycle",
+        "shutdown"
+      ],
+      "changes": "Five accepted local patches. Stock and previous images retained for authorized recovery only. Deployed tdd, team and windows-omx-team are separate local entries.",
+      "artifacts": [
+        {
+          "root": "skills",
+          "path": "tdd",
+          "mode": "external",
+          "kind": "tree",
+          "count": 4,
+          "size": 7331,
+          "sha256": "0a562c6a75af48fb39217741cc16ca58587f01956c483bc9f1e8c27f7d82e2b6"
+        },
+        {
+          "root": "skills",
+          "path": "team",
+          "mode": "external",
+          "kind": "tree",
+          "count": 1,
+          "size": 4583,
+          "sha256": "91fa9b7c788d9206b318577ce3502da6caa03d769307672d0ee5b1aa5a1d9de2"
+        },
+        {
+          "root": "skills",
+          "path": "windows-omx-team",
+          "mode": "external",
+          "kind": "tree",
+          "count": 1,
+          "size": 3991,
+          "sha256": "3d0713b9670a74fd3120ac30bc204b6d44c1d11220d687ffae9f69581363f582"
+        },
+        {
+          "root": "tools",
+          "path": "bin/node_modules/oh-my-codex",
+          "mode": "external",
+          "kind": "tree",
+          "count": 8003,
+          "size": 73644778,
+          "sha256": "851b9bd1c71aa912ace904589d5b9bafd68deb034f3c2aa5786689b5b1bfdd81"
+        },
+        {
+          "root": "tools",
+          "path": "bin/omx.cmd",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 342,
+          "sha256": "8279274e4178885a4578c39e3f979f8985a9589956d42ad79a3bc2f99ba09a92"
+        },
+        {
+          "root": "tools",
+          "path": "pure-codex-01/bundle/accepted",
+          "mode": "external",
+          "kind": "tree",
+          "count": 5,
+          "size": 803566,
+          "sha256": "d80fa1ceb98e7b61a76bf80f2226a86ad691a877171bb33b37ad4a9e5ecd879d"
+        },
+        {
+          "root": "tools",
+          "path": "pure-codex-01/bundle/manifest.json",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 1408,
+          "sha256": "5fb87cfba3dc76dba95dffc47268e7abaa11a1c04c90bded3052cde9c94ce452"
+        },
+        {
+          "root": "tools",
+          "path": "pure-codex-01/bundle/previous",
+          "mode": "external",
+          "kind": "tree",
+          "count": 5,
+          "size": 800084,
+          "sha256": "cb5d72f8c8f739df02e92cdf5589a0a20cf48de11217b83b047658d2544a7d0d"
+        },
+        {
+          "root": "tools",
+          "path": "pure-codex-01/bundle/stock",
+          "mode": "external",
+          "kind": "tree",
+          "count": 5,
+          "size": 798629,
+          "sha256": "98d03e96b74d2f9b23d6bbf1bb1fdd474b1081990474d4e346124e8a44efcfdc"
+        }
+      ],
+      "patchManifest": "pure-codex-01/bundle/manifest.json",
+      "compatibility": "Node >=20; psmux 3.4.0; Codex CLI 0.179.0-alpha.5.1",
+      "artifactHash": "c19eea2bdf1e94253acbe554d636ff11374635e7e36b5f5cc1619d143c136b88",
+      "recovery": "Restore the exact npm installation and separately approved local additions. Compare all five deployed dist files to accepted, retain previous and stock for controlled recovery. Upstream npm does not supply this local tdd entry.",
+      "patches": {
+        "cli/doctor.js": {
+          "stock": "6489883d36521210da2fe72a2419a1f8ca86af87517792a2674a349594cd80c6",
+          "previous": "6489883d36521210da2fe72a2419a1f8ca86af87517792a2674a349594cd80c6",
+          "accepted": "87fcebf4f139ea4ccd82b3a1055fbfbe809eccad2de6a7d56881915a1e1495b6"
+        },
+        "cli/team.js": {
+          "stock": "3f8603c18e3a6dcc3db74623b8e55367297bbf1186a9ba6a64fc427100eccffc",
+          "previous": "3f8603c18e3a6dcc3db74623b8e55367297bbf1186a9ba6a64fc427100eccffc",
+          "accepted": "5681263ccfacb43b7f42bd489e891a096ad4b118c7e02ebf3918035f94914eef"
+        },
+        "team/runtime.js": {
+          "stock": "0440e0c1ee23840ef66d7d120e57e1fe56288031c1b2ac36ddb2c991b4fa0a55",
+          "previous": "0440e0c1ee23840ef66d7d120e57e1fe56288031c1b2ac36ddb2c991b4fa0a55",
+          "accepted": "566249e6560173ba0143bb65218c9ad0dd539bb4ffb7d0b7dcce7f65d6693dd7"
+        },
+        "team/tmux-session.js": {
+          "stock": "e77a145ed6bc0fd3dd0c0fea3549cb1d1f7504856cbff189cf75eed88d27b394",
+          "previous": "e8b9cbe4c3f93332c2701788e32f6d96e44599fd0a88d89f6bfef2b192707cb8",
+          "accepted": "c1556c5c40f8506aeb649784deada5e51f33a90ad5925fec9e160322aa0b054c"
+        },
+        "team/worktree.js": {
+          "stock": "9907476aff8ce2c05e2f3f13110db7eda6b054d37da00b15ad99402e648310a3",
+          "previous": "9907476aff8ce2c05e2f3f13110db7eda6b054d37da00b15ad99402e648310a3",
+          "accepted": "4eb720da853b95f5d28c0592d0b40b23b1f020e79f7a09f6cddc149e45b9946e"
+        }
+      }
+    },
+    {
+      "id": "opa",
+      "version": "1.23.3",
+      "platform": "win32-x64",
+      "source": "https://github.com/open-policy-agent/opa/releases/download/v1.23.3/opa_windows_amd64.exe",
+      "license": "Apache-2.0",
+      "requires": [],
+      "probes": [
+        "version",
+        "policy-allow",
+        "policy-deny"
+      ],
+      "changes": "Standalone Windows amd64 binary",
+      "artifacts": [
+        {
+          "root": "tools",
+          "path": "engineering-workflow-core/deps/opa/opa.exe",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 65368064,
+          "sha256": "1e437b6baad831479e3a87a269095cfd2886c1e0c2fe50b017137e25beee650e"
+        }
+      ],
+      "artifactHash": "42e8e2bff9f2709621f3fb3dd792f9be777a524b74153437a73d8e91d5d48b93",
+      "recovery": "External-only per C lock. Verify the existing standalone executable or obtain the exact HTTPS release file under separate authorization. Check the C notice.",
+      "noticeSHA256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "id": "psmux",
+      "version": "3.4.0",
+      "platform": "win32-x64",
+      "source": "https://github.com/psmux/psmux",
+      "license": "MIT",
+      "requires": [],
+      "probes": [
+        "version",
+        "isolated-session",
+        "message",
+        "stop",
+        "cleanup"
+      ],
+      "changes": "WinGet marlocarlo.psmux, build 20aa1d7",
+      "artifacts": [
+        {
+          "root": "psmux",
+          "path": "LICENSE",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 1093,
+          "sha256": "073c02b22b530fcd9a4f9da0012677534089c063177ef27384929d6a859a1036"
+        },
+        {
+          "root": "psmux",
+          "path": "pmux.exe",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 9907824,
+          "sha256": "ecfa99a8ed4283d71f405a210770d124814dac299489f91f8fa9ab460b8d903a"
+        },
+        {
+          "root": "psmux",
+          "path": "psmux.exe",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 9907824,
+          "sha256": "bbe825a30f7cddc91b043084049143a381aba5f7e9e36e4d0bb587e296d262ca"
+        },
+        {
+          "root": "psmux",
+          "path": "tmux.exe",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 9907824,
+          "sha256": "de1e9dd87a4c2301b3526013ab710d865623fecdcca3c19633d4d79c8b441f83"
+        }
+      ],
+      "artifactHash": "d5d50ad9341e105742b90951ff2de7598dbb458646d550b6a9106fe4b2272591",
+      "recovery": "Restore the three Windows binaries and MIT license. Do not copy any sessions or the WinGet database."
+    },
+    {
+      "id": "python",
+      "version": "3.12.10",
+      "platform": "win32-x64",
+      "source": "https://www.python.org/downloads/release/python-31210/",
+      "license": "PSF-2.0 and bundled notices",
+      "requires": [],
+      "probes": [
+        "version",
+        "x64",
+        "isolated",
+        "sqlite3",
+        "zipfile"
+      ],
+      "changes": "External isolated CPython. User packages and bytecode caches excluded.",
+      "artifacts": [
+        {
+          "root": "python",
+          "path": "DLLs",
+          "mode": "external",
+          "kind": "tree",
+          "count": 42,
+          "size": 15330590,
+          "sha256": "642b6a75157b45e06d98dc22a5a95b9066268c4971859f7958a4fc44f51c7ad0"
+        },
+        {
+          "root": "python",
+          "path": "LICENSE.txt",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 36874,
+          "sha256": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419"
+        },
+        {
+          "root": "python",
+          "path": "Lib",
+          "mode": "external",
+          "exclude": [
+            "__pycache__",
+            "site-packages"
+          ],
+          "kind": "tree",
+          "count": 2397,
+          "size": 43971009,
+          "sha256": "23520fba89cc149afc2895a381ee03583c65e81109ba9cc856833d32b6ca767e"
+        },
+        {
+          "root": "python",
+          "path": "python.exe",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 104952,
+          "sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+        },
+        {
+          "root": "python",
+          "path": "python3.dll",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 70376,
+          "sha256": "fb975a606e7fbf74f64260e3f60c3490b4f74a183c0926fd6ed1ac4c52ac7b1c"
+        },
+        {
+          "root": "python",
+          "path": "python312.dll",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 6945272,
+          "sha256": "9a0e3435aaa680d868150f87ab3e388ad2eebc22f87e036155c7b4eda8cd2120"
+        },
+        {
+          "root": "python",
+          "path": "vcruntime140.dll",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 120400,
+          "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4"
+        },
+        {
+          "root": "python",
+          "path": "vcruntime140_1.dll",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 49776,
+          "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8"
+        }
+      ],
+      "artifactHash": "37ef5a24ebbd5aa610ac8aac88b6aa878f5537cd97227badae28d8f18a0b62b9",
+      "recovery": "Restore official x64 CPython including DLLs and standard library. Invoke in isolated mode without user site or bytecode."
+    },
+    {
+      "id": "spec-kit",
+      "version": "1.4.3",
+      "platform": "win32-x64",
+      "source": "https://github.com/github/spec-kit",
+      "license": "MIT",
+      "requires": [
+        "git",
+        "python"
+      ],
+      "probes": [
+        "version",
+        "traceability",
+        "prerequisites"
+      ],
+      "changes": "Existing isolated CLI environment and Windows Codex templates",
+      "artifacts": [
+        {
+          "root": "skilling",
+          "path": "global-entrypoints/spec-kit",
+          "mode": "external",
+          "exclude": [
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 2,
+          "size": 2447,
+          "sha256": "8d7d2bd52c314d5acd81c68904987f27462a0fb9132484afe156d916963d4574"
+        },
+        {
+          "root": "skilling",
+          "path": "originals/specify_cli-1.4.3-py3-none-any.whl",
+          "mode": "bundle",
+          "kind": "file",
+          "count": 1,
+          "size": 1275665,
+          "sha256": "62d56f777092d53e17ce4c8bfa0ed09afb5dc6bf0c756278d811399c3e2c8045"
+        },
+        {
+          "root": "skilling",
+          "path": "toolkits/spec-kit-1.4.3",
+          "mode": "external",
+          "exclude": [
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 30,
+          "size": 241795,
+          "sha256": "e32642cccf3710003ab618f0be2a546e4e8838eecb4a6c2ddf2b16ce22c538d1"
+        },
+        {
+          "root": "spec",
+          "path": "bin/specify.exe",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 108422,
+          "sha256": "133a3935d6d50703fd78b2fc5e1d33a94c2067900833cfea19ad638a49e13540"
+        },
+        {
+          "root": "spec",
+          "path": "venv/Lib/site-packages",
+          "mode": "external",
+          "exclude": [
+            "__pycache__"
+          ],
+          "kind": "tree",
+          "count": 3245,
+          "size": 59633024,
+          "sha256": "82aa7e858255576681799452aa5e17a4d97047c94471425310ec9c546afb1478"
+        },
+        {
+          "root": "spec",
+          "path": "venv/Scripts/python.exe",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 277808,
+          "sha256": "1b57772d14546d902d4676d2ea6b03022ecf1f735a70df1bfdd88b5957ae57be"
+        },
+        {
+          "root": "spec",
+          "path": "venv/Scripts/specify.exe",
+          "mode": "external",
+          "kind": "file",
+          "count": 1,
+          "size": 108422,
+          "sha256": "133a3935d6d50703fd78b2fc5e1d33a94c2067900833cfea19ad638a49e13540"
+        }
+      ],
+      "artifactHash": "c3f81f905c338ef3d6ea4b0966ea1333191ff349fab8a9216f24685295e2b438",
+      "recovery": "Restore the wheel, frozen CLI environment and PowerShell Codex integration. Recheck interpreter identity and CLI before use.",
+      "compatibility": "Python >=3.11; PowerShell Codex integration"
+    },
+    {
+      "id": "superpowers",
+      "version": "7.1.0",
+      "platform": "win32-x64",
+      "source": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "requires": [
+        "codex"
+      ],
+      "probes": [
+        "plugin-identity",
+        "tdd-red",
+        "tdd-green",
+        "regression"
+      ],
+      "changes": "Minimum compatible version within the declared major. Resolve only enabled, installed entries from this host.",
+      "artifacts": [],
+      "artifactHash": "e1abd9abb89fc9a50255240884da1103b07f54a701ed6ac0c67974806a20ffc7",
+      "recovery": "Re-enable or restore the compatible plugin from the approved channel. Verify its current skill entries. Do not register a duplicate.",
+      "hostContract": {
+        "pluginId": "superpowers@openai-curated-remote",
+        "remoteId": "plugins~Plugin_60aea7460bd4819199fd97a9553a5e12",
+        "major": 7,
+        "source": "app-server skills/list"
+      }
+    }
+  ],
+  "routes": {
+    "$autoplan": {
+      "selected": "gstack-full",
+      "entry": "gstack-autoplan"
+    },
+    "$benchmark": {
+      "selected": "gstack-full",
+      "entry": "gstack-benchmark"
+    },
+    "$benchmark-models": {
+      "selected": "gstack-full",
+      "entry": "gstack-benchmark-models"
+    },
+    "$bmad-advanced-elicitation": {
+      "selected": "bmad",
+      "entry": "bmad-advanced-elicitation"
+    },
+    "$bmad-agent-analyst": {
+      "selected": "bmad",
+      "entry": "bmad-agent-analyst"
+    },
+    "$bmad-agent-architect": {
+      "selected": "bmad",
+      "entry": "bmad-agent-architect"
+    },
+    "$bmad-agent-dev": {
+      "selected": "bmad",
+      "entry": "bmad-agent-dev"
+    },
+    "$bmad-agent-pm": {
+      "selected": "bmad",
+      "entry": "bmad-agent-pm"
+    },
+    "$bmad-agent-ux-designer": {
+      "selected": "bmad",
+      "entry": "bmad-agent-ux-designer"
+    },
+    "$bmad-architecture": {
+      "selected": "bmad",
+      "entry": "bmad-architecture"
+    },
+    "$bmad-brainstorming": {
+      "selected": "bmad",
+      "entry": "bmad-brainstorming"
+    },
+    "$bmad-build": {
+      "selected": "bmad",
+      "entry": "bmad-build"
+    },
+    "$bmad-build-auto": {
+      "selected": "bmad",
+      "entry": "bmad-build-auto"
+    },
+    "$bmad-code-review": {
+      "selected": "bmad",
+      "entry": "bmad-code-review"
+    },
+    "$bmad-correct-course": {
+      "selected": "bmad",
+      "entry": "bmad-correct-course"
+    },
+    "$bmad-create-epics-and-stories": {
+      "selected": "bmad",
+      "entry": "bmad-create-epics-and-stories"
+    },
+    "$bmad-customize": {
+      "selected": "bmad",
+      "entry": "bmad-customize"
+    },
+    "$bmad-deep-recon": {
+      "selected": "bmad",
+      "entry": "bmad-deep-recon"
+    },
+    "$bmad-forge-idea": {
+      "selected": "bmad",
+      "entry": "bmad-forge-idea"
+    },
+    "$bmad-help": {
+      "selected": "bmad",
+      "entry": "bmad-help"
+    },
+    "$bmad-party-mode": {
+      "selected": "bmad",
+      "entry": "bmad-party-mode"
+    },
+    "$bmad-prd": {
+      "selected": "bmad",
+      "entry": "bmad-prd"
+    },
+    "$bmad-prfaq": {
+      "selected": "bmad",
+      "entry": "bmad-prfaq"
+    },
+    "$bmad-product-brief": {
+      "selected": "bmad",
+      "entry": "bmad-product-brief"
+    },
+    "$bmad-project-context": {
+      "selected": "bmad",
+      "entry": "bmad-project-context"
+    },
+    "$bmad-qa-generate-e2e-tests": {
+      "selected": "bmad",
+      "entry": "bmad-qa-generate-e2e-tests"
+    },
+    "$bmad-retrospective": {
+      "selected": "bmad",
+      "entry": "bmad-retrospective"
+    },
+    "$bmad-review": {
+      "selected": "bmad",
+      "entry": "bmad-review"
+    },
+    "$bmad-spec": {
+      "selected": "bmad",
+      "entry": "bmad-spec"
+    },
+    "$bmad-sprint-planning": {
+      "selected": "bmad",
+      "entry": "bmad-sprint-planning"
+    },
+    "$bmad-ux": {
+      "selected": "bmad",
+      "entry": "bmad-ux"
+    },
+    "$bmad-walkthrough": {
+      "selected": "bmad",
+      "entry": "bmad-walkthrough"
+    },
+    "$browse": {
+      "selected": "gstack-full",
+      "entry": "gstack-browse"
+    },
+    "$build-check": {
+      "selected": "gstack-full",
+      "entry": "gstack-build-check"
+    },
+    "$canary": {
+      "selected": "gstack-full",
+      "entry": "gstack-canary"
+    },
+    "$careful": {
+      "selected": "gstack-full",
+      "entry": "gstack-careful"
+    },
+    "$ci-audit": {
+      "selected": "gstack-full",
+      "entry": "gstack-ci-audit"
+    },
+    "$complexity-killer": {
+      "selected": "gstack-full",
+      "entry": "gstack-complexity-killer"
+    },
+    "$context-restore": {
+      "selected": "gstack-full",
+      "entry": "gstack-context-restore"
+    },
+    "$context-save": {
+      "selected": "gstack-full",
+      "entry": "gstack-context-save"
+    },
+    "$design-consultation": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-consultation"
+    },
+    "$design-html": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-html"
+    },
+    "$design-motion": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-motion"
+    },
+    "$design-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-review"
+    },
+    "$design-shotgun": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-shotgun"
+    },
+    "$design-taste": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-taste"
+    },
+    "$deslop-shared-libs": {
+      "selected": "gstack-full",
+      "entry": "gstack-deslop-shared-libs"
+    },
+    "$devex-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-devex-review"
+    },
+    "$diagram": {
+      "selected": "gstack-full",
+      "entry": "gstack-diagram"
+    },
+    "$digital-twin": {
+      "selected": "gstack-full",
+      "entry": "gstack-digital-twin"
+    },
+    "$document-generate": {
+      "selected": "gstack-full",
+      "entry": "gstack-document-generate"
+    },
+    "$document-release": {
+      "selected": "gstack-full",
+      "entry": "gstack-document-release"
+    },
+    "$engineering-workflow": {
+      "selected": "engineering-workflow",
+      "entry": "engineering-workflow"
+    },
+    "$eval-plan": {
+      "selected": "gstack-full",
+      "entry": "gstack-eval-plan"
+    },
+    "$ew-architecture": {
+      "selected": "bmad",
+      "entry": "bmad-architecture"
+    },
+    "$ew-audit": {
+      "selected": "engineering-workflow",
+      "entry": "ew-audit"
+    },
+    "$ew-debug": {
+      "selected": "superpowers",
+      "entry": "systematic-debugging"
+    },
+    "$ew-integrate": {
+      "selected": "engineering-workflow",
+      "entry": "ew-integrate"
+    },
+    "$ew-plan": {
+      "selected": "spec-kit",
+      "entry": "speckit-plan"
+    },
+    "$ew-recover": {
+      "selected": "engineering-workflow",
+      "entry": "ew-recover"
+    },
+    "$ew-research": {
+      "selected": "bmad",
+      "entry": "bmad-deep-recon"
+    },
+    "$ew-review": {
+      "selected": "bmad",
+      "entry": "bmad-code-review"
+    },
+    "$ew-tdd": {
+      "selected": "superpowers",
+      "entry": "test-driven-development"
+    },
+    "$ew-verify": {
+      "selected": "superpowers",
+      "entry": "verification-before-completion"
+    },
+    "$freeze": {
+      "selected": "gstack-full",
+      "entry": "gstack-freeze"
+    },
+    "$gstack": {
+      "selected": "gstack-full",
+      "entry": "gstack"
+    },
+    "$gstack-autoplan": {
+      "selected": "gstack-full",
+      "entry": "gstack-autoplan"
+    },
+    "$gstack-benchmark": {
+      "selected": "gstack-full",
+      "entry": "gstack-benchmark"
+    },
+    "$gstack-benchmark-models": {
+      "selected": "gstack-full",
+      "entry": "gstack-benchmark-models"
+    },
+    "$gstack-browse": {
+      "selected": "gstack-full",
+      "entry": "gstack-browse"
+    },
+    "$gstack-build-check": {
+      "selected": "gstack-full",
+      "entry": "gstack-build-check"
+    },
+    "$gstack-canary": {
+      "selected": "gstack-full",
+      "entry": "gstack-canary"
+    },
+    "$gstack-careful": {
+      "selected": "gstack-full",
+      "entry": "gstack-careful"
+    },
+    "$gstack-ci-audit": {
+      "selected": "gstack-full",
+      "entry": "gstack-ci-audit"
+    },
+    "$gstack-complexity-killer": {
+      "selected": "gstack-full",
+      "entry": "gstack-complexity-killer"
+    },
+    "$gstack-context-restore": {
+      "selected": "gstack-full",
+      "entry": "gstack-context-restore"
+    },
+    "$gstack-context-save": {
+      "selected": "gstack-full",
+      "entry": "gstack-context-save"
+    },
+    "$gstack-design-consultation": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-consultation"
+    },
+    "$gstack-design-html": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-html"
+    },
+    "$gstack-design-motion": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-motion"
+    },
+    "$gstack-design-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-review"
+    },
+    "$gstack-design-shotgun": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-shotgun"
+    },
+    "$gstack-design-taste": {
+      "selected": "gstack-full",
+      "entry": "gstack-design-taste"
+    },
+    "$gstack-deslop-shared-libs": {
+      "selected": "gstack-full",
+      "entry": "gstack-deslop-shared-libs"
+    },
+    "$gstack-devex-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-devex-review"
+    },
+    "$gstack-diagram": {
+      "selected": "gstack-full",
+      "entry": "gstack-diagram"
+    },
+    "$gstack-digital-twin": {
+      "selected": "gstack-full",
+      "entry": "gstack-digital-twin"
+    },
+    "$gstack-document-generate": {
+      "selected": "gstack-full",
+      "entry": "gstack-document-generate"
+    },
+    "$gstack-document-release": {
+      "selected": "gstack-full",
+      "entry": "gstack-document-release"
+    },
+    "$gstack-eval-plan": {
+      "selected": "gstack-full",
+      "entry": "gstack-eval-plan"
+    },
+    "$gstack-freeze": {
+      "selected": "gstack-full",
+      "entry": "gstack-freeze"
+    },
+    "$gstack-guard": {
+      "selected": "gstack-full",
+      "entry": "gstack-guard"
+    },
+    "$gstack-health": {
+      "selected": "gstack-full",
+      "entry": "gstack-health"
+    },
+    "$gstack-ios-clean": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-clean"
+    },
+    "$gstack-ios-design-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-design-review"
+    },
+    "$gstack-ios-fix": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-fix"
+    },
+    "$gstack-ios-qa": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-qa"
+    },
+    "$gstack-ios-sync": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-sync"
+    },
+    "$gstack-land-and-deploy": {
+      "selected": "gstack-full",
+      "entry": "gstack-land-and-deploy"
+    },
+    "$gstack-landing-report": {
+      "selected": "gstack-full",
+      "entry": "gstack-landing-report"
+    },
+    "$gstack-learn": {
+      "selected": "gstack-full",
+      "entry": "gstack-learn"
+    },
+    "$gstack-make-pdf": {
+      "selected": "gstack-full",
+      "entry": "gstack-make-pdf"
+    },
+    "$gstack-merge-queue": {
+      "selected": "gstack-full",
+      "entry": "gstack-merge-queue"
+    },
+    "$gstack-modernize": {
+      "selected": "gstack-full",
+      "entry": "gstack-modernize"
+    },
+    "$gstack-office-hours": {
+      "selected": "gstack-full",
+      "entry": "gstack-office-hours"
+    },
+    "$gstack-open-gstack-browser": {
+      "selected": "gstack-full",
+      "entry": "gstack-open-gstack-browser"
+    },
+    "$gstack-plan-ceo-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-ceo-review"
+    },
+    "$gstack-plan-design-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-design-review"
+    },
+    "$gstack-plan-devex-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-devex-review"
+    },
+    "$gstack-plan-eng-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-eng-review"
+    },
+    "$gstack-plan-tune": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-tune"
+    },
+    "$gstack-port": {
+      "selected": "gstack-full",
+      "entry": "gstack-port"
+    },
+    "$gstack-qa": {
+      "selected": "gstack-full",
+      "entry": "gstack-qa"
+    },
+    "$gstack-qa-only": {
+      "selected": "gstack-full",
+      "entry": "gstack-qa-only"
+    },
+    "$gstack-retro": {
+      "selected": "gstack-full",
+      "entry": "gstack-retro"
+    },
+    "$gstack-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-review"
+    },
+    "$gstack-runaway-stopper": {
+      "selected": "gstack-full",
+      "entry": "gstack-runaway-stopper"
+    },
+    "$gstack-scrape": {
+      "selected": "gstack-full",
+      "entry": "gstack-scrape"
+    },
+    "$gstack-setup-browser-cookies": {
+      "selected": "gstack-full",
+      "entry": "gstack-setup-browser-cookies"
+    },
+    "$gstack-setup-deploy": {
+      "selected": "gstack-full",
+      "entry": "gstack-setup-deploy"
+    },
+    "$gstack-setup-gbrain": {
+      "selected": "gstack-full",
+      "entry": "gstack-setup-gbrain"
+    },
+    "$gstack-ship": {
+      "selected": "gstack-full",
+      "entry": "gstack-ship"
+    },
+    "$gstack-skillify": {
+      "selected": "gstack-full",
+      "entry": "gstack-skillify"
+    },
+    "$gstack-spec": {
+      "selected": "gstack-full",
+      "entry": "gstack-spec"
+    },
+    "$gstack-sync-gbrain": {
+      "selected": "gstack-full",
+      "entry": "gstack-sync-gbrain"
+    },
+    "$gstack-test-audit": {
+      "selected": "gstack-full",
+      "entry": "gstack-test-audit"
+    },
+    "$gstack-ubicloud": {
+      "selected": "gstack-full",
+      "entry": "gstack-ubicloud"
+    },
+    "$gstack-unfreeze": {
+      "selected": "gstack-full",
+      "entry": "gstack-unfreeze"
+    },
+    "$gstack-upgrade": {
+      "selected": "gstack-full",
+      "entry": "gstack-upgrade"
+    },
+    "$gstack-write-skill": {
+      "selected": "gstack-full",
+      "entry": "gstack-write-skill"
+    },
+    "$guard": {
+      "selected": "gstack-full",
+      "entry": "gstack-guard"
+    },
+    "$health": {
+      "selected": "gstack-full",
+      "entry": "gstack-health"
+    },
+    "$ios-clean": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-clean"
+    },
+    "$ios-design-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-design-review"
+    },
+    "$ios-fix": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-fix"
+    },
+    "$ios-qa": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-qa"
+    },
+    "$ios-sync": {
+      "selected": "gstack-full",
+      "entry": "gstack-ios-sync"
+    },
+    "$land-and-deploy": {
+      "selected": "gstack-full",
+      "entry": "gstack-land-and-deploy"
+    },
+    "$landing-report": {
+      "selected": "gstack-full",
+      "entry": "gstack-landing-report"
+    },
+    "$learn": {
+      "selected": "gstack-full",
+      "entry": "gstack-learn"
+    },
+    "$make-pdf": {
+      "selected": "gstack-full",
+      "entry": "gstack-make-pdf"
+    },
+    "$merge-queue": {
+      "selected": "gstack-full",
+      "entry": "gstack-merge-queue"
+    },
+    "$modernize": {
+      "selected": "gstack-full",
+      "entry": "gstack-modernize"
+    },
+    "$office-hours": {
+      "selected": "gstack-full",
+      "entry": "gstack-office-hours"
+    },
+    "$open-gstack-browser": {
+      "selected": "gstack-full",
+      "entry": "gstack-open-gstack-browser"
+    },
+    "$plan-ceo-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-ceo-review"
+    },
+    "$plan-design-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-design-review"
+    },
+    "$plan-devex-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-devex-review"
+    },
+    "$plan-eng-review": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-eng-review"
+    },
+    "$plan-tune": {
+      "selected": "gstack-full",
+      "entry": "gstack-plan-tune"
+    },
+    "$port": {
+      "selected": "gstack-full",
+      "entry": "gstack-port"
+    },
+    "$qa": {
+      "selected": "gstack-full",
+      "entry": "gstack-qa"
+    },
+    "$qa-only": {
+      "selected": "gstack-full",
+      "entry": "gstack-qa-only"
+    },
+    "$retro": {
+      "selected": "gstack-full",
+      "entry": "gstack-retro"
+    },
+    "$review": {
+      "selected": "gstack-full",
+      "entry": "gstack-review"
+    },
+    "$runaway-stopper": {
+      "selected": "gstack-full",
+      "entry": "gstack-runaway-stopper"
+    },
+    "$scrape": {
+      "selected": "gstack-full",
+      "entry": "gstack-scrape"
+    },
+    "$setup-browser-cookies": {
+      "selected": "gstack-full",
+      "entry": "gstack-setup-browser-cookies"
+    },
+    "$setup-deploy": {
+      "selected": "gstack-full",
+      "entry": "gstack-setup-deploy"
+    },
+    "$setup-gbrain": {
+      "selected": "gstack-full",
+      "entry": "gstack-setup-gbrain"
+    },
+    "$skillify": {
+      "selected": "gstack-full",
+      "entry": "gstack-skillify"
+    },
+    "$spec": {
+      "selected": "gstack-full",
+      "entry": "gstack-spec"
+    },
+    "$speckit-analyze": {
+      "selected": "spec-kit",
+      "entry": "speckit-analyze"
+    },
+    "$speckit-checklist": {
+      "selected": "spec-kit",
+      "entry": "speckit-checklist"
+    },
+    "$speckit-clarify": {
+      "selected": "spec-kit",
+      "entry": "speckit-clarify"
+    },
+    "$speckit-constitution": {
+      "selected": "spec-kit",
+      "entry": "speckit-constitution"
+    },
+    "$speckit-converge": {
+      "selected": "spec-kit",
+      "entry": "speckit-converge"
+    },
+    "$speckit-implement": {
+      "selected": "spec-kit",
+      "entry": "speckit-implement"
+    },
+    "$speckit-plan": {
+      "selected": "spec-kit",
+      "entry": "speckit-plan"
+    },
+    "$speckit-specify": {
+      "selected": "spec-kit",
+      "entry": "speckit-specify"
+    },
+    "$speckit-tasks": {
+      "selected": "spec-kit",
+      "entry": "speckit-tasks"
+    },
+    "$superpowers-tdd": {
+      "selected": "superpowers",
+      "entry": "test-driven-development"
+    },
+    "$superpowers:brainstorming": {
+      "selected": "superpowers",
+      "entry": "brainstorming"
+    },
+    "$superpowers:diagnosing-superpowers": {
+      "selected": "superpowers",
+      "entry": "diagnosing-superpowers"
+    },
+    "$superpowers:dispatching-parallel-agents": {
+      "selected": "superpowers",
+      "entry": "dispatching-parallel-agents"
+    },
+    "$superpowers:executing-plans": {
+      "selected": "superpowers",
+      "entry": "executing-plans"
+    },
+    "$superpowers:finishing-a-development-branch": {
+      "selected": "superpowers",
+      "entry": "finishing-a-development-branch"
+    },
+    "$superpowers:receiving-code-review": {
+      "selected": "superpowers",
+      "entry": "receiving-code-review"
+    },
+    "$superpowers:requesting-code-review": {
+      "selected": "superpowers",
+      "entry": "requesting-code-review"
+    },
+    "$superpowers:subagent-driven-development": {
+      "selected": "superpowers",
+      "entry": "subagent-driven-development"
+    },
+    "$superpowers:systematic-debugging": {
+      "selected": "superpowers",
+      "entry": "systematic-debugging"
+    },
+    "$superpowers:test-driven-development": {
+      "selected": "superpowers",
+      "entry": "test-driven-development"
+    },
+    "$superpowers:using-git-worktrees": {
+      "selected": "superpowers",
+      "entry": "using-git-worktrees"
+    },
+    "$superpowers:using-superpowers": {
+      "selected": "superpowers",
+      "entry": "using-superpowers"
+    },
+    "$superpowers:verification-before-completion": {
+      "selected": "superpowers",
+      "entry": "verification-before-completion"
+    },
+    "$superpowers:writing-plans": {
+      "selected": "superpowers",
+      "entry": "writing-plans"
+    },
+    "$superpowers:writing-skills": {
+      "selected": "superpowers",
+      "entry": "writing-skills"
+    },
+    "$sync-gbrain": {
+      "selected": "gstack-full",
+      "entry": "gstack-sync-gbrain"
+    },
+    "$tdd": {
+      "selected": "oh-my-codex",
+      "entry": "tdd"
+    },
+    "$team": {
+      "selected": "oh-my-codex",
+      "entry": "team"
+    },
+    "$test-audit": {
+      "selected": "gstack-full",
+      "entry": "gstack-test-audit"
+    },
+    "$ubicloud": {
+      "selected": "gstack-full",
+      "entry": "gstack-ubicloud"
+    },
+    "$unfreeze": {
+      "selected": "gstack-full",
+      "entry": "gstack-unfreeze"
+    },
+    "$windows-omx-team": {
+      "selected": "oh-my-codex",
+      "entry": "windows-omx-team"
+    },
+    "$write-skill": {
+      "selected": "gstack-full",
+      "entry": "gstack-write-skill"
+    },
+    "auto": {
+      "selected": "engineering-workflow",
+      "entry": "engineering-workflow"
+    }
+  },
+  "acquisition": {
+    "offline": "authorized local media",
+    "cache": "verified local installation or identical cached bytes",
+    "https": "only separately authorized acquisition from trusted release sources, never during planning",
+    "external": "Never include in redistributable media. Recover pinned local additions from an authorized snapshot. Upstream releases alone cannot replace local patches.",
+    "bundle": "Use the exact named local file. Reverify staged bytes and notices before installation."
+  }
+}

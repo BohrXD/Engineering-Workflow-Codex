@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EW12/I28 revision request, excluding host authority and clock",
+  "type": "object",
+  "required": ["opId", "revisionRef", "state"],
+  "additionalProperties": false,
+  "properties": {
+    "opId": {"$ref": "ew12.schema.json#/$defs/id"},
+    "revisionRef": {"$ref": "ew12.schema.json#/$defs/ref"},
+    "parent": {"$ref": "ew12.schema.json#/$defs/ref"},
+    "state": {"$ref": "ew12.schema.json#/$defs/Lifecycle.snapshot/properties/state"},
+    "from": {"$ref": "ew12.schema.json#/$defs/utc"},
+    "until": {"$ref": "ew12.schema.json#/$defs/utc"},
+    "endEvent": {"$ref": "ew12.schema.json#/$defs/ref"},
+    "layer": {"$ref": "settings.schema.json"}
+  },
+  "if": {"properties": {"state": {"enum": ["EXPIRED", "SUPERSEDED", "REVOKED"]}}},
+  "then": {
+    "required": ["parent"],
+    "properties": {"layer": false, "from": false, "until": false, "endEvent": false}
+  },
+  "else": {
+    "required": ["layer", "from"],
+    "if": {"properties": {"layer": {"properties": {"ownerScope": {"enum": ["PHASE", "ROUND", "CARD"]}}}}},
+    "then": {"required": ["endEvent"]}
+  }
+}

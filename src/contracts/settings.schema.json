@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EW12/I03 normalized layer for one project and operation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "ownerScope", "scopeId", "source", "origin", "values"],
+  "properties": {
+    "project": {"$ref": "ew12.schema.json#/$defs/id"},
+    "ownerScope": {
+      "enum": ["PRODUCT", "USER", "PROJECT", "PHASE", "ROUND", "CARD"]
+    },
+    "scopeId": {"$ref": "ew12.schema.json#/$defs/id"},
+    "source": {
+      "enum": ["MODULE", "RELEASE", "EXPLICIT"]
+    },
+    "origin": {"$ref": "ew12.schema.json#/$defs/ref"},
+    "grants": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "ew12.schema.json#/$defs/ref"}
+    },
+    "floor": {
+      "enum": ["L1", "L2", "L3"]
+    },
+    "values": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "x-settingType": "TEXT",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "language"}}}]}
+          ]
+        },
+        "offline": {
+          "x-settingType": "BOOL",
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "offline"}}}]}
+          ]
+        },
+        "parallelAuthors": {
+          "x-settingType": "UINT",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "parallelAuthors"}}}]}
+          ]
+        },
+        "testSeconds": {
+          "x-settingType": "UINT",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "testSeconds"}}}]}
+          ]
+        },
+        "requiredApproval": {
+          "x-settingType": "BOOL",
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "requiredApproval"}}}]}
+          ]
+        },
+        "aliases": {
+          "x-settingType": "IDS",
+          "x-listPolicy": "REPLACE",
+          "oneOf": [
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {"$ref": "ew12.schema.json#/$defs/id"}
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "aliases"}}}]}
+          ]
+        },
+        "provider": {
+          "x-settingType": "TEXT",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9._-]{1,128}$"
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "provider"}}}]}
+          ]
+        },
+        "providers": {
+          "x-settingType": "IDS",
+          "x-listPolicy": "INTERSECT",
+          "oneOf": [
+            {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {"$ref": "ew12.schema.json#/$defs/id"}
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "providers"}}}]}
+          ]
+        },
+        "budget.enabled": {
+          "x-settingType": "BOOL",
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "budget.enabled"}}}]}
+          ]
+        },
+        "budget.compare": {
+          "x-settingType": "TEXT",
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "enum": ["LT", "LE"]
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "budget.compare"}}}]}
+          ]
+        },
+        "budget.percent": {
+          "x-settingType": "UINT",
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {"allOf": [{"$ref": "#/$defs/upper"}, {"properties": {"key": {"const": "budget.percent"}}}]}
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "enum": ["MODULE", "RELEASE"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ownerScope": {
+            "const": "PRODUCT"
+          },
+          "values": {
+            "properties": {
+              "budget.enabled": {
+                "const": false
+              },
+              "budget.compare": false,
+              "budget.percent": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "upper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "scopeId", "key"],
+      "properties": {
+        "scope": {"$ref": "#/properties/ownerScope"},
+        "scopeId": {"$ref": "ew12.schema.json#/$defs/id"},
+        "key": {"$ref": "ew12.schema.json#/$defs/id"}
+      }
+    }
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "schema": "EW.SupplyRights/1",
+  "basis": {
+    "lock": "ffddd1f5ee9806749859bb7ad94b574856be11cad29cd7776101e0a96a5c0305",
+    "compatibility": "c9931ccb08b623c79ad24f4f8f4dce13f8c89008bcd89a02f50bc286de1c9c47",
+    "core": "2fb82ac31bc327fffa5a347ed31b40890af0121812278363a9b485f93b86f8e6"
+  },
+  "scope": {
+    "public": "EW 有权的自有改动、独立技能和明确登记的上游许可部分。保留原有权利、作者、上游通知及变更记录。",
+    "external": "仅消费获准的外部原件。用户或发行控制端可在独立授权下从相同来源、版本和摘要的内容根取得，不能将完整部署树或验证缓存用作公开介质。",
+    "opa": "C 锁限定外部取得。独立核权后从固定地址或已核缓存读取。",
+    "host": "当前设备正规宿主渠道，只核动态能力。不得转移账户、信任、启用状态或控制原件。",
+    "bundle": "主介质原始十件的出处与通知沿用已核归档，公开资格由主发行控制端另核。"
+  },
+  "components": {
+    "bmad": {
+      "mode": "external",
+      "notice": "随包 tgz 的 package/LICENSE 与已核 pnpm 上游许可。uv 单独保留其 MIT 或 Apache-2.0 通知。",
+      "reason": "原机 pnpm 集成、依赖和生成脚本不可整体重发。需合法完整依赖源与 uv 资产。",
+      "adapter": "使用随包 Node 加载已核 bmad-cli.js，按相对目标恢复 pnpm 注册。避开原命令与 .bin 的机器路径。"
+    },
+    "codex": {
+      "mode": "external",
+      "notice": "CLI 适用 Apache-2.0 及附属第三方通知，App 遵循原宿主条款。",
+      "reason": "平台专用树含独立原生组件和第三方资源，缺整树分发依据。CLI 树独立从两件已核 npm 原件取得，命令包装、App 和当前授权另核。",
+      "adapter": "从专用 Node 调用 @openai/codex/bin/codex.js。AppX 身份、进程与当前授权另核。"
+    },
+    "engineering-workflow": {
+      "mode": "bundle",
+      "notice": "内层 sbom.spdx.json 及 offline/notices。",
+      "reason": "旧介质只作受审构建来源，发布另核整体权利。",
+      "adapter": "使用已核 C 核心与自己的依赖，不迁移用户配置。"
+    },
+    "git": {
+      "mode": "external",
+      "notice": "git/LICENSE.txt 及全部对应上游通知。",
+      "reason": "不能将本机安装树或下载工具当成已获准再分发的内容。按登记的 PortableGit、7zr 和 SDK 组合从官方来源另取，或核完整获准来源树。",
+      "adapter": "由 git/cmd/git.exe、git/bin/bash.exe 及同根辅助目录启动，禁止用户全局配置。"
+    },
+    "gstack-full": {
+      "mode": "external",
+      "notice": "tools/gstack/LICENSE、NOTICE.md，Bun 与 Playwright 各自公告。",
+      "reason": "指定 Bun 可执行文件可从已核平台包取得，命令包装、预构建浏览器、PDF、第三方依赖、机器路径与补丁需另有合法来源。",
+      "adapter": "使用核准的 Bun、相对技能根和已核修订工具。不信任 .source-path 或原构建路径，不启动外部模型。"
+    },
+    "node": {
+      "mode": "bundle",
+      "notice": "media/tools/bin/LICENSE。",
+      "reason": "随包材料由主发行复验。",
+      "adapter": "使用同版 media/tools/bin/node.exe。"
+    },
+    "oh-my-codex": {
+      "mode": "external",
+      "notice": "OMX 0.27.1 的 LICENSE，外部依赖保留独立许可。",
+      "reason": "未授予完整 npm 依赖闭包和安装器生成件的再分发权。明确列出的 MIT 文件和自有定制另判。",
+      "adapter": "从随包 Node 直达 dist/cli/omx.js，核五件 deployed、定制技能和独立 psmux，不沿用旧机状态。"
+    },
+    "opa": {
+      "mode": "opa",
+      "notice": "同版 C 锁指定的 Apache-2.0 通知。",
+      "reason": "C 内层声明 external-only。",
+      "adapter": "从独立获准缓存或精确 HTTPS 原件取得，按版本核入 deps/opa/opa.exe。"
+    },
+    "psmux": {
+      "mode": "bundle",
+      "notice": "media/psmux/LICENSE。",
+      "reason": "随包材料由主发行复验。",
+      "adapter": "使用 media/psmux，不搬 WinGet 登记和会话。"
+    },
+    "python": {
+      "mode": "external",
+      "notice": "python/LICENSE.txt、上游附带许可和 VC 运行库通知。",
+      "reason": "安装器展开物含独立运行库，需另核再分发资格。只用完整获准来源。",
+      "adapter": "隔离 Python 3.12.10 x64，-I -B -S，不引用用户 site-packages 和历史缓存。"
+    },
+    "spec-kit": {
+      "mode": "external",
+      "notice": "wheel 的 dist-info/licenses/LICENSE 及环境各包公告。",
+      "reason": "旧 venv 及生成的原机路径不能整体重发，需完整合法离线依赖。",
+      "adapter": "由已核隔离 Python 仅导入本槽 spec/venv/Lib/site-packages，调用 specify_cli:main。不执行原生成的 EXE。"
+    },
+    "superpowers": {
+      "mode": "host",
+      "notice": "上游 MIT 及实际插件渠道条款。",
+      "reason": "须在本机核受信插件身份、启用和技能入口。",
+      "adapter": "只消费本机兼容插件和实时技能清单。"
+    },
+    "bro": {
+      "mode": "public",
+      "notice": "EW 用户授权的独立技能。",
+      "reason": "文件发布权不授予安装或启用权。",
+      "adapter": "只在目标授权下无覆盖登记，再查唯一启用的 bro。"
+    }
+  },
+  "skills": {
+    "skills/tdd/mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+    "skills/tdd/SKILL.md": "cb01f66bebfaa25fa1f88e6b7e769cd9fd9f35b1120b8563749820738814c927",
+    "skills/tdd/tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
+    "skills/tdd/agents/openai.yaml": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+    "skills/team/SKILL.md": "ff8452505757910380b457a2bf2e2f19db6d55d14caf8938c9c593ed527046c4",
+    "skills/bro/SKILL.md": "b4500eb2edd06b649e54c919a7b507acdf73b026c48b3796a899857e4c5a870b",
+    "skills/windows-omx-team/SKILL.md": "d1e56b7e59aff4083b0efc5b74ea64232a85ab3b575f8e7de4450a8d5b493e06"
+  },
+  "omx": {
+    "version": "0.27.1",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Yeachan-Heo",
+    "notice": "tools/bin/node_modules/oh-my-codex/LICENSE",
+    "noticeSha256": "4fd42de3188b327edb30d8997f8669b590ccfde847bb85af2e73a5c7161d4ec0",
+    "packageSha256": "5d4d216796d77fc4de108560b40cc0edc3ca4963b8161638fb55ececd257b48c",
+    "teamUpstream": "f41bbba31e19ffe9c662310eb8d9ae8635052842ecff9122711fc6fa97e9d737",
+    "change": "EW 的纯 Codex 协作调整，含诊断、派工、运行、终端会话和工作树处理，team 在同版上游入口说明前加 [OMX]。修改版保留 MIT 公告。按 stock、previous、accepted 对照，只从 accepted 部署至 dist。其他 npm 依赖不在本授权内。",
+    "patches": {
+      "cli/doctor.js": {
+        "stock": "6489883d36521210da2fe72a2419a1f8ca86af87517792a2674a349594cd80c6",
+        "previous": "6489883d36521210da2fe72a2419a1f8ca86af87517792a2674a349594cd80c6",
+        "accepted": "87fcebf4f139ea4ccd82b3a1055fbfbe809eccad2de6a7d56881915a1e1495b6"
+      },
+      "cli/team.js": {
+        "stock": "3f8603c18e3a6dcc3db74623b8e55367297bbf1186a9ba6a64fc427100eccffc",
+        "previous": "3f8603c18e3a6dcc3db74623b8e55367297bbf1186a9ba6a64fc427100eccffc",
+        "accepted": "5681263ccfacb43b7f42bd489e891a096ad4b118c7e02ebf3918035f94914eef"
+      },
+      "team/runtime.js": {
+        "stock": "0440e0c1ee23840ef66d7d120e57e1fe56288031c1b2ac36ddb2c991b4fa0a55",
+        "previous": "0440e0c1ee23840ef66d7d120e57e1fe56288031c1b2ac36ddb2c991b4fa0a55",
+        "accepted": "566249e6560173ba0143bb65218c9ad0dd539bb4ffb7d0b7dcce7f65d6693dd7"
+      },
+      "team/tmux-session.js": {
+        "stock": "e77a145ed6bc0fd3dd0c0fea3549cb1d1f7504856cbff189cf75eed88d27b394",
+        "previous": "e8b9cbe4c3f93332c2701788e32f6d96e44599fd0a88d89f6bfef2b192707cb8",
+        "accepted": "c1556c5c40f8506aeb649784deada5e51f33a90ad5925fec9e160322aa0b054c"
+      },
+      "team/worktree.js": {
+        "stock": "9907476aff8ce2c05e2f3f13110db7eda6b054d37da00b15ad99402e648310a3",
+        "previous": "9907476aff8ce2c05e2f3f13110db7eda6b054d37da00b15ad99402e648310a3",
+        "accepted": "4eb720da853b95f5d28c0592d0b40b23b1f020e79f7a09f6cddc149e45b9946e"
+      }
+    }
+  },
+  "supplement": {
+    "path": "bmad/node_modules/bmad-method",
+    "target": "bmad/node_modules/.pnpm/bmad-method@6.12.4_supports-color@7.2.0/node_modules/bmad-method",
+    "packageSha256": "823dd8a17e4c0cc590a0d0b31f4b1c133d041ea3605ab2110072739e5009d4d6",
+    "entry": "tools/installer/bmad-cli.js",
+    "entrySha256": "5f8f774004fc215d0450f5c01f7ff90493e96126fcbd59faaf3717a1dc74935b"
+  },
+  "sources": {
+    "opa": {
+      "provider": "opa",
+      "version": "1.23.3",
+      "root": "tools",
+      "path": "engineering-workflow-core/deps/opa/opa.exe",
+      "url": "https://github.com/open-policy-agent/opa/releases/download/v1.23.3/opa_windows_amd64.exe",
+      "size": 65368064,
+      "sha256": "1e437b6baad831479e3a87a269095cfd2886c1e0c2fe50b017137e25beee650e",
+      "noticeSha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "format": "raw"
+    },
+    "git": {
+      "provider": "git",
+      "version": "2.56.1.2",
+      "format": "portablegit-7z-stdout/1",
+      "members": [
+        "LICENSE.txt",
+        "bin/bash.exe",
+        "cmd/git.exe",
+        "ucrt64/bin",
+        "ucrt64/libexec/git-core",
+        "usr/bin"
+      ],
+      "archive": {
+        "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-64-bit.7z.exe",
+        "size": 69576064,
+        "sha256": "61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391"
+      },
+      "reader": {
+        "url": "https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe",
+        "size": 600064,
+        "sha256": "e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc"
+      },
+      "sdk": {
+        "url": "https://raw.githubusercontent.com/git-for-windows/git-sdk-64/main/ucrt64/bin/wintoast.exe",
+        "size": 349952,
+        "sha256": "67b48a6fd8dd994dbc0472ed6687d1ea85605f57371dd0a7d1561a671dbbe426",
+        "target": "ucrt64/bin/wintoast.exe"
+      },
+      "archiveCount": 9541,
+      "expandedLimitExclusive": 1100000000,
+      "aliasSource": "ucrt64/bin/git.exe",
+      "aliases": [
+        "ucrt64/bin/git-receive-pack.exe",
+        "ucrt64/bin/git-upload-archive.exe",
+        "ucrt64/bin/git-upload-pack.exe"
+      ],
+      "obligations": "取得及运行解包工具另核授权。只读 7z 列表和标准输出，禁止执行自解压档，拒绝别名冲突、越界、加密、重复及缺件。逐项核六个原锁并保留原公告。"
+    },
+    "npm": {
+      "format": "npm-tgz/1",
+      "prefix": "package/",
+      "maxUnpackedBytes": 629145600,
+      "packages": {
+        "codex": {
+          "source": "https://registry.npmjs.org/@openai/codex/-/codex-0.179.0-alpha.5.1.tgz",
+          "integrity": "sha512-PreYPwJw+/aU+cbINJ5qykMoNG/2pAyzVXsOElFHmxgInnlAww6ZCKTbuLrtddh3N36opRsmR2ZBzfYl1dFRMg==",
+          "sha256": "67257a78ecded8edb9dd9267fcc81a0fed14ef77e2248fb70bb10e775cf9a340",
+          "size": 4967,
+          "count": 3,
+          "license": "Apache-2.0"
+        },
+        "omx": {
+          "source": "https://registry.npmjs.org/oh-my-codex/-/oh-my-codex-0.27.1.tgz",
+          "integrity": "sha512-bX53wUdfgcL8TrrKHEoEOa3UAp+EFp2lK71y3eqWxBdwjAisPqE4Rm1t2ieiypKBYR7U6fNI32zJdX2vx+oA6w==",
+          "sha256": "2b15772ca284725dfc6a9b569112a77a101d29392c069ea6a52cfd6f56ac3d31",
+          "size": 7676258,
+          "count": 4124,
+          "license": "MIT"
+        },
+        "bun": {
+          "source": "https://registry.npmjs.org/bun/-/bun-1.5.0.tgz",
+          "integrity": "sha512-fnjFwrqqG0tBFZJQAXa1ePCglq28xIWD/3dSw6yQgvmPhdlV5SCGUza6visx92X6PYy+4wiGOtRBlIwYjx3aGQ==",
+          "sha256": "c206194b59cd0293a177d85e036026a94fec505dba377c037db2f7a77ce595c8",
+          "size": 6057,
+          "count": 6,
+          "license": "MIT"
+        },
+        "bunWindows": {
+          "source": "https://registry.npmjs.org/@oven/bun-windows-x64/-/bun-windows-x64-1.5.0.tgz",
+          "integrity": "sha512-9iCXtcNoh0fpbjttB6ee1m2nAJ2RNQSWbL4gW9DYW5NQfn61Twx/y3E3Ht5vlyD5eN3DKd5DaNJjkhy/IZ3+Fg==",
+          "sha256": "1c929d1a7adc30a92e5480a35b1f5efc73e2a123fa0d6c163e0c530a80032e21",
+          "size": 82875758,
+          "count": 3,
+          "license": "MIT"
+        },
+        "bmad": {
+          "source": "https://registry.npmjs.org/bmad-method/-/bmad-method-6.12.4.tgz",
+          "integrity": "sha512-DBVws7H1NxpSOhv2DHvLEHTceQGCv9c+gBx/1cnVF38WhlN70854SnHUUCHkTuLIalu6hq/7LRVtAWCNHmnFEw==",
+          "sha256": "4d66c201b6200c56ab1924ac75dc9210b2235b4fd4a44beafe588b20b5cac90a",
+          "size": 844861,
+          "count": 360,
+          "license": "MIT"
+        },
+        "playwrightCore": {
+          "source": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz",
+          "integrity": "sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==",
+          "sha256": "7430e43aaff66666975cef27e2268c670d79ad35da50215e654d9cb7be53643e",
+          "size": 3232971,
+          "count": 116,
+          "license": "Apache-2.0"
+        },
+        "codexWindows": {
+          "source": "https://registry.npmjs.org/@openai/codex/-/codex-0.179.0-alpha.5.1-win32-x64.tgz",
+          "integrity": "sha512-5ZafaCxn/vHPhLhRqmr1yj0m839xJiGb2kPnH2vJHqGqhdFOXNOpXyTIXWGSvnyrQiVjYCfoZ6MjVfAMkZ6B6w==",
+          "sha256": "7b2661e4d89851996b300f6a03a13ef98214f53be11dadf4bf5fe7e7dc549209",
+          "size": 171527030,
+          "count": 47,
+          "license": "Apache-2.0"
+        },
+        "playwright": {
+          "source": "https://registry.npmjs.org/playwright/-/playwright-1.65.2.tgz",
+          "integrity": "sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==",
+          "sha256": "260eead18a57d0cfb65a2373b0cfd36a0f1ae2bdf40edbfd18c7d3db215cfe98",
+          "size": 909830,
+          "count": 60,
+          "license": "Apache-2.0"
+        }
+      },
+      "recipes": [
+        {
+          "provider": "bmad",
+          "root": "skilling",
+          "path": "originals/bmad-method-6.12.4.tgz",
+          "sha256": "4d66c201b6200c56ab1924ac75dc9210b2235b4fd4a44beafe588b20b5cac90a",
+          "action": "archive",
+          "inputs": [
+            {
+              "name": "bmad"
+            }
+          ]
+        },
+        {
+          "provider": "codex",
+          "root": "tools",
+          "path": "bin/node_modules/@openai/codex",
+          "sha256": "1ef101cf70ea8bf7ff4eb0020ed32e0d0bedcc422557cacbdda98af9e1eaa33d",
+          "action": "tree",
+          "inputs": [
+            {
+              "name": "codex",
+              "prefix": ""
+            },
+            {
+              "name": "codexWindows",
+              "prefix": "node_modules/@openai/codex-win32-x64/"
+            }
+          ]
+        },
+        {
+          "provider": "gstack-full",
+          "root": "tools",
+          "path": "bin/node_modules/bun/bin/bun.exe",
+          "sha256": "19c7f6a954e07af88d7bd7dbdbef6fc8f77a361a2dbd0d11d96f45cb45d0734e",
+          "action": "file",
+          "inputs": [
+            {
+              "name": "bunWindows",
+              "file": "bin/bun.exe"
+            }
+          ]
+        },
+        {
+          "provider": "oh-my-codex",
+          "root": "tools",
+          "path": "pure-codex-01/bundle/stock",
+          "sha256": "98d03e96b74d2f9b23d6bbf1bb1fdd474b1081990474d4e346124e8a44efcfdc",
+          "action": "stock",
+          "inputs": [
+            {
+              "name": "omx",
+              "prefix": "dist/",
+              "files": [
+                "cli/doctor.js",
+                "cli/team.js",
+                "team/runtime.js",
+                "team/tmux-session.js",
+                "team/worktree.js"
+              ]
+            }
+          ]
+        }
+      ],
+      "originOnly": [
+        "bun",
+        "playwrightCore",
+        "playwright"
+      ],
+      "constraints": "只使用指定包内的普通成员。逐原件核 HTTPS 地址、长度、SHA-256、SRI 和成员数，去除 package/ 前缀后按 inputs 取件。tree 拼接部署前缀，file 选单个成员，stock 仅取列明的 dist/ 五件，archive 使用原 tgz。产物必须重新匹配对应原锁。未列明的安装脚本、命令包装、依赖和补丁不得推定存在。"
+    }
+  },
+  "tdd": {
+    "source": "https://github.com/mattpocock/skills",
+    "copyright": "Copyright (c) 2026 Matt Pocock",
+    "license": "MIT",
+    "licenseSource": "https://github.com/mattpocock/skills/blob/main/LICENSE",
+    "notice": "MIT License\n\nCopyright (c) 2026 Matt Pocock\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+    "originals": {
+      "SKILL.md": "2c57cc29202f9b3d68308446bfeba48d80f40153a819bb3035ff0f37c2e2055b",
+      "agents/openai.yaml": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+      "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
+      "mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef"
+    },
+    "change": "本版 tdd 与已核 matt-tdd 对照，技能名改为 tdd，项目术语文件改为 CONTEXT.md，精简测试接缝提示，省略一条模拟漂移说明。其余三件原样保留。版本锚为所列文件实测摘要，未将上游当前分支当作固定提交。"
+  },
+  "authored": {
+    "skills/windows-omx-team/SKILL.md": "EW 的 Windows 原生 Team 与 psmux 使用说明。",
+    "skills/bro/SKILL.md": "EW 的精简回复独立技能，与 local.bro 声明绑定。"
+  },
+  "resolution": {
+    "mode": "exact-content",
+    "key": [
+      "id",
+      "root",
+      "path",
+      "sha256"
+    ],
+    "priority": [
+      "verified-slot",
+      "authorized-tree",
+      "authorized-stream",
+      "approved-https"
+    ],
+    "binding": "逐项按组锁和完整相对路径识别来源，对同版文件核长度和摘要。第三方归档需另有批准的取得、整理配方与全部出件锁。公告和条款按实际采用的源保留。同名版本、根目录或下载地址不足以授权。",
+    "unavailable": "没有完整已核来源时逐项列 MISSING，来源不符、跨授权或目标冲突时 DENY。"
+  },
+  "portable": {
+    "schema": "EW.Portable/1",
+    "basis": "b5b37c1cb1c441663e9f3d45d722dbb019a29d50c26412f2906c6887fc326dda",
+    "evidence": {
+      "F2A-output.json": "8f042ddf371c6ec10890240cba04386df657b7383d411bd2b130bb70d182b9bd",
+      "F2B-output.json": "966238b15a7ed3039a2539a401ef0059f7e02d06cca39dfca021755039ce1cac",
+      "F2A-build2-build.json": "76961dffcaaca2a1e6c516bde0f7f7609c332d1159142d6a90af7066331c96f1",
+      "F2-npm-stage-map.json": "641c7a15e9eabe8f0eb65f5d7f27465db26601a6f936d4fea927d0439004a99c",
+      "F2-gstack-stage.json": "c28a0b9e5f3073e4bc6ceeda8edfffb60a34fbaccb702c930ec361f8e6df05a7",
+      "F2-gstack-mapping.json": "3bc48b9cfdf7f78fa4b2492caa9044c5d5f478f13394cfa3d31d2d4fc64efa89",
+      "F2-sources-a.json": "fb8a0b7a4e7412bfe136d9fa7998370c5508542862c642d196332932942ba3d7",
+      "F2-python-map.json": "cf8782d5d217a36f9e752055575e111c5018d2cbdf35f2b7f84068d1c3e78811",
+      "F2-python-msi-members.json": "60b47d79e0da61d8d4544f2c43266433ddc74dce6709ff7892f3fbc157195783",
+      "F2-python-msi-origins.json": "e8836da54cb8d9e22ef1bbe74524cbaf2752fd2a6bccea3942f28229c5cf6cbc",
+      "F2-release-basis.md": "6dc8da25cdf5544981b9bd85de429a772e8e1c79b3b1a0cfd8eadff47e3e15ab",
+      "F2-rights-notice-index.json": "39b7a871e6fade318ebb77378eae8690437ae565ddf83bf57e035d4567c5ac4c",
+      "F2-rights-pdf-index.json": "914d0874f6e940987d434d3c1e19716646e3d1e3ea1506165b335c95ca6b9442",
+      "F2-rights-notices.txt": "e404c290750f80d4d1c84969f7c7ab6b48b381da1bc0747e4c94dc056bb3e09e",
+      "F2-rights-pdf-notices.txt": "75b6e6f5af18823a707880aae60db85e95a37a7d11fa923397bcbecd43444742",
+      "F2-rights-empty.json": "44b31c399e85c6fa0e15d3761eadf544133bebfbc8eb287cab0ba47b0c7f8681",
+      "F2-rights-embedded.json": "ecdb1003e118a1e56aa4cdbc1f8d4f932f2ba28f1f1730d74515febff99e3aaf"
+    },
+    "notices": [
+      "F2-rights-notices.txt",
+      "F2-rights-pdf-notices.txt"
+    ],
+    "approval": "仅用于受审候选的制作和验算。分发前逐版核准全部选入内容、用户及再分发条款。安装需受信宿主确认许可、版本、设备、来源与作用域。此表自身不授予执行、发布或联网权限。",
+    "python": "CPython 3.12.10 Windows x64 五个官方 MSI 的同版文件组合，原件未修改，选择 2445 项并恢复路径。保留 LICENSE.txt 及内嵌公告、微软标记和原运行库组合。仅限 Windows，不得拆售、误导、冒用或删除标记。使用者和转发者须同意适用保护条款。",
+    "pythonSources": [
+      {
+        "url": "https://www.python.org/ftp/python/3.12.10/amd64/lib.msi",
+        "size": 7458816,
+        "sha256": "699b862a3a0330114f8ddae9b92e394b4ee93341ba90e19710982cae62cd4079"
+      },
+      {
+        "url": "https://www.python.org/ftp/python/3.12.10/amd64/test.msi",
+        "size": 5705728,
+        "sha256": "25d6055e5d4b1b8ffcfa1a746b55597ac2d1cb641ecd72efbd8208e0728d4457"
+      },
+      {
+        "url": "https://www.python.org/ftp/python/3.12.10/amd64/tcltk.msi",
+        "size": 3584000,
+        "sha256": "55c96ffad69b1c834aa52e11b9ce41637a178ba6ad6607e83956044834276e2a"
+      },
+      {
+        "url": "https://www.python.org/ftp/python/3.12.10/amd64/exe.msi",
+        "size": 761856,
+        "sha256": "64bef9bfc893cce8c697020fd4564a4e62c7f06e8f4b8ac3c5dfec37bdc56458"
+      },
+      {
+        "url": "https://www.python.org/ftp/python/3.12.10/amd64/core.msi",
+        "size": 2048000,
+        "sha256": "0075fe3c252b2af487443a7fbf666c8055e2d111ce7a75de7df0a5d45efb8794"
+      }
+    ],
+    "gstack": "固定上游 9b070988efb5f0c82266efd4deeebd94d0f35884。MIT 及 NOTICE 与七份附属许可按原文保留。登记 Codex 模板渲染、行尾、版本标志、运行时相对定位、重新编译及 Playwright 隐藏窗口补丁。公共运行段从 Bun 官方包独立取得。PDF 涉及的 55 个包按补充公告，JSZip 采用 MIT，pako 同时保留 Zlib，html-to-vdom 按原作者与 ISC 注明参考条文，不推定版权年份。",
+    "tools": "EW 命令及入口经审重写。BMAD 的项目依赖声明与 Spec Kit 生成模板按原署名及变更保留。wheel 按原件取用，按实际部署重建 RECORD。官方包的声明和依赖许可分别保留。",
+    "external": "仅表内精确 HTTPS 地址和经批准的等值原件。npm.omx、npm.bunWindows 等原键仍核对应许可。不得转发受限整树、缓存、原机配置或授权。"
+  }
+}

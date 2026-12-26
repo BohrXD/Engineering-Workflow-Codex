@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EW.Ext/1.0 模块声明",
+  "description": "供编辑器和开发侧预检 module.json。目录、依赖、文件来源、I02 解码和授权由编译器及控制器复核。",
+  "type": "object",
+  "additionalProperties": false,
+  "patternProperties": {
+    "^x-": {}
+  },
+  "required": [
+    "id",
+    "version",
+    "api",
+    "kind",
+    "name",
+    "summary",
+    "provides",
+    "source",
+    "license"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*(?:\\.[a-z][a-z0-9_-]*)+$"
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "nonempty": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)(?:-(?:(?:0|[1-9][0-9]*)|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:(?:0|[1-9][0-9]*)|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "api": {
+      "const": "EW.Ext/1.0"
+    },
+    "kind": {
+      "enum": [
+        "tool",
+        "observer",
+        "skill"
+      ]
+    },
+    "name": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "summary": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "source": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "license": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "provides": {
+      "$ref": "#/$defs/ids",
+      "minItems": 1
+    },
+    "requires": {
+      "$ref": "#/$defs/ids"
+    },
+    "optional": {
+      "$ref": "#/$defs/ids"
+    },
+    "conflicts": {
+      "$ref": "#/$defs/ids"
+    },
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[$/]?[a-z][a-z0-9_-]*(?:\\.[a-z][a-z0-9_-]*)*$"
+      }
+    },
+    "entry": {
+      "const": "handler.py:run"
+    },
+    "runtime": {
+      "const": "python"
+    },
+    "docs": {
+      "const": "README.md"
+    },
+    "test": {
+      "const": "test_module.py"
+    },
+    "artifacts": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "enum": [
+          "handler.py",
+          "README.md",
+          "test_module.py"
+        ]
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "events.read",
+          "context.read",
+          "reply.read"
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "session.start",
+          "session.resume",
+          "goal.add",
+          "goal.change",
+          "decision.correct",
+          "reply.prepare",
+          "delivery.final",
+          "context.before",
+          "context.after",
+          "grant.approved",
+          "grant.revoked",
+          "baseline.created",
+          "baseline.changed",
+          "plan.frozen",
+          "approval.completed",
+          "approval.invalidated",
+          "task.created",
+          "task.dispatched",
+          "task.claimed",
+          "task.returned",
+          "task.accepted",
+          "task.blocked",
+          "task.repair",
+          "incident.open",
+          "incident.closed",
+          "integration.completed",
+          "candidate.created",
+          "test.completed",
+          "review.completed",
+          "quota.low",
+          "account.changed",
+          "user.stop"
+        ]
+      }
+    },
+    "stateVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "default": 1
+    },
+    "config": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+      },
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "boolean",
+          "integer"
+        ],
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+      }
+    },
+    "external": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "events"
+        ],
+        "properties": {
+          "events": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "permissions"
+        ],
+        "properties": {
+          "permissions": {
+            "contains": {
+              "const": "events.read"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "skill"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "config": {
+            "properties": {
+              "auto": {
+                "const": false
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "external"
+          ]
+        }
+      }
+    }
+  ]
+}

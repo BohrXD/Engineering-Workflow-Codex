@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EW12/I32 受信选择原件。CoreVersion 载荷沿用 EW12/1",
+  "$ref": "#/$defs/selection",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,128}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?Z$"
+    },
+    "ref": {
+      "type": "object",
+      "required": [
+        "kind",
+        "key",
+        "version",
+        "digest"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/id"
+        },
+        "key": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "digest": {
+          "$ref": "#/$defs/hash"
+        }
+      },
+      "additionalProperties": false
+    },
+    "patch": {
+      "type": "object",
+      "required": [
+        "source",
+        "head",
+        "candidate",
+        "consumer"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/ref"
+        },
+        "head": {
+          "$ref": "#/$defs/ref"
+        },
+        "candidate": {
+          "$ref": "#/$defs/hash"
+        },
+        "consumer": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "basis": {
+      "type": "object",
+      "required": [
+        "project",
+        "root",
+        "run",
+        "epoch",
+        "config",
+        "asset",
+        "origins",
+        "product",
+        "version",
+        "consumer",
+        "fingerprint",
+        "patches"
+      ],
+      "properties": {
+        "project": {
+          "$ref": "#/$defs/id"
+        },
+        "root": {
+          "$ref": "#/$defs/ref"
+        },
+        "run": {
+          "$ref": "#/$defs/id"
+        },
+        "epoch": {
+          "$ref": "#/$defs/epoch"
+        },
+        "config": {
+          "$ref": "#/$defs/ref"
+        },
+        "asset": {
+          "$ref": "#/$defs/ref"
+        },
+        "origins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "product": {
+          "$ref": "#/$defs/ref"
+        },
+        "version": {
+          "$ref": "#/$defs/id"
+        },
+        "consumer": {
+          "$ref": "#/$defs/id"
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/hash"
+        },
+        "patches": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/patch"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "selection": {
+      "type": "object",
+      "required": [
+        "schema",
+        "basis",
+        "author",
+        "parent",
+        "source",
+        "migration",
+        "consumers",
+        "rollback",
+        "reviews",
+        "until"
+      ],
+      "properties": {
+        "schema": {
+          "const": "EW12/I32"
+        },
+        "basis": {
+          "$ref": "#/$defs/basis"
+        },
+        "author": {
+          "$ref": "#/$defs/id"
+        },
+        "parent": {
+          "$ref": "#/$defs/ref"
+        },
+        "source": {
+          "$ref": "#/$defs/ref"
+        },
+        "migration": {
+          "$ref": "#/$defs/ref"
+        },
+        "consumers": {
+          "$ref": "#/$defs/ref"
+        },
+        "rollback": {
+          "$ref": "#/$defs/ref"
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ref"
+          },
+          "minItems": 2,
+          "uniqueItems": true,
+          "maxItems": 2
+        },
+        "until": {
+          "$ref": "#/$defs/utc"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "scope",
+        "purpose",
+        "observation"
+      ],
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/hash"
+        },
+        "purpose": {
+          "enum": [
+            "migration",
+            "consumers",
+            "rollback"
+          ]
+        },
+        "observation": {
+          "$ref": "#/$defs/ref"
+        }
+      },
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "scope",
+        "purpose",
+        "result",
+        "original",
+        "until"
+      ],
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/hash"
+        },
+        "purpose": {
+          "enum": [
+            "migration",
+            "consumers",
+            "rollback"
+          ]
+        },
+        "result": {
+          "const": "PASS"
+        },
+        "original": {
+          "$ref": "#/$defs/hash"
+        },
+        "until": {
+          "$ref": "#/$defs/utc"
+        }
+      },
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "required": [
+        "reviewer",
+        "role",
+        "decision",
+        "subject",
+        "until"
+      ],
+      "properties": {
+        "reviewer": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "CODE",
+            "TOTAL"
+          ]
+        },
+        "decision": {
+          "const": "APPROVE"
+        },
+        "subject": {
+          "$ref": "#/$defs/hash"
+        },
+        "until": {
+          "$ref": "#/$defs/utc"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

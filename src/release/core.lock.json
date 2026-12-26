@@ -1,0 +1,2825 @@
+{
+  "schema": "ew/1",
+  "platform": "win32-x64",
+  "capabilities": [
+    "schema",
+    "policy",
+    "jsgraph",
+    "pygraph"
+  ],
+  "platforms": [
+    "win32-x64"
+  ],
+  "runtime": {
+    "python": "3.12",
+    "node": "24",
+    "git": "2",
+    "codex": "authenticated"
+  },
+  "direct": {
+    "ajv": "8.20.0",
+    "dependency-cruiser": "18.9.1",
+    "typescript": "5.9.3",
+    "import-linter": "2.18",
+    "opa": "1.23.3"
+  },
+  "artifacts": [
+    {
+      "name": "acorn",
+      "version": "8.19.0",
+      "origin": {
+        "kind": "source",
+        "key": "c6fad21ffa1f2ba20338bf1dde1de911c2093c1aaf7b3af17c477661bd3bfaaf",
+        "version": "1.0.0",
+        "digest": "c6fad21ffa1f2ba20338bf1dde1de911c2093c1aaf7b3af17c477661bd3bfaaf"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7",
+        "version": "1.0.0",
+        "digest": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7",
+          "version": "1.0.0",
+          "digest": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7"
+        }
+      ],
+      "path": "npm/acorn-8.19.0.tgz",
+      "digest": "c6fad21ffa1f2ba20338bf1dde1de911c2093c1aaf7b3af17c477661bd3bfaaf",
+      "bytes": 134282,
+      "platform": "win32-x64",
+      "capabilities": [
+        "acorn"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/acorn",
+      "integrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=0.4.0"
+      },
+      "url": "https://registry.npmjs.org/acorn/-/acorn-8.19.0.tgz"
+    },
+    {
+      "name": "acorn-jsx",
+      "version": "5.3.2",
+      "origin": {
+        "kind": "source",
+        "key": "d967b05e40c5396a56d70e0d3150477b969cb6cc1058d68bc2b95ab0159158cc",
+        "version": "1.0.0",
+        "digest": "d967b05e40c5396a56d70e0d3150477b969cb6cc1058d68bc2b95ab0159158cc"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "cfa72b62b9ae173078823a3796b25c027a9071046a263beddf966df67018ce06",
+        "version": "1.0.0",
+        "digest": "cfa72b62b9ae173078823a3796b25c027a9071046a263beddf966df67018ce06"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "cfa72b62b9ae173078823a3796b25c027a9071046a263beddf966df67018ce06",
+          "version": "1.0.0",
+          "digest": "cfa72b62b9ae173078823a3796b25c027a9071046a263beddf966df67018ce06"
+        }
+      ],
+      "path": "npm/acorn-jsx-5.3.2.tgz",
+      "digest": "d967b05e40c5396a56d70e0d3150477b969cb6cc1058d68bc2b95ab0159158cc",
+      "bytes": 7635,
+      "platform": "win32-x64",
+      "capabilities": [
+        "acorn-jsx"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/acorn-jsx",
+      "integrity": "sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==",
+      "peer": {
+        "acorn": "^6.0.0 || ^7.0.0 || ^8.0.0"
+      },
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz"
+    },
+    {
+      "name": "acorn-jsx-walk",
+      "version": "2.0.0",
+      "origin": {
+        "kind": "source",
+        "key": "0673d6c734cd4ac4973e2f6afc4967571a48e78ee721cf89930483c98945a445",
+        "version": "1.0.0",
+        "digest": "0673d6c734cd4ac4973e2f6afc4967571a48e78ee721cf89930483c98945a445"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "343de85491dfca3719878bfa063e00c0a8522fc23991995d93a7b7b9d3763d68",
+        "version": "1.0.0",
+        "digest": "343de85491dfca3719878bfa063e00c0a8522fc23991995d93a7b7b9d3763d68"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "343de85491dfca3719878bfa063e00c0a8522fc23991995d93a7b7b9d3763d68",
+          "version": "1.0.0",
+          "digest": "343de85491dfca3719878bfa063e00c0a8522fc23991995d93a7b7b9d3763d68"
+        }
+      ],
+      "path": "npm/acorn-jsx-walk-2.0.0.tgz",
+      "digest": "0673d6c734cd4ac4973e2f6afc4967571a48e78ee721cf89930483c98945a445",
+      "bytes": 3005,
+      "platform": "win32-x64",
+      "capabilities": [
+        "acorn-jsx-walk"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/acorn-jsx-walk",
+      "integrity": "sha512-uuo6iJj4D4ygkdzd6jPtcxs8vZgDX9YFIkqczGImoypX2fQ4dVImmu3UzA4ynixCIMTrEOWW+95M2HuBaCEOVA==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/acorn-jsx-walk/-/acorn-jsx-walk-2.0.0.tgz"
+    },
+    {
+      "name": "acorn-loose",
+      "version": "8.5.2",
+      "origin": {
+        "kind": "source",
+        "key": "fab65b1eac5a280c42daa85c54cbea279ca259397f40a7baa7f0d191920d3398",
+        "version": "1.0.0",
+        "digest": "fab65b1eac5a280c42daa85c54cbea279ca259397f40a7baa7f0d191920d3398"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3",
+        "version": "1.0.0",
+        "digest": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3",
+          "version": "1.0.0",
+          "digest": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3"
+        }
+      ],
+      "path": "npm/acorn-loose-8.5.2.tgz",
+      "digest": "fab65b1eac5a280c42daa85c54cbea279ca259397f40a7baa7f0d191920d3398",
+      "bytes": 25639,
+      "platform": "win32-x64",
+      "capabilities": [
+        "acorn-loose"
+      ],
+      "dependencies": {
+        "acorn": "^8.15.0"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/acorn-loose",
+      "integrity": "sha512-PPvV6g8UGMGgjrMu+n/f9E/tCSkNQ2Y97eFvuVdJfG11+xdIeDcLyNdC8SHcrHbRqkfwLASdplyR6B6sKM1U4A==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=0.4.0"
+      },
+      "url": "https://registry.npmjs.org/acorn-loose/-/acorn-loose-8.5.2.tgz"
+    },
+    {
+      "name": "acorn-walk",
+      "version": "8.3.5",
+      "origin": {
+        "kind": "source",
+        "key": "4ee2ff737c58ac95afb2969a3c6134ffc1e78a99e178e75ba54c602aa4d3ffcd",
+        "version": "1.0.0",
+        "digest": "4ee2ff737c58ac95afb2969a3c6134ffc1e78a99e178e75ba54c602aa4d3ffcd"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3",
+        "version": "1.0.0",
+        "digest": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3",
+          "version": "1.0.0",
+          "digest": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3"
+        }
+      ],
+      "path": "npm/acorn-walk-8.3.5.tgz",
+      "digest": "4ee2ff737c58ac95afb2969a3c6134ffc1e78a99e178e75ba54c602aa4d3ffcd",
+      "bytes": 9793,
+      "platform": "win32-x64",
+      "capabilities": [
+        "acorn-walk"
+      ],
+      "dependencies": {
+        "acorn": "^8.11.0"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/acorn-walk",
+      "integrity": "sha512-HEHNfbars9v4pgpW6SO1KSPkfoS0xVOM/9UzkJltjlsHZmJasxg8aXkuZa7SMf8vKGIBhpUsPluQSqhJFCqebw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=0.4.0"
+      },
+      "url": "https://registry.npmjs.org/acorn-walk/-/acorn-walk-8.3.5.tgz"
+    },
+    {
+      "name": "ajv",
+      "version": "8.20.0",
+      "origin": {
+        "kind": "source",
+        "key": "b2f0b3a893bbb8cc5efb6814f08b1499e19e31d5dd73683f5893382f48f6e7b3",
+        "version": "1.0.0",
+        "digest": "b2f0b3a893bbb8cc5efb6814f08b1499e19e31d5dd73683f5893382f48f6e7b3"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3",
+        "version": "1.0.0",
+        "digest": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3",
+          "version": "1.0.0",
+          "digest": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+        }
+      ],
+      "path": "npm/ajv-8.20.0.tgz",
+      "digest": "b2f0b3a893bbb8cc5efb6814f08b1499e19e31d5dd73683f5893382f48f6e7b3",
+      "bytes": 217611,
+      "platform": "win32-x64",
+      "capabilities": [
+        "ajv"
+      ],
+      "dependencies": {
+        "fast-deep-equal": "^3.1.3",
+        "fast-uri": "^3.0.1",
+        "json-schema-traverse": "^1.0.0",
+        "require-from-string": "^2.0.2"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/ajv",
+      "integrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz"
+    },
+    {
+      "name": "ansi-styles",
+      "version": "4.3.0",
+      "origin": {
+        "kind": "source",
+        "key": "2c539a46d85ab6033183997434d2d9a5ca2ceefc12b4db9022f564784cd7987f",
+        "version": "1.0.0",
+        "digest": "2c539a46d85ab6033183997434d2d9a5ca2ceefc12b4db9022f564784cd7987f"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+        "version": "1.0.0",
+        "digest": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+          "version": "1.0.0",
+          "digest": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+        }
+      ],
+      "path": "npm/ansi-styles-4.3.0.tgz",
+      "digest": "2c539a46d85ab6033183997434d2d9a5ca2ceefc12b4db9022f564784cd7987f",
+      "bytes": 5849,
+      "platform": "win32-x64",
+      "capabilities": [
+        "ansi-styles"
+      ],
+      "dependencies": {
+        "color-convert": "^2.0.1"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/ansi-styles",
+      "integrity": "sha512-zbB9rCJAT1rbjiVDb2hqKFHNYLxgtk8NURxZ3IZwD3F6NtxbXZQCnnSi1Lkx+IDohdPlFp222wVALIheZJQSEg==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=8"
+      },
+      "url": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz"
+    },
+    {
+      "name": "chalk",
+      "version": "4.1.2",
+      "origin": {
+        "kind": "source",
+        "key": "e84c643aa53e87ace6c3d368b3cddda24a2d1434a06b6dfbdb628ad2107df90a",
+        "version": "1.0.0",
+        "digest": "e84c643aa53e87ace6c3d368b3cddda24a2d1434a06b6dfbdb628ad2107df90a"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+        "version": "1.0.0",
+        "digest": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+          "version": "1.0.0",
+          "digest": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+        }
+      ],
+      "path": "npm/chalk-4.1.2.tgz",
+      "digest": "e84c643aa53e87ace6c3d368b3cddda24a2d1434a06b6dfbdb628ad2107df90a",
+      "bytes": 11577,
+      "platform": "win32-x64",
+      "capabilities": [
+        "chalk"
+      ],
+      "dependencies": {
+        "ansi-styles": "^4.1.0",
+        "supports-color": "^7.1.0"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/chalk",
+      "integrity": "sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=10"
+      },
+      "url": "https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz"
+    },
+    {
+      "name": "color-convert",
+      "version": "2.0.1",
+      "origin": {
+        "kind": "source",
+        "key": "920fa43538c019a085dbbf04cb6f72cc337624e5f5217519f0e7b2ef784e7ce1",
+        "version": "1.0.0",
+        "digest": "920fa43538c019a085dbbf04cb6f72cc337624e5f5217519f0e7b2ef784e7ce1"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+        "version": "1.0.0",
+        "digest": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+          "version": "1.0.0",
+          "digest": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4"
+        }
+      ],
+      "path": "npm/color-convert-2.0.1.tgz",
+      "digest": "920fa43538c019a085dbbf04cb6f72cc337624e5f5217519f0e7b2ef784e7ce1",
+      "bytes": 8996,
+      "platform": "win32-x64",
+      "capabilities": [
+        "color-convert"
+      ],
+      "dependencies": {
+        "color-name": "~1.1.4"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/color-convert",
+      "integrity": "sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=7.0.0"
+      },
+      "url": "https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz"
+    },
+    {
+      "name": "color-name",
+      "version": "1.1.4",
+      "origin": {
+        "kind": "source",
+        "key": "507b7c4461e8eb941355af9a59e9a7e02cd0e7c6176b48d1809766344f3f1708",
+        "version": "1.0.0",
+        "digest": "507b7c4461e8eb941355af9a59e9a7e02cd0e7c6176b48d1809766344f3f1708"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+        "version": "1.0.0",
+        "digest": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+          "version": "1.0.0",
+          "digest": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2"
+        }
+      ],
+      "path": "npm/color-name-1.1.4.tgz",
+      "digest": "507b7c4461e8eb941355af9a59e9a7e02cd0e7c6176b48d1809766344f3f1708",
+      "bytes": 2868,
+      "platform": "win32-x64",
+      "capabilities": [
+        "color-name"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/color-name",
+      "integrity": "sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz"
+    },
+    {
+      "name": "commander",
+      "version": "15.1.0",
+      "origin": {
+        "kind": "source",
+        "key": "308f16a324f6d0c889c1a388858868d84e1b4eb4e2bf856caa001f01c1c55bdf",
+        "version": "1.0.0",
+        "digest": "308f16a324f6d0c889c1a388858868d84e1b4eb4e2bf856caa001f01c1c55bdf"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b",
+        "version": "1.0.0",
+        "digest": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b",
+          "version": "1.0.0",
+          "digest": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b"
+        }
+      ],
+      "path": "npm/commander-15.1.0.tgz",
+      "digest": "308f16a324f6d0c889c1a388858868d84e1b4eb4e2bf856caa001f01c1c55bdf",
+      "bytes": 52575,
+      "platform": "win32-x64",
+      "capabilities": [
+        "commander"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/commander",
+      "integrity": "sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "url": "https://registry.npmjs.org/commander/-/commander-15.1.0.tgz"
+    },
+    {
+      "name": "dependency-cruiser",
+      "version": "18.9.1",
+      "origin": {
+        "kind": "source",
+        "key": "deb195cf974677e5d8d8d3bfa8ec2f1a1e88b81fe0084eb465418eb901da5273",
+        "version": "1.0.0",
+        "digest": "deb195cf974677e5d8d8d3bfa8ec2f1a1e88b81fe0084eb465418eb901da5273"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "046799de79c54f5366624ef97e3d5518afbefcd784a23aa74ef58d8f8bfcb2be",
+        "version": "1.0.0",
+        "digest": "046799de79c54f5366624ef97e3d5518afbefcd784a23aa74ef58d8f8bfcb2be"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "046799de79c54f5366624ef97e3d5518afbefcd784a23aa74ef58d8f8bfcb2be",
+          "version": "1.0.0",
+          "digest": "046799de79c54f5366624ef97e3d5518afbefcd784a23aa74ef58d8f8bfcb2be"
+        }
+      ],
+      "path": "npm/dependency-cruiser-18.9.1.tgz",
+      "digest": "deb195cf974677e5d8d8d3bfa8ec2f1a1e88b81fe0084eb465418eb901da5273",
+      "bytes": 222198,
+      "platform": "win32-x64",
+      "capabilities": [
+        "dependency-cruiser"
+      ],
+      "dependencies": {
+        "acorn": "8.19.0",
+        "acorn-jsx": "5.3.2",
+        "acorn-jsx-walk": "2.0.0",
+        "acorn-loose": "8.5.2",
+        "acorn-walk": "8.3.5",
+        "commander": "15.1.0",
+        "enhanced-resolve": "5.27.2",
+        "ignore": "7.0.17",
+        "interpret": "3.1.1",
+        "is-installed-globally": "1.0.1",
+        "json5": "2.2.3",
+        "picomatch": "4.0.7",
+        "prompts": "2.4.2",
+        "rechoir": "0.8.0",
+        "safe-regex": "2.1.1",
+        "semver": "7.8.6",
+        "tsconfig-paths-webpack-plugin": "4.2.0",
+        "watskeburt": "6.0.0"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/dependency-cruiser",
+      "integrity": "sha512-lZMYHa2KCOL5HH6meS+MDiyhfjQmx2eDh3zx//QEjkiAEwbmS4lu0gfklRuHy1vUXMR2/IqfaZ+6FFuGC5gU6Q==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": "^22||^24||>=26"
+      },
+      "url": "https://registry.npmjs.org/dependency-cruiser/-/dependency-cruiser-18.9.1.tgz"
+    },
+    {
+      "name": "enhanced-resolve",
+      "version": "5.27.2",
+      "origin": {
+        "kind": "source",
+        "key": "593f36641dccbc770f4927e81f881f7b831b957f132cadd83c7ec95ac1fe4239",
+        "version": "1.0.0",
+        "digest": "593f36641dccbc770f4927e81f881f7b831b957f132cadd83c7ec95ac1fe4239"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+        "version": "1.0.0",
+        "digest": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+          "version": "1.0.0",
+          "digest": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
+        }
+      ],
+      "path": "npm/enhanced-resolve-5.27.2.tgz",
+      "digest": "593f36641dccbc770f4927e81f881f7b831b957f132cadd83c7ec95ac1fe4239",
+      "bytes": 139091,
+      "platform": "win32-x64",
+      "capabilities": [
+        "enhanced-resolve"
+      ],
+      "dependencies": {
+        "graceful-fs": "^4.2.4",
+        "tapable": "^2.3.3"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/enhanced-resolve",
+      "integrity": "sha512-Cpp3nuaI7ZdgEsvVP6zzk08uxrfGTSUnDwijv6PZfe8qHjcUYv5X9bJF71WTt5HwOeaeVandf9zACK4jcWroNw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=10.13.0"
+      },
+      "url": "https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.27.2.tgz"
+    },
+    {
+      "name": "es-errors",
+      "version": "1.3.0",
+      "origin": {
+        "kind": "source",
+        "key": "d14dd1c35b4bd3b8aca3219fd3627eb7f3eb49cf6b4c8a7ca58b91fd7a190993",
+        "version": "1.0.0",
+        "digest": "d14dd1c35b4bd3b8aca3219fd3627eb7f3eb49cf6b4c8a7ca58b91fd7a190993"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+        "version": "1.0.0",
+        "digest": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+          "version": "1.0.0",
+          "digest": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+        }
+      ],
+      "path": "npm/es-errors-1.3.0.tgz",
+      "digest": "d14dd1c35b4bd3b8aca3219fd3627eb7f3eb49cf6b4c8a7ca58b91fd7a190993",
+      "bytes": 5338,
+      "platform": "win32-x64",
+      "capabilities": [
+        "es-errors"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/es-errors",
+      "integrity": "sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "url": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz"
+    },
+    {
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "origin": {
+        "kind": "source",
+        "key": "b019a0980f27638dc3f85836b0e478f188e00d7a6e5852c0819fa86f56e47b8f",
+        "version": "1.0.0",
+        "digest": "b019a0980f27638dc3f85836b0e478f188e00d7a6e5852c0819fa86f56e47b8f"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+        "version": "1.0.0",
+        "digest": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+          "version": "1.0.0",
+          "digest": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+        }
+      ],
+      "path": "npm/fast-deep-equal-3.1.3.tgz",
+      "digest": "b019a0980f27638dc3f85836b0e478f188e00d7a6e5852c0819fa86f56e47b8f",
+      "bytes": 3656,
+      "platform": "win32-x64",
+      "capabilities": [
+        "fast-deep-equal"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/fast-deep-equal",
+      "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz"
+    },
+    {
+      "name": "fast-uri",
+      "version": "3.1.9",
+      "origin": {
+        "kind": "source",
+        "key": "4f5a67f7b61110aae7b3ad38e806627f5712f4c150bd38eb804a562e69a9ee5e",
+        "version": "1.0.0",
+        "digest": "4f5a67f7b61110aae7b3ad38e806627f5712f4c150bd38eb804a562e69a9ee5e"
+      },
+      "license": "BSD-3-Clause",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786",
+        "version": "1.0.0",
+        "digest": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786",
+          "version": "1.0.0",
+          "digest": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786"
+        }
+      ],
+      "path": "npm/fast-uri-3.1.9.tgz",
+      "digest": "4f5a67f7b61110aae7b3ad38e806627f5712f4c150bd38eb804a562e69a9ee5e",
+      "bytes": 50086,
+      "platform": "win32-x64",
+      "capabilities": [
+        "fast-uri"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/fast-uri",
+      "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz"
+    },
+    {
+      "name": "function-bind",
+      "version": "1.1.2",
+      "origin": {
+        "kind": "source",
+        "key": "704402651b02a1454f17d445fc7dd716efc282d059407126d58ef30a47e807aa",
+        "version": "1.0.0",
+        "digest": "704402651b02a1454f17d445fc7dd716efc282d059407126d58ef30a47e807aa"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e",
+        "version": "1.0.0",
+        "digest": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e",
+          "version": "1.0.0",
+          "digest": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e"
+        }
+      ],
+      "path": "npm/function-bind-1.1.2.tgz",
+      "digest": "704402651b02a1454f17d445fc7dd716efc282d059407126d58ef30a47e807aa",
+      "bytes": 9799,
+      "platform": "win32-x64",
+      "capabilities": [
+        "function-bind"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/function-bind",
+      "integrity": "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz"
+    },
+    {
+      "name": "global-directory",
+      "version": "4.0.1",
+      "origin": {
+        "kind": "source",
+        "key": "c452ca61edd7a1c36b6d01cdcdfb609fc5f341ab99976c539d38c495f28a1747",
+        "version": "1.0.0",
+        "digest": "c452ca61edd7a1c36b6d01cdcdfb609fc5f341ab99976c539d38c495f28a1747"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+        "version": "1.0.0",
+        "digest": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "version": "1.0.0",
+          "digest": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+        }
+      ],
+      "path": "npm/global-directory-4.0.1.tgz",
+      "digest": "c452ca61edd7a1c36b6d01cdcdfb609fc5f341ab99976c539d38c495f28a1747",
+      "bytes": 2876,
+      "platform": "win32-x64",
+      "capabilities": [
+        "global-directory"
+      ],
+      "dependencies": {
+        "ini": "4.1.1"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/global-directory",
+      "integrity": "sha512-wHTUcDUoZ1H5/0iVqEudYW4/kAlN5cZ3j/bXn0Dpbizl9iaUVeWSHqiOjsgk6OW2bkLclbBjzewBz6weQ1zA2Q==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=18"
+      },
+      "url": "https://registry.npmjs.org/global-directory/-/global-directory-4.0.1.tgz"
+    },
+    {
+      "name": "graceful-fs",
+      "version": "4.2.12",
+      "origin": {
+        "kind": "source",
+        "key": "4ce49e6df444e0e984000530452b68dae551d7f9aefe832dc6fbfbf583b0cc6a",
+        "version": "1.0.0",
+        "digest": "4ce49e6df444e0e984000530452b68dae551d7f9aefe832dc6fbfbf583b0cc6a"
+      },
+      "license": "BlueOak-1.0.0",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+        "version": "1.0.0",
+        "digest": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+          "version": "1.0.0",
+          "digest": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+        }
+      ],
+      "path": "npm/graceful-fs-4.2.12.tgz",
+      "digest": "4ce49e6df444e0e984000530452b68dae551d7f9aefe832dc6fbfbf583b0cc6a",
+      "bytes": 9935,
+      "platform": "win32-x64",
+      "capabilities": [
+        "graceful-fs"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/graceful-fs",
+      "integrity": "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.12.tgz"
+    },
+    {
+      "name": "has-flag",
+      "version": "4.0.0",
+      "origin": {
+        "kind": "source",
+        "key": "77a7eb1411d927bb8a5ca7069dbe168886d63c88f446f0b81500a2cf23ddb5b1",
+        "version": "1.0.0",
+        "digest": "77a7eb1411d927bb8a5ca7069dbe168886d63c88f446f0b81500a2cf23ddb5b1"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+        "version": "1.0.0",
+        "digest": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+          "version": "1.0.0",
+          "digest": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+        }
+      ],
+      "path": "npm/has-flag-4.0.0.tgz",
+      "digest": "77a7eb1411d927bb8a5ca7069dbe168886d63c88f446f0b81500a2cf23ddb5b1",
+      "bytes": 2206,
+      "platform": "win32-x64",
+      "capabilities": [
+        "has-flag"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/has-flag",
+      "integrity": "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=8"
+      },
+      "url": "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz"
+    },
+    {
+      "name": "hasown",
+      "version": "2.0.4",
+      "origin": {
+        "kind": "source",
+        "key": "e9d2b03f95573600e1c13124ce618e3142ed2c538d164595bedcd4408b8a4e4c",
+        "version": "1.0.0",
+        "digest": "e9d2b03f95573600e1c13124ce618e3142ed2c538d164595bedcd4408b8a4e4c"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+        "version": "1.0.0",
+        "digest": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+          "version": "1.0.0",
+          "digest": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a"
+        }
+      ],
+      "path": "npm/hasown-2.0.4.tgz",
+      "digest": "e9d2b03f95573600e1c13124ce618e3142ed2c538d164595bedcd4408b8a4e4c",
+      "bytes": 4608,
+      "platform": "win32-x64",
+      "capabilities": [
+        "hasown"
+      ],
+      "dependencies": {
+        "function-bind": "^1.1.2"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/hasown",
+      "integrity": "sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "url": "https://registry.npmjs.org/hasown/-/hasown-2.0.4.tgz"
+    },
+    {
+      "name": "ignore",
+      "version": "7.0.17",
+      "origin": {
+        "kind": "source",
+        "key": "de1d9a97c51d2479e857eab798a4fcaa1927b4e80d0df15c6b63811d8ac9cce5",
+        "version": "1.0.0",
+        "digest": "de1d9a97c51d2479e857eab798a4fcaa1927b4e80d0df15c6b63811d8ac9cce5"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "9c94db23dc4b1e9aaee5d195668b916afc71efed54af226b66cf0ccc4389c1c0",
+        "version": "1.0.0",
+        "digest": "9c94db23dc4b1e9aaee5d195668b916afc71efed54af226b66cf0ccc4389c1c0"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "9c94db23dc4b1e9aaee5d195668b916afc71efed54af226b66cf0ccc4389c1c0",
+          "version": "1.0.0",
+          "digest": "9c94db23dc4b1e9aaee5d195668b916afc71efed54af226b66cf0ccc4389c1c0"
+        }
+      ],
+      "path": "npm/ignore-7.0.17.tgz",
+      "digest": "de1d9a97c51d2479e857eab798a4fcaa1927b4e80d0df15c6b63811d8ac9cce5",
+      "bytes": 43971,
+      "platform": "win32-x64",
+      "capabilities": [
+        "ignore"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/ignore",
+      "integrity": "sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">= 4"
+      },
+      "url": "https://registry.npmjs.org/ignore/-/ignore-7.0.17.tgz"
+    },
+    {
+      "name": "ini",
+      "version": "4.1.1",
+      "origin": {
+        "kind": "source",
+        "key": "5d193cdfe150de72e16575844d8991b86b1d77c81020f573082375feb9ac354b",
+        "version": "1.0.0",
+        "digest": "5d193cdfe150de72e16575844d8991b86b1d77c81020f573082375feb9ac354b"
+      },
+      "license": "ISC",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+        "version": "1.0.0",
+        "digest": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "version": "1.0.0",
+          "digest": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ],
+      "path": "npm/ini-4.1.1.tgz",
+      "digest": "5d193cdfe150de72e16575844d8991b86b1d77c81020f573082375feb9ac354b",
+      "bytes": 5110,
+      "platform": "win32-x64",
+      "capabilities": [
+        "ini"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/ini",
+      "integrity": "sha512-QQnnxNyfvmHFIsj7gkPcYymR8Jdw/o7mp5ZFihxn6h8Ci6fh3Dx4E1gPjpQEpIuPo9XVNY/ZUwh4BPMjGyL01g==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": "^14.17.0 || ^16.13.0 || >=18.0.0"
+      },
+      "url": "https://registry.npmjs.org/ini/-/ini-4.1.1.tgz"
+    },
+    {
+      "name": "interpret",
+      "version": "3.1.1",
+      "origin": {
+        "kind": "source",
+        "key": "898eea4a6546a9d63c3e884af02dbdcebbe8df5b8b196c19daefd9b42321cc4f",
+        "version": "1.0.0",
+        "digest": "898eea4a6546a9d63c3e884af02dbdcebbe8df5b8b196c19daefd9b42321cc4f"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "303d5272704a7b6eac411b3b723fb418c13257ca8d8af5aeb872dfa888dfcc1b",
+        "version": "1.0.0",
+        "digest": "303d5272704a7b6eac411b3b723fb418c13257ca8d8af5aeb872dfa888dfcc1b"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "303d5272704a7b6eac411b3b723fb418c13257ca8d8af5aeb872dfa888dfcc1b",
+          "version": "1.0.0",
+          "digest": "303d5272704a7b6eac411b3b723fb418c13257ca8d8af5aeb872dfa888dfcc1b"
+        }
+      ],
+      "path": "npm/interpret-3.1.1.tgz",
+      "digest": "898eea4a6546a9d63c3e884af02dbdcebbe8df5b8b196c19daefd9b42321cc4f",
+      "bytes": 4859,
+      "platform": "win32-x64",
+      "capabilities": [
+        "interpret"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/interpret",
+      "integrity": "sha512-6xwYfHbajpoF0xLW+iwLkhwgvLoZDfjYfoFNu8ftMoXINzwuymNLd9u/KmwtdT2GbR+/Cz66otEGEVVUHX9QLQ==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=10.13.0"
+      },
+      "url": "https://registry.npmjs.org/interpret/-/interpret-3.1.1.tgz"
+    },
+    {
+      "name": "is-core-module",
+      "version": "2.19.0",
+      "origin": {
+        "kind": "source",
+        "key": "9642ff07d4cf9c5ac4c8cfc64bb077861a897a66a887ecf130bf34c253a76b87",
+        "version": "1.0.0",
+        "digest": "9642ff07d4cf9c5ac4c8cfc64bb077861a897a66a887ecf130bf34c253a76b87"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "5c496ce5ae47eb8e5ddcaa5e29c27c446a3855b19e3a66991b52f361bed22b28",
+        "version": "1.0.0",
+        "digest": "5c496ce5ae47eb8e5ddcaa5e29c27c446a3855b19e3a66991b52f361bed22b28"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "5c496ce5ae47eb8e5ddcaa5e29c27c446a3855b19e3a66991b52f361bed22b28",
+          "version": "1.0.0",
+          "digest": "5c496ce5ae47eb8e5ddcaa5e29c27c446a3855b19e3a66991b52f361bed22b28"
+        }
+      ],
+      "path": "npm/is-core-module-2.19.0.tgz",
+      "digest": "9642ff07d4cf9c5ac4c8cfc64bb077861a897a66a887ecf130bf34c253a76b87",
+      "bytes": 10585,
+      "platform": "win32-x64",
+      "capabilities": [
+        "is-core-module"
+      ],
+      "dependencies": {
+        "hasown": "^2.0.4"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/is-core-module",
+      "integrity": "sha512-9RFA8t3DI4yJRmG7MC+rbUmT7pRwW+YdIUdHqSmXgsjNdFNRqqWmlZm8iVxqL6SvuGXFK+MUhGZVPa68KUbZHw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "url": "https://registry.npmjs.org/is-core-module/-/is-core-module-2.19.0.tgz"
+    },
+    {
+      "name": "is-installed-globally",
+      "version": "1.0.1",
+      "origin": {
+        "kind": "source",
+        "key": "4d8d740c5fdac5b301e97aeb36848a1dc95b7d3da894e4e4703fc4d54452f128",
+        "version": "1.0.0",
+        "digest": "4d8d740c5fdac5b301e97aeb36848a1dc95b7d3da894e4e4703fc4d54452f128"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+        "version": "1.0.0",
+        "digest": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "version": "1.0.0",
+          "digest": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+        }
+      ],
+      "path": "npm/is-installed-globally-1.0.1.tgz",
+      "digest": "4d8d740c5fdac5b301e97aeb36848a1dc95b7d3da894e4e4703fc4d54452f128",
+      "bytes": 2172,
+      "platform": "win32-x64",
+      "capabilities": [
+        "is-installed-globally"
+      ],
+      "dependencies": {
+        "global-directory": "^4.0.1",
+        "is-path-inside": "^4.0.0"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/is-installed-globally",
+      "integrity": "sha512-li88H4QGRoNMX27jEmY8nR515oJVspAgC/WFMlhHfFV8RJ4QyGpHhXnwAe9gH5RIgKmdYRUmrOhQobcgEjIdSw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=18"
+      },
+      "url": "https://registry.npmjs.org/is-installed-globally/-/is-installed-globally-1.0.1.tgz"
+    },
+    {
+      "name": "is-path-inside",
+      "version": "4.0.0",
+      "origin": {
+        "kind": "source",
+        "key": "e420f717f4c70b0b1388807fb642cef27720aefbcfb7daf6d7aa9b86a1a89897",
+        "version": "1.0.0",
+        "digest": "e420f717f4c70b0b1388807fb642cef27720aefbcfb7daf6d7aa9b86a1a89897"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+        "version": "1.0.0",
+        "digest": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "version": "1.0.0",
+          "digest": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+        }
+      ],
+      "path": "npm/is-path-inside-4.0.0.tgz",
+      "digest": "e420f717f4c70b0b1388807fb642cef27720aefbcfb7daf6d7aa9b86a1a89897",
+      "bytes": 1998,
+      "platform": "win32-x64",
+      "capabilities": [
+        "is-path-inside"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/is-path-inside",
+      "integrity": "sha512-lJJV/5dYS+RcL8uQdBDW9c9uWFLLBNRyFhnAKXw5tVqLlKZ4RMGZKv+YQ/IA3OhD+RpbJa1LLFM1FQPGyIXvOA==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=12"
+      },
+      "url": "https://registry.npmjs.org/is-path-inside/-/is-path-inside-4.0.0.tgz"
+    },
+    {
+      "name": "json-schema-traverse",
+      "version": "1.0.0",
+      "origin": {
+        "kind": "source",
+        "key": "023222622df29fc274bde5d3590e47aa1d4a8e3c1d6e2aba029948ed79799b21",
+        "version": "1.0.0",
+        "digest": "023222622df29fc274bde5d3590e47aa1d4a8e3c1d6e2aba029948ed79799b21"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+        "version": "1.0.0",
+        "digest": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+          "version": "1.0.0",
+          "digest": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+        }
+      ],
+      "path": "npm/json-schema-traverse-1.0.0.tgz",
+      "digest": "023222622df29fc274bde5d3590e47aa1d4a8e3c1d6e2aba029948ed79799b21",
+      "bytes": 6074,
+      "platform": "win32-x64",
+      "capabilities": [
+        "json-schema-traverse"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/json-schema-traverse",
+      "integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz"
+    },
+    {
+      "name": "json5",
+      "version": "2.2.3",
+      "origin": {
+        "kind": "source",
+        "key": "08afb33db600d11fc89b98fac4054f19d5d3e0fe527063116150e1ecc2d2377b",
+        "version": "1.0.0",
+        "digest": "08afb33db600d11fc89b98fac4054f19d5d3e0fe527063116150e1ecc2d2377b"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927",
+        "version": "1.0.0",
+        "digest": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927",
+          "version": "1.0.0",
+          "digest": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927"
+        }
+      ],
+      "path": "npm/json5-2.2.3.tgz",
+      "digest": "08afb33db600d11fc89b98fac4054f19d5d3e0fe527063116150e1ecc2d2377b",
+      "bytes": 50318,
+      "platform": "win32-x64",
+      "capabilities": [
+        "json5"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/json5",
+      "integrity": "sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=6"
+      },
+      "url": "https://registry.npmjs.org/json5/-/json5-2.2.3.tgz"
+    },
+    {
+      "name": "kleur",
+      "version": "3.0.3",
+      "origin": {
+        "kind": "source",
+        "key": "04e23e13916f23f19f76a902e6cf707eb886e721d23f8dc72c3dd1b5d7673fee",
+        "version": "1.0.0",
+        "digest": "04e23e13916f23f19f76a902e6cf707eb886e721d23f8dc72c3dd1b5d7673fee"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae",
+        "version": "1.0.0",
+        "digest": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae",
+          "version": "1.0.0",
+          "digest": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae"
+        }
+      ],
+      "path": "npm/kleur-3.0.3.tgz",
+      "digest": "04e23e13916f23f19f76a902e6cf707eb886e721d23f8dc72c3dd1b5d7673fee",
+      "bytes": 4292,
+      "platform": "win32-x64",
+      "capabilities": [
+        "kleur"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/kleur",
+      "integrity": "sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=6"
+      },
+      "url": "https://registry.npmjs.org/kleur/-/kleur-3.0.3.tgz"
+    },
+    {
+      "name": "minimist",
+      "version": "1.2.8",
+      "origin": {
+        "kind": "source",
+        "key": "350a76c115b393c19d24654834261e5dc9f0e8cc5e08f3937fa80140f3e4ce83",
+        "version": "1.0.0",
+        "digest": "350a76c115b393c19d24654834261e5dc9f0e8cc5e08f3937fa80140f3e4ce83"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b",
+        "version": "1.0.0",
+        "digest": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b",
+          "version": "1.0.0",
+          "digest": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
+        }
+      ],
+      "path": "npm/minimist-1.2.8.tgz",
+      "digest": "350a76c115b393c19d24654834261e5dc9f0e8cc5e08f3937fa80140f3e4ce83",
+      "bytes": 15520,
+      "platform": "win32-x64",
+      "capabilities": [
+        "minimist"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/minimist",
+      "integrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz"
+    },
+    {
+      "name": "path-parse",
+      "version": "1.0.7",
+      "origin": {
+        "kind": "source",
+        "key": "a07a198ca727816296616928237bfab6571f211750d798030b3b7a3f4a5473a3",
+        "version": "1.0.0",
+        "digest": "a07a198ca727816296616928237bfab6571f211750d798030b3b7a3f4a5473a3"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "3f4609137f65070541b9214300ea0d640af8192857de0eeb2b03403003d9228a",
+        "version": "1.0.0",
+        "digest": "3f4609137f65070541b9214300ea0d640af8192857de0eeb2b03403003d9228a"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "3f4609137f65070541b9214300ea0d640af8192857de0eeb2b03403003d9228a",
+          "version": "1.0.0",
+          "digest": "3f4609137f65070541b9214300ea0d640af8192857de0eeb2b03403003d9228a"
+        }
+      ],
+      "path": "npm/path-parse-1.0.7.tgz",
+      "digest": "a07a198ca727816296616928237bfab6571f211750d798030b3b7a3f4a5473a3",
+      "bytes": 2067,
+      "platform": "win32-x64",
+      "capabilities": [
+        "path-parse"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/path-parse",
+      "integrity": "sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/path-parse/-/path-parse-1.0.7.tgz"
+    },
+    {
+      "name": "picomatch",
+      "version": "4.0.7",
+      "origin": {
+        "kind": "source",
+        "key": "697b463be3cdbd9ffc8f4194fd5019a69ddf95875fb703d78b2b115cc9e740a8",
+        "version": "1.0.0",
+        "digest": "697b463be3cdbd9ffc8f4194fd5019a69ddf95875fb703d78b2b115cc9e740a8"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9",
+        "version": "1.0.0",
+        "digest": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9",
+          "version": "1.0.0",
+          "digest": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+        }
+      ],
+      "path": "npm/picomatch-4.0.7.tgz",
+      "digest": "697b463be3cdbd9ffc8f4194fd5019a69ddf95875fb703d78b2b115cc9e740a8",
+      "bytes": 24326,
+      "platform": "win32-x64",
+      "capabilities": [
+        "picomatch"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/picomatch",
+      "integrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=12"
+      },
+      "url": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.7.tgz"
+    },
+    {
+      "name": "prompts",
+      "version": "2.4.2",
+      "origin": {
+        "kind": "source",
+        "key": "09b9c62a3e6fdbc1c6621882e872e1ab91a648f7c08c9c945aab7baf07b839ba",
+        "version": "1.0.0",
+        "digest": "09b9c62a3e6fdbc1c6621882e872e1ab91a648f7c08c9c945aab7baf07b839ba"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d",
+        "version": "1.0.0",
+        "digest": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d",
+          "version": "1.0.0",
+          "digest": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d"
+        }
+      ],
+      "path": "npm/prompts-2.4.2.tgz",
+      "digest": "09b9c62a3e6fdbc1c6621882e872e1ab91a648f7c08c9c945aab7baf07b839ba",
+      "bytes": 32679,
+      "platform": "win32-x64",
+      "capabilities": [
+        "prompts"
+      ],
+      "dependencies": {
+        "kleur": "^3.0.3",
+        "sisteransi": "^1.0.5"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/prompts",
+      "integrity": "sha512-NxNv/kLguCA7p3jE8oL2aEBsrJWgAakBpgmgK6lpPWV+WuOmY6r2/zbAVnP+T8bQlA0nzHXSJSJW0Hq7ylaD2Q==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">= 6"
+      },
+      "url": "https://registry.npmjs.org/prompts/-/prompts-2.4.2.tgz"
+    },
+    {
+      "name": "rechoir",
+      "version": "0.8.0",
+      "origin": {
+        "kind": "source",
+        "key": "6a9af1f7c2693a1b0d7824812b4db95f02367764bb2601f40bbdaf731b7a8d67",
+        "version": "1.0.0",
+        "digest": "6a9af1f7c2693a1b0d7824812b4db95f02367764bb2601f40bbdaf731b7a8d67"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "2855ab56dc20c5383b1bb4165165e8d68bdb7649b369d1814ca99915ea720221",
+        "version": "1.0.0",
+        "digest": "2855ab56dc20c5383b1bb4165165e8d68bdb7649b369d1814ca99915ea720221"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "2855ab56dc20c5383b1bb4165165e8d68bdb7649b369d1814ca99915ea720221",
+          "version": "1.0.0",
+          "digest": "2855ab56dc20c5383b1bb4165165e8d68bdb7649b369d1814ca99915ea720221"
+        }
+      ],
+      "path": "npm/rechoir-0.8.0.tgz",
+      "digest": "6a9af1f7c2693a1b0d7824812b4db95f02367764bb2601f40bbdaf731b7a8d67",
+      "bytes": 3822,
+      "platform": "win32-x64",
+      "capabilities": [
+        "rechoir"
+      ],
+      "dependencies": {
+        "resolve": "^1.20.0"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/rechoir",
+      "integrity": "sha512-/vxpCXddiX8NGfGO/mTafwjq4aFa/71pvamip0++IQk3zG8cbCj0fifNPrjjF1XMXUne91jL9OoxmdykoEtifQ==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">= 10.13.0"
+      },
+      "url": "https://registry.npmjs.org/rechoir/-/rechoir-0.8.0.tgz"
+    },
+    {
+      "name": "regexp-tree",
+      "version": "0.1.27",
+      "origin": {
+        "kind": "source",
+        "key": "e2f950a1b2611ffd390d534045c8bb1b1c4ec7c6972b734ace208665b70386e0",
+        "version": "1.0.0",
+        "digest": "e2f950a1b2611ffd390d534045c8bb1b1c4ec7c6972b734ace208665b70386e0"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "0adcee8b9734247b3b836bc6c93096ac44c49ff6ca1a12f72eaf909ba1ad8489",
+        "version": "1.0.0",
+        "digest": "0adcee8b9734247b3b836bc6c93096ac44c49ff6ca1a12f72eaf909ba1ad8489"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "0adcee8b9734247b3b836bc6c93096ac44c49ff6ca1a12f72eaf909ba1ad8489",
+          "version": "1.0.0",
+          "digest": "0adcee8b9734247b3b836bc6c93096ac44c49ff6ca1a12f72eaf909ba1ad8489"
+        }
+      ],
+      "path": "npm/regexp-tree-0.1.27.tgz",
+      "digest": "e2f950a1b2611ffd390d534045c8bb1b1c4ec7c6972b734ace208665b70386e0",
+      "bytes": 68410,
+      "platform": "win32-x64",
+      "capabilities": [
+        "regexp-tree"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/regexp-tree",
+      "integrity": "sha512-iETxpjK6YoRWJG5o6hXLwvjYAoW+FEZn9os0PD/b6AP6xQwsa/Y7lCVgIixBbUPMfhu+i2LtdeAqVTgGlQarfA==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/regexp-tree/-/regexp-tree-0.1.27.tgz"
+    },
+    {
+      "name": "require-from-string",
+      "version": "2.0.2",
+      "origin": {
+        "kind": "source",
+        "key": "cb694a4965908f7775a0c757f00cf4e624d193cd71d77988fbcca0f597b88d82",
+        "version": "1.0.0",
+        "digest": "cb694a4965908f7775a0c757f00cf4e624d193cd71d77988fbcca0f597b88d82"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f",
+        "version": "1.0.0",
+        "digest": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f",
+          "version": "1.0.0",
+          "digest": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f"
+        }
+      ],
+      "path": "npm/require-from-string-2.0.2.tgz",
+      "digest": "cb694a4965908f7775a0c757f00cf4e624d193cd71d77988fbcca0f597b88d82",
+      "bytes": 1816,
+      "platform": "win32-x64",
+      "capabilities": [
+        "require-from-string"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/require-from-string",
+      "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "url": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz"
+    },
+    {
+      "name": "resolve",
+      "version": "1.22.14",
+      "origin": {
+        "kind": "source",
+        "key": "f8b335839e2960b80f9183891c56864ecd17d3e6bba8e8c0a463a4ffe3def7b2",
+        "version": "1.0.0",
+        "digest": "f8b335839e2960b80f9183891c56864ecd17d3e6bba8e8c0a463a4ffe3def7b2"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "60acd7711e6c138e6041836e32d922705254cc1568a30fdf16aa8f59bb87aeaa",
+        "version": "1.0.0",
+        "digest": "60acd7711e6c138e6041836e32d922705254cc1568a30fdf16aa8f59bb87aeaa"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "60acd7711e6c138e6041836e32d922705254cc1568a30fdf16aa8f59bb87aeaa",
+          "version": "1.0.0",
+          "digest": "60acd7711e6c138e6041836e32d922705254cc1568a30fdf16aa8f59bb87aeaa"
+        }
+      ],
+      "path": "npm/resolve-1.22.14.tgz",
+      "digest": "f8b335839e2960b80f9183891c56864ecd17d3e6bba8e8c0a463a4ffe3def7b2",
+      "bytes": 32818,
+      "platform": "win32-x64",
+      "capabilities": [
+        "resolve"
+      ],
+      "dependencies": {
+        "es-errors": "^1.3.0",
+        "is-core-module": "^2.18.0",
+        "path-parse": "^1.0.7",
+        "supports-preserve-symlinks-flag": "^1.0.0"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/resolve",
+      "integrity": "sha512-1ZjYvR9sbkiwC5+9QHetqW5HmA2pHRMaoupD01t2HlYnV/vydC2zPwLixhsMieSWVZt0JJRg5LVIk0Ow1D/TrA==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "url": "https://registry.npmjs.org/resolve/-/resolve-1.22.14.tgz"
+    },
+    {
+      "name": "safe-regex",
+      "version": "2.1.1",
+      "origin": {
+        "kind": "source",
+        "key": "baad562115a5f87acf3e9fa2343c80b60d9f8d240da3200af6e00fb4c4c95e27",
+        "version": "1.0.0",
+        "digest": "baad562115a5f87acf3e9fa2343c80b60d9f8d240da3200af6e00fb4c4c95e27"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "f94984c610492c5a9c5b8a26ae5a409946a335a71d509618888b230a5c53e0fb",
+        "version": "1.0.0",
+        "digest": "f94984c610492c5a9c5b8a26ae5a409946a335a71d509618888b230a5c53e0fb"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "f94984c610492c5a9c5b8a26ae5a409946a335a71d509618888b230a5c53e0fb",
+          "version": "1.0.0",
+          "digest": "f94984c610492c5a9c5b8a26ae5a409946a335a71d509618888b230a5c53e0fb"
+        }
+      ],
+      "path": "npm/safe-regex-2.1.1.tgz",
+      "digest": "baad562115a5f87acf3e9fa2343c80b60d9f8d240da3200af6e00fb4c4c95e27",
+      "bytes": 6482,
+      "platform": "win32-x64",
+      "capabilities": [
+        "safe-regex"
+      ],
+      "dependencies": {
+        "regexp-tree": "~0.1.1"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/safe-regex",
+      "integrity": "sha512-rx+x8AMzKb5Q5lQ95Zoi6ZbJqwCLkqi3XuJXp5P3rT8OEc6sZCJG5AE5dU3lsgRr/F4Bs31jSlVN+j5KrsGu9A==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/safe-regex/-/safe-regex-2.1.1.tgz"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "origin": {
+        "kind": "source",
+        "key": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
+        "version": "1.0.0",
+        "digest": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf"
+      },
+      "license": "ISC",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+        "version": "1.0.0",
+        "digest": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "version": "1.0.0",
+          "digest": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ],
+      "path": "npm/semver-7.8.6.tgz",
+      "digest": "c6584c324e8b1e5d0403c6c16ee2b25dd61567c13f0449a58820350c21cd71bf",
+      "bytes": 33566,
+      "platform": "win32-x64",
+      "capabilities": [
+        "semver"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/semver",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=10"
+      },
+      "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz"
+    },
+    {
+      "name": "sisteransi",
+      "version": "1.0.5",
+      "origin": {
+        "kind": "source",
+        "key": "9e4d29b24315611de5a1767ca1b09716f40bb04534836295fe36d80c643974b3",
+        "version": "1.0.0",
+        "digest": "9e4d29b24315611de5a1767ca1b09716f40bb04534836295fe36d80c643974b3"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d",
+        "version": "1.0.0",
+        "digest": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d",
+          "version": "1.0.0",
+          "digest": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d"
+        }
+      ],
+      "path": "npm/sisteransi-1.0.5.tgz",
+      "digest": "9e4d29b24315611de5a1767ca1b09716f40bb04534836295fe36d80c643974b3",
+      "bytes": 2600,
+      "platform": "win32-x64",
+      "capabilities": [
+        "sisteransi"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/sisteransi",
+      "integrity": "sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==",
+      "peer": {},
+      "optional": {},
+      "engines": {},
+      "url": "https://registry.npmjs.org/sisteransi/-/sisteransi-1.0.5.tgz"
+    },
+    {
+      "name": "strip-bom",
+      "version": "3.0.0",
+      "origin": {
+        "kind": "source",
+        "key": "48094c11a1f7faa867eb6919c09380232ce9b6d61fb3c43618ca6235b6013ee2",
+        "version": "1.0.0",
+        "digest": "48094c11a1f7faa867eb6919c09380232ce9b6d61fb3c43618ca6235b6013ee2"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c",
+        "version": "1.0.0",
+        "digest": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c",
+          "version": "1.0.0",
+          "digest": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c"
+        }
+      ],
+      "path": "npm/strip-bom-3.0.0.tgz",
+      "digest": "48094c11a1f7faa867eb6919c09380232ce9b6d61fb3c43618ca6235b6013ee2",
+      "bytes": 1736,
+      "platform": "win32-x64",
+      "capabilities": [
+        "strip-bom"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/strip-bom",
+      "integrity": "sha512-vavAMRXOgBVNF6nyEEmL3DBK19iRpDcoIwW+swQ+CbGiu7lju6t+JklA1MHweoWtadgt4ISVUsXLyDq34ddcwA==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=4"
+      },
+      "url": "https://registry.npmjs.org/strip-bom/-/strip-bom-3.0.0.tgz"
+    },
+    {
+      "name": "supports-color",
+      "version": "7.2.0",
+      "origin": {
+        "kind": "source",
+        "key": "f16acafd1634624e60c24a5538004c4e168c82607f10dbe28395e9df3e7d5e4a",
+        "version": "1.0.0",
+        "digest": "f16acafd1634624e60c24a5538004c4e168c82607f10dbe28395e9df3e7d5e4a"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+        "version": "1.0.0",
+        "digest": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+          "version": "1.0.0",
+          "digest": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+        }
+      ],
+      "path": "npm/supports-color-7.2.0.tgz",
+      "digest": "f16acafd1634624e60c24a5538004c4e168c82607f10dbe28395e9df3e7d5e4a",
+      "bytes": 3210,
+      "platform": "win32-x64",
+      "capabilities": [
+        "supports-color"
+      ],
+      "dependencies": {
+        "has-flag": "^4.0.0"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/supports-color",
+      "integrity": "sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=8"
+      },
+      "url": "https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz"
+    },
+    {
+      "name": "supports-preserve-symlinks-flag",
+      "version": "1.0.0",
+      "origin": {
+        "kind": "source",
+        "key": "97da1160af5344534182e72502978374d20875d32c6071cd2dae997be604f7f9",
+        "version": "1.0.0",
+        "digest": "97da1160af5344534182e72502978374d20875d32c6071cd2dae997be604f7f9"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf",
+        "version": "1.0.0",
+        "digest": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf",
+          "version": "1.0.0",
+          "digest": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf"
+        }
+      ],
+      "path": "npm/supports-preserve-symlinks-flag-1.0.0.tgz",
+      "digest": "97da1160af5344534182e72502978374d20875d32c6071cd2dae997be604f7f9",
+      "bytes": 3810,
+      "platform": "win32-x64",
+      "capabilities": [
+        "supports-preserve-symlinks-flag"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/supports-preserve-symlinks-flag",
+      "integrity": "sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "url": "https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz"
+    },
+    {
+      "name": "tapable",
+      "version": "2.3.6",
+      "origin": {
+        "kind": "source",
+        "key": "f5706b2680b28048ac986af5c60136c38dde6b3a36a34ca3bfa075b1f582dc3f",
+        "version": "1.0.0",
+        "digest": "f5706b2680b28048ac986af5c60136c38dde6b3a36a34ca3bfa075b1f582dc3f"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75",
+        "version": "1.0.0",
+        "digest": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75",
+          "version": "1.0.0",
+          "digest": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75"
+        }
+      ],
+      "path": "npm/tapable-2.3.6.tgz",
+      "digest": "f5706b2680b28048ac986af5c60136c38dde6b3a36a34ca3bfa075b1f582dc3f",
+      "bytes": 33332,
+      "platform": "win32-x64",
+      "capabilities": [
+        "tapable"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/tapable",
+      "integrity": "sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=6"
+      },
+      "url": "https://registry.npmjs.org/tapable/-/tapable-2.3.6.tgz"
+    },
+    {
+      "name": "tsconfig-paths",
+      "version": "4.2.0",
+      "origin": {
+        "kind": "source",
+        "key": "1454d5f923d4330f4b8fb75c004df490ecbdce81cf0757de43351ac3078085c1",
+        "version": "1.0.0",
+        "digest": "1454d5f923d4330f4b8fb75c004df490ecbdce81cf0757de43351ac3078085c1"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c",
+        "version": "1.0.0",
+        "digest": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c",
+          "version": "1.0.0",
+          "digest": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c"
+        }
+      ],
+      "path": "npm/tsconfig-paths-4.2.0.tgz",
+      "digest": "1454d5f923d4330f4b8fb75c004df490ecbdce81cf0757de43351ac3078085c1",
+      "bytes": 42595,
+      "platform": "win32-x64",
+      "capabilities": [
+        "tsconfig-paths"
+      ],
+      "dependencies": {
+        "json5": "^2.2.2",
+        "minimist": "^1.2.6",
+        "strip-bom": "^3.0.0"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/tsconfig-paths",
+      "integrity": "sha512-NoZ4roiN7LnbKn9QqE1amc9DJfzvZXxF4xDavcOWt1BPkdx+m+0gJuPM+S0vCe7zTJMYUP0R8pO2XMr+Y8oLIg==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=6"
+      },
+      "url": "https://registry.npmjs.org/tsconfig-paths/-/tsconfig-paths-4.2.0.tgz"
+    },
+    {
+      "name": "tsconfig-paths-webpack-plugin",
+      "version": "4.2.0",
+      "origin": {
+        "kind": "source",
+        "key": "969ecc7f1a1eaa3eba1fda5d3b3907213d22006171a6ffb97885db45c36641e3",
+        "version": "1.0.0",
+        "digest": "969ecc7f1a1eaa3eba1fda5d3b3907213d22006171a6ffb97885db45c36641e3"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c",
+        "version": "1.0.0",
+        "digest": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c",
+          "version": "1.0.0",
+          "digest": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c"
+        }
+      ],
+      "path": "npm/tsconfig-paths-webpack-plugin-4.2.0.tgz",
+      "digest": "969ecc7f1a1eaa3eba1fda5d3b3907213d22006171a6ffb97885db45c36641e3",
+      "bytes": 54852,
+      "platform": "win32-x64",
+      "capabilities": [
+        "tsconfig-paths-webpack-plugin"
+      ],
+      "dependencies": {
+        "chalk": "^4.1.0",
+        "enhanced-resolve": "^5.7.0",
+        "tapable": "^2.2.1",
+        "tsconfig-paths": "^4.1.2"
+      },
+      "source": "npm",
+      "dest": "js/node_modules/tsconfig-paths-webpack-plugin",
+      "integrity": "sha512-zbem3rfRS8BgeNK50Zz5SIQgXzLafiHjOwUAvk/38/o1jHn/V5QAgVUcz884or7WYcPaH3N2CIfUc2u0ul7UcA==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=10.13.0"
+      },
+      "url": "https://registry.npmjs.org/tsconfig-paths-webpack-plugin/-/tsconfig-paths-webpack-plugin-4.2.0.tgz"
+    },
+    {
+      "name": "typescript",
+      "version": "5.9.3",
+      "origin": {
+        "kind": "source",
+        "key": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+        "version": "1.0.0",
+        "digest": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3"
+      },
+      "license": "Apache-2.0",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+        "version": "1.0.0",
+        "digest": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+          "version": "1.0.0",
+          "digest": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+        },
+        {
+          "kind": "notice",
+          "key": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c",
+          "version": "1.0.0",
+          "digest": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c"
+        }
+      ],
+      "path": "npm/typescript-5.9.3.tgz",
+      "digest": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+      "bytes": 4377468,
+      "platform": "win32-x64",
+      "capabilities": [
+        "typescript"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/typescript",
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": ">=14.17"
+      },
+      "url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
+    },
+    {
+      "name": "watskeburt",
+      "version": "6.0.0",
+      "origin": {
+        "kind": "source",
+        "key": "cc8d4bbe80dc11be7b400a69dc6c2860de0376e743fc09a9db8f08bc00c8c408",
+        "version": "1.0.0",
+        "digest": "cc8d4bbe80dc11be7b400a69dc6c2860de0376e743fc09a9db8f08bc00c8c408"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "05de55c82076226023fa9563eeb29c5b13cffac735099e9dd5d952320de60d85",
+        "version": "1.0.0",
+        "digest": "05de55c82076226023fa9563eeb29c5b13cffac735099e9dd5d952320de60d85"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "05de55c82076226023fa9563eeb29c5b13cffac735099e9dd5d952320de60d85",
+          "version": "1.0.0",
+          "digest": "05de55c82076226023fa9563eeb29c5b13cffac735099e9dd5d952320de60d85"
+        }
+      ],
+      "path": "npm/watskeburt-6.0.0.tgz",
+      "digest": "cc8d4bbe80dc11be7b400a69dc6c2860de0376e743fc09a9db8f08bc00c8c408",
+      "bytes": 6251,
+      "platform": "win32-x64",
+      "capabilities": [
+        "watskeburt"
+      ],
+      "dependencies": {},
+      "source": "npm",
+      "dest": "js/node_modules/watskeburt",
+      "integrity": "sha512-jfiuDABaxSkC71T6oZ3vCS99roYkSHm/+As+G0Dz8taAHQb+SJBvLEm5RlsgG71XdfAj3rv7eudUBTgwcQUPlQ==",
+      "peer": {},
+      "optional": {},
+      "engines": {
+        "node": "^22.13||^24||>=26"
+      },
+      "url": "https://registry.npmjs.org/watskeburt/-/watskeburt-6.0.0.tgz"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "origin": {
+        "kind": "source",
+        "key": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "version": "1.0.0",
+        "digest": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+      },
+      "license": "BSD-3-Clause",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+        "version": "1.0.0",
+        "digest": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+          "version": "1.0.0",
+          "digest": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+        }
+      ],
+      "path": "py/click-8.5.1-py3-none-any.whl",
+      "digest": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "bytes": 126163,
+      "platform": "win32-x64",
+      "capabilities": [
+        "click"
+      ],
+      "dependencies": [],
+      "requires": ">=3.10",
+      "source": "pypi",
+      "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl"
+    },
+    {
+      "name": "grimp",
+      "version": "3.21",
+      "origin": {
+        "kind": "source",
+        "key": "57862be56a667382db07e5327505d6c17714a5326cb5f1a218d199e05dc3e801",
+        "version": "1.0.0",
+        "digest": "57862be56a667382db07e5327505d6c17714a5326cb5f1a218d199e05dc3e801"
+      },
+      "license": "BSD 2-Clause License",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "111ce3abc321ea83efba3fefd9c9db5100bf77ce9718951cc8f81129b948efb0",
+        "version": "1.0.0",
+        "digest": "111ce3abc321ea83efba3fefd9c9db5100bf77ce9718951cc8f81129b948efb0"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "111ce3abc321ea83efba3fefd9c9db5100bf77ce9718951cc8f81129b948efb0",
+          "version": "1.0.0",
+          "digest": "111ce3abc321ea83efba3fefd9c9db5100bf77ce9718951cc8f81129b948efb0"
+        },
+        {
+          "kind": "notice",
+          "key": "852e29e1559fcaedfec566fd815761af3d504d88fc213c593867014d9e38ed90",
+          "version": "1.0.0",
+          "digest": "852e29e1559fcaedfec566fd815761af3d504d88fc213c593867014d9e38ed90"
+        }
+      ],
+      "path": "py/grimp-3.21-cp312-cp312-win_amd64.whl",
+      "digest": "57862be56a667382db07e5327505d6c17714a5326cb5f1a218d199e05dc3e801",
+      "bytes": 2011606,
+      "platform": "win32-x64",
+      "capabilities": [
+        "grimp"
+      ],
+      "dependencies": [],
+      "requires": ">=3.11",
+      "source": "pypi",
+      "url": "https://files.pythonhosted.org/packages/02/aa/4dddd691fb330357a3908f2d512d1341570ed8a83c200f89976648ca9b17/grimp-3.21-cp312-cp312-win_amd64.whl"
+    },
+    {
+      "name": "import-linter",
+      "version": "2.18",
+      "origin": {
+        "kind": "source",
+        "key": "34977e6775593cbf33d687a89bb14416c2b64d17616fb133f960e33ea1883bac",
+        "version": "1.0.0",
+        "digest": "34977e6775593cbf33d687a89bb14416c2b64d17616fb133f960e33ea1883bac"
+      },
+      "license": "BSD 2-Clause License",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "79148a8320bf8bffee734e39e334f52e373b06298d5e453b61d220c9fd36b273",
+        "version": "1.0.0",
+        "digest": "79148a8320bf8bffee734e39e334f52e373b06298d5e453b61d220c9fd36b273"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "79148a8320bf8bffee734e39e334f52e373b06298d5e453b61d220c9fd36b273",
+          "version": "1.0.0",
+          "digest": "79148a8320bf8bffee734e39e334f52e373b06298d5e453b61d220c9fd36b273"
+        }
+      ],
+      "path": "py/import_linter-2.18-py3-none-any.whl",
+      "digest": "34977e6775593cbf33d687a89bb14416c2b64d17616fb133f960e33ea1883bac",
+      "bytes": 655197,
+      "platform": "win32-x64",
+      "capabilities": [
+        "import-linter"
+      ],
+      "dependencies": [
+        "click>=8.2.0",
+        "grimp>=3.21",
+        "rich>=14.2.0",
+        "fastapi>=0.113; extra == 'ui'",
+        "typing-extensions>=4.10.0.0; extra == 'ui'",
+        "uvicorn>=0.17.1; extra == 'ui'"
+      ],
+      "requires": ">=3.11",
+      "source": "pypi",
+      "url": "https://files.pythonhosted.org/packages/00/72/1dc6b7069adedc86620bd55f00a13d2c45681f61a6a1f8a3426d7ce2f0c5/import_linter-2.18-py3-none-any.whl"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "origin": {
+        "kind": "source",
+        "key": "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad",
+        "version": "1.0.0",
+        "digest": "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad"
+      },
+      "license": "see LICENSE",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+        "version": "1.0.0",
+        "digest": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+          "version": "1.0.0",
+          "digest": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484"
+        },
+        {
+          "kind": "notice",
+          "key": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+          "version": "1.0.0",
+          "digest": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473"
+        }
+      ],
+      "path": "py/markdown_it_py-4.4.0-py3-none-any.whl",
+      "digest": "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad",
+      "bytes": 100181,
+      "platform": "win32-x64",
+      "capabilities": [
+        "markdown-it-py"
+      ],
+      "dependencies": [
+        "mdurl~=0.1",
+        "psutil ; extra == \"benchmarking\"",
+        "pytest ; extra == \"benchmarking\"",
+        "pytest-benchmark ; extra == \"benchmarking\"",
+        "markdown~=3.4 ; extra == \"compare\"",
+        "mistletoe~=1.0 ; extra == \"compare\"",
+        "mistune~=3.0 ; extra == \"compare\"",
+        "panflute>=2.3,<4.0 ; extra == \"compare\"",
+        "markdown-it-pyrs ; extra == \"compare\"",
+        "coverage ; extra == \"coverage\"",
+        "pytest-cov ; extra == \"coverage\"",
+        "linkify-it-py>=2.2.1,<3 ; extra == \"linkify\"",
+        "mdit-py-plugins>=0.5.0 ; extra == \"plugins\"",
+        "gprof2dot ; extra == \"profiling\"",
+        "mdit-py-plugins>=0.5.0 ; extra == \"rtd\"",
+        "myst-parser ; extra == \"rtd\"",
+        "pyyaml ; extra == \"rtd\"",
+        "sphinx ; extra == \"rtd\"",
+        "sphinx-copybutton ; extra == \"rtd\"",
+        "sphinx-design ; extra == \"rtd\"",
+        "sphinx-book-theme~=1.0 ; extra == \"rtd\"",
+        "jupyter_sphinx ; extra == \"rtd\"",
+        "ipykernel ; extra == \"rtd\"",
+        "flit_core>=3.4,<5 ; extra == \"testing\"",
+        "pytest ; extra == \"testing\"",
+        "pytest-regressions ; extra == \"testing\"",
+        "pytest-timeout ; extra == \"testing\"",
+        "requests ; extra == \"testing\""
+      ],
+      "requires": ">=3.10",
+      "source": "pypi",
+      "url": "https://files.pythonhosted.org/packages/18/9e/fe8e0e95757f448e97099819bdfcd0efeea28b85abb4944c13fa9165fe16/markdown_it_py-4.4.0-py3-none-any.whl"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "origin": {
+        "kind": "source",
+        "key": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+        "version": "1.0.0",
+        "digest": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+      },
+      "license": "see LICENSE",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955",
+        "version": "1.0.0",
+        "digest": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955",
+          "version": "1.0.0",
+          "digest": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955"
+        }
+      ],
+      "path": "py/mdurl-0.1.2-py3-none-any.whl",
+      "digest": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "bytes": 9979,
+      "platform": "win32-x64",
+      "capabilities": [
+        "mdurl"
+      ],
+      "dependencies": [],
+      "requires": ">=3.7",
+      "source": "pypi",
+      "url": "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "origin": {
+        "kind": "source",
+        "key": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+        "version": "1.0.0",
+        "digest": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+      },
+      "license": "BSD-2-Clause",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f",
+        "version": "1.0.0",
+        "digest": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f",
+          "version": "1.0.0",
+          "digest": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f"
+        },
+        {
+          "kind": "notice",
+          "key": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+          "version": "1.0.0",
+          "digest": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+        }
+      ],
+      "path": "py/pygments-2.21.0-py3-none-any.whl",
+      "digest": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "bytes": 1250147,
+      "platform": "win32-x64",
+      "capabilities": [
+        "Pygments"
+      ],
+      "dependencies": [
+        "colorama>=0.4.6; extra == 'windows-terminal'"
+      ],
+      "requires": ">=3.9",
+      "source": "pypi",
+      "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl"
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "origin": {
+        "kind": "source",
+        "key": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+        "version": "1.0.0",
+        "digest": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+      },
+      "license": "MIT",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+        "version": "1.0.0",
+        "digest": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+          "version": "1.0.0",
+          "digest": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+        }
+      ],
+      "path": "py/rich-15.0.0-py3-none-any.whl",
+      "digest": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "bytes": 310654,
+      "platform": "win32-x64",
+      "capabilities": [
+        "rich"
+      ],
+      "dependencies": [
+        "ipywidgets (>=7.5.1,<9) ; extra == \"jupyter\"",
+        "markdown-it-py (>=2.2.0)",
+        "pygments (>=2.13.0,<3.0.0)"
+      ],
+      "requires": ">=3.9.0",
+      "source": "pypi",
+      "url": "https://files.pythonhosted.org/packages/82/3b/64d4899d73f91ba49a8c18a8ff3f0ea8f1c1d75481760df8c68ef5235bf5/rich-15.0.0-py3-none-any.whl"
+    },
+    {
+      "name": "opa",
+      "version": "1.23.3",
+      "origin": {
+        "kind": "source",
+        "key": "1e437b6baad831479e3a87a269095cfd2886c1e0c2fe50b017137e25beee650e",
+        "version": "1.0.0",
+        "digest": "1e437b6baad831479e3a87a269095cfd2886c1e0c2fe50b017137e25beee650e"
+      },
+      "license": "Apache-2.0",
+      "licenseRef": {
+        "kind": "notice",
+        "key": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+        "version": "1.0.0",
+        "digest": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+      },
+      "notices": [
+        {
+          "kind": "notice",
+          "key": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+          "version": "1.0.0",
+          "digest": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        }
+      ],
+      "path": "opa/opa.exe",
+      "digest": "1e437b6baad831479e3a87a269095cfd2886c1e0c2fe50b017137e25beee650e",
+      "bytes": 65368064,
+      "platform": "win32-x64",
+      "capabilities": [
+        "opa"
+      ],
+      "dependencies": [],
+      "source": "github",
+      "licenseUrl": "https://raw.githubusercontent.com/open-policy-agent/opa/v1.23.3/LICENSE",
+      "redistribution": "external-only",
+      "url": "https://github.com/open-policy-agent/opa/releases/download/v1.23.3/opa_windows_amd64.exe"
+    }
+  ],
+  "notices": [
+    {
+      "kind": "notice",
+      "key": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7",
+      "version": "1.0.0",
+      "digest": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7"
+    },
+    {
+      "kind": "notice",
+      "key": "cfa72b62b9ae173078823a3796b25c027a9071046a263beddf966df67018ce06",
+      "version": "1.0.0",
+      "digest": "cfa72b62b9ae173078823a3796b25c027a9071046a263beddf966df67018ce06"
+    },
+    {
+      "kind": "notice",
+      "key": "343de85491dfca3719878bfa063e00c0a8522fc23991995d93a7b7b9d3763d68",
+      "version": "1.0.0",
+      "digest": "343de85491dfca3719878bfa063e00c0a8522fc23991995d93a7b7b9d3763d68"
+    },
+    {
+      "kind": "notice",
+      "key": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3",
+      "version": "1.0.0",
+      "digest": "c2d8184ea9becd063aa40be243e8c6ec2c4f72828fdfe4b0752664ef73e96ed3"
+    },
+    {
+      "kind": "notice",
+      "key": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3",
+      "version": "1.0.0",
+      "digest": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+    },
+    {
+      "kind": "notice",
+      "key": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
+      "version": "1.0.0",
+      "digest": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+    },
+    {
+      "kind": "notice",
+      "key": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
+      "version": "1.0.0",
+      "digest": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4"
+    },
+    {
+      "kind": "notice",
+      "key": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2",
+      "version": "1.0.0",
+      "digest": "c064f7a3e353bc1bc977f3c897941c75ef763f44f41677e0a15370ca0853d6e2"
+    },
+    {
+      "kind": "notice",
+      "key": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b",
+      "version": "1.0.0",
+      "digest": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b"
+    },
+    {
+      "kind": "notice",
+      "key": "046799de79c54f5366624ef97e3d5518afbefcd784a23aa74ef58d8f8bfcb2be",
+      "version": "1.0.0",
+      "digest": "046799de79c54f5366624ef97e3d5518afbefcd784a23aa74ef58d8f8bfcb2be"
+    },
+    {
+      "kind": "notice",
+      "key": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e",
+      "version": "1.0.0",
+      "digest": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
+    },
+    {
+      "kind": "notice",
+      "key": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
+      "version": "1.0.0",
+      "digest": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292"
+    },
+    {
+      "kind": "notice",
+      "key": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a",
+      "version": "1.0.0",
+      "digest": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+    },
+    {
+      "kind": "notice",
+      "key": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786",
+      "version": "1.0.0",
+      "digest": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786"
+    },
+    {
+      "kind": "notice",
+      "key": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e",
+      "version": "1.0.0",
+      "digest": "773e131a7684726005a7e4688a80b4620033bc08499bc1404dd1a1eb3bca725e"
+    },
+    {
+      "kind": "notice",
+      "key": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "version": "1.0.0",
+      "digest": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+    },
+    {
+      "kind": "notice",
+      "key": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
+      "version": "1.0.0",
+      "digest": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+    },
+    {
+      "kind": "notice",
+      "key": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a",
+      "version": "1.0.0",
+      "digest": "bf9b0d665be2a689851eea667ca9f42066ea1d903b38349c51e6a44b2577680a"
+    },
+    {
+      "kind": "notice",
+      "key": "9c94db23dc4b1e9aaee5d195668b916afc71efed54af226b66cf0ccc4389c1c0",
+      "version": "1.0.0",
+      "digest": "9c94db23dc4b1e9aaee5d195668b916afc71efed54af226b66cf0ccc4389c1c0"
+    },
+    {
+      "kind": "notice",
+      "key": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+      "version": "1.0.0",
+      "digest": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+    },
+    {
+      "kind": "notice",
+      "key": "303d5272704a7b6eac411b3b723fb418c13257ca8d8af5aeb872dfa888dfcc1b",
+      "version": "1.0.0",
+      "digest": "303d5272704a7b6eac411b3b723fb418c13257ca8d8af5aeb872dfa888dfcc1b"
+    },
+    {
+      "kind": "notice",
+      "key": "5c496ce5ae47eb8e5ddcaa5e29c27c446a3855b19e3a66991b52f361bed22b28",
+      "version": "1.0.0",
+      "digest": "5c496ce5ae47eb8e5ddcaa5e29c27c446a3855b19e3a66991b52f361bed22b28"
+    },
+    {
+      "kind": "notice",
+      "key": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927",
+      "version": "1.0.0",
+      "digest": "53e59feb13058722d977c699eb0407c7bce2f93c949b681bbd2ff31698535927"
+    },
+    {
+      "kind": "notice",
+      "key": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae",
+      "version": "1.0.0",
+      "digest": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae"
+    },
+    {
+      "kind": "notice",
+      "key": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b",
+      "version": "1.0.0",
+      "digest": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b"
+    },
+    {
+      "kind": "notice",
+      "key": "3f4609137f65070541b9214300ea0d640af8192857de0eeb2b03403003d9228a",
+      "version": "1.0.0",
+      "digest": "3f4609137f65070541b9214300ea0d640af8192857de0eeb2b03403003d9228a"
+    },
+    {
+      "kind": "notice",
+      "key": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9",
+      "version": "1.0.0",
+      "digest": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9"
+    },
+    {
+      "kind": "notice",
+      "key": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d",
+      "version": "1.0.0",
+      "digest": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d"
+    },
+    {
+      "kind": "notice",
+      "key": "2855ab56dc20c5383b1bb4165165e8d68bdb7649b369d1814ca99915ea720221",
+      "version": "1.0.0",
+      "digest": "2855ab56dc20c5383b1bb4165165e8d68bdb7649b369d1814ca99915ea720221"
+    },
+    {
+      "kind": "notice",
+      "key": "0adcee8b9734247b3b836bc6c93096ac44c49ff6ca1a12f72eaf909ba1ad8489",
+      "version": "1.0.0",
+      "digest": "0adcee8b9734247b3b836bc6c93096ac44c49ff6ca1a12f72eaf909ba1ad8489"
+    },
+    {
+      "kind": "notice",
+      "key": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f",
+      "version": "1.0.0",
+      "digest": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f"
+    },
+    {
+      "kind": "notice",
+      "key": "60acd7711e6c138e6041836e32d922705254cc1568a30fdf16aa8f59bb87aeaa",
+      "version": "1.0.0",
+      "digest": "60acd7711e6c138e6041836e32d922705254cc1568a30fdf16aa8f59bb87aeaa"
+    },
+    {
+      "kind": "notice",
+      "key": "f94984c610492c5a9c5b8a26ae5a409946a335a71d509618888b230a5c53e0fb",
+      "version": "1.0.0",
+      "digest": "f94984c610492c5a9c5b8a26ae5a409946a335a71d509618888b230a5c53e0fb"
+    },
+    {
+      "kind": "notice",
+      "key": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c",
+      "version": "1.0.0",
+      "digest": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c"
+    },
+    {
+      "kind": "notice",
+      "key": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf",
+      "version": "1.0.0",
+      "digest": "0f0ca96f50793990031ebc488a38f7292ff70bce8ab6a8e5eeda674abc32ccdf"
+    },
+    {
+      "kind": "notice",
+      "key": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75",
+      "version": "1.0.0",
+      "digest": "824ef6c33ae5ecbbab65d37f2b37da2bfc81d76cf7676ec0f59d00a0a38bdb75"
+    },
+    {
+      "kind": "notice",
+      "key": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c",
+      "version": "1.0.0",
+      "digest": "8850a2d4828514113042db6ec97237b7ca6cb1599734874e5817d521f8f84e1c"
+    },
+    {
+      "kind": "notice",
+      "key": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47",
+      "version": "1.0.0",
+      "digest": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+    },
+    {
+      "kind": "notice",
+      "key": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c",
+      "version": "1.0.0",
+      "digest": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c"
+    },
+    {
+      "kind": "notice",
+      "key": "05de55c82076226023fa9563eeb29c5b13cffac735099e9dd5d952320de60d85",
+      "version": "1.0.0",
+      "digest": "05de55c82076226023fa9563eeb29c5b13cffac735099e9dd5d952320de60d85"
+    },
+    {
+      "kind": "notice",
+      "key": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "version": "1.0.0",
+      "digest": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+    },
+    {
+      "kind": "notice",
+      "key": "111ce3abc321ea83efba3fefd9c9db5100bf77ce9718951cc8f81129b948efb0",
+      "version": "1.0.0",
+      "digest": "111ce3abc321ea83efba3fefd9c9db5100bf77ce9718951cc8f81129b948efb0"
+    },
+    {
+      "kind": "notice",
+      "key": "852e29e1559fcaedfec566fd815761af3d504d88fc213c593867014d9e38ed90",
+      "version": "1.0.0",
+      "digest": "852e29e1559fcaedfec566fd815761af3d504d88fc213c593867014d9e38ed90"
+    },
+    {
+      "kind": "notice",
+      "key": "79148a8320bf8bffee734e39e334f52e373b06298d5e453b61d220c9fd36b273",
+      "version": "1.0.0",
+      "digest": "79148a8320bf8bffee734e39e334f52e373b06298d5e453b61d220c9fd36b273"
+    },
+    {
+      "kind": "notice",
+      "key": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484",
+      "version": "1.0.0",
+      "digest": "4a2260d6e2cd0f5a151a1e86dbfe7d3ed552b1e2beabf9941c1ba5c49cbce484"
+    },
+    {
+      "kind": "notice",
+      "key": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473",
+      "version": "1.0.0",
+      "digest": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473"
+    },
+    {
+      "kind": "notice",
+      "key": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955",
+      "version": "1.0.0",
+      "digest": "7c605df6e28667a9603118e98274f64a49ce3eed0d26fccce9534a345e0ef955"
+    },
+    {
+      "kind": "notice",
+      "key": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f",
+      "version": "1.0.0",
+      "digest": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f"
+    },
+    {
+      "kind": "notice",
+      "key": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+      "version": "1.0.0",
+      "digest": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    },
+    {
+      "kind": "notice",
+      "key": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "version": "1.0.0",
+      "digest": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15"
+    },
+    {
+      "kind": "notice",
+      "key": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "version": "1.0.0",
+      "digest": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    }
+  ],
+  "executables": [
+    "opa/opa.exe",
+    "js/node_modules/dependency-cruiser/bin/dependency-cruiser.mjs",
+    "python",
+    "node",
+    "git",
+    "codex"
+  ],
+  "manifests": [
+    {
+      "path": "js/package.json",
+      "digest": "aca624597636dfbeb6ebdb1f21818814e53a9e46468ad5bf818fe76961c1ff9a"
+    },
+    {
+      "path": "js/package-lock.json",
+      "digest": "f97e4e6cb2d28a4049ad8dc29e06c8ba20d7f1bd6fa0152b47b8e101b363fdc3"
+    }
+  ],
+  "profiles": [
+    {
+      "platform": "win32-x64",
+      "pathClass": "ASCII",
+      "python": "3.12",
+      "node": "24"
+    },
+    {
+      "platform": "win32-x64",
+      "pathClass": "Unicode-space",
+      "python": "3.12",
+      "node": "24"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "local.bro",
+  "version": "1.0.0",
+  "api": "EW.Ext/1.0",
+  "kind": "skill",
+  "name": "bro",
+  "summary": "在用户明确要求时核对精简候选，关键信息缺失就保留原答。",
+  "provides": [
+    "reply.shorten"
+  ],
+  "aliases": [
+    "$bro",
+    "/bro"
+  ],
+  "permissions": [
+    "reply.read"
+  ],
+  "config": {
+    "enabled": true,
+    "auto": false
+  },
+  "external": {
+    "name": "bro",
+    "sha256": "b4500eb2edd06b649e54c919a7b507acdf73b026c48b3796a899857e4c5a870b"
+  },
+  "source": "local",
+  "license": "LicenseRef-Local"
+}

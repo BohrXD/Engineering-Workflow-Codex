@@ -1,0 +1,13 @@
+version = "1.2.0-d01.7"
+language = "zh-CN"
+parallelAuthors = 2
+testSeconds = 180
+offline = true
+minimumLevel = "L1"
+requiredApproval = false
+aliases = ["engineering-workflow", "ew-audit", "ew-architecture", "ew-plan", "ew-review", "ew-debug", "ew-tdd", "ew-verify", "ew-research", "ew-integrate", "ew-recover", "superpowers-tdd"]
+
+[previous]
+section = "30d5ba5221622d2920d6c8d1e60c2236866da3c9407cda31cc8cba28ac529f62"
+skill = "cc4ed19fc25bef7eb2c146b704ee18a9e1048a7d69b021a504600f0734a07be8"
+policySource = "fea30b44b203d457f1878979132ffa85a64c19f9224fe295fda56e5da128851c"

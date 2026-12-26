@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EW12/I29 independent host ProductDecision and ProductRequirement originals",
+  "oneOf": [{"$ref": "#/$defs/decision"}, {"$ref": "#/$defs/requirement"}],
+  "$defs": {
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "message", "asset", "intent", "rules", "quote", "question", "answer", "version", "productRequirement"],
+      "properties": {
+        "type": {"enum": ["CONFIRM_PRODUCT", "PROMOTE_PROCESS"]},
+        "message": {"$ref": "ew12.schema.json#/$defs/ref"},
+        "asset": {"$ref": "ew12.schema.json#/$defs/ref"},
+        "intent": {"$ref": "ew12.schema.json#/$defs/ref"},
+        "rules": {"$ref": "ew12.schema.json#/$defs/ref"},
+        "quote": {"$ref": "ew12.schema.json#/$defs/ref"},
+        "question": {"$ref": "ew12.schema.json#/$defs/ref"},
+        "answer": {"$ref": "ew12.schema.json#/$defs/ref"},
+        "version": {"$ref": "ew12.schema.json#/$defs/id"},
+        "productRequirement": {"$ref": "ew12.schema.json#/$defs/ref"},
+        "promotion": {"$ref": "ew12.schema.json#/$defs/ref"}
+      },
+      "if": {"properties": {"type": {"const": "PROMOTE_PROCESS"}}},
+      "then": {"required": ["promotion"]},
+      "else": {"properties": {"promotion": false}}
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision", "version", "statement", "affected", "sources"],
+      "properties": {
+        "id": {"$ref": "ew12.schema.json#/$defs/id"},
+        "revision": {"$ref": "ew12.schema.json#/$defs/id"},
+        "version": {"$ref": "ew12.schema.json#/$defs/id"},
+        "statement": {"$ref": "ew12.schema.json#/$defs/s"},
+        "affected": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "ew12.schema.json#/$defs/id"}},
+        "sources": {"type": "array", "uniqueItems": true, "items": {"$ref": "ew12.schema.json#/$defs/ref"}}
+      }
+    }
+  }
+}
